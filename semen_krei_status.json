@@ -1,5 +1,5 @@
 {
-  "checked_at_kst": "2026-12-02 01:04 KST",
+  "checked_at_kst": "2026-12-03 01:05 KST",
   "status": "verified_no_new_months",
   "last_verified_month": "2026-07",
   "new_months": [],
@@ -8,7 +8,9 @@
     "2026-06",
     "2026-03"
   ],
-  "source_errors": [],
+  "source_errors": [
+    "2026-12 OCR rejection: No OCR table passed independent official controls"
+  ],
   "conflicts_preserved": [],
   "method": "KREI official image-PDF OCR with strict historical control and published total verification"
 }
