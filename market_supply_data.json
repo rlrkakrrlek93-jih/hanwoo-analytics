@@ -5,7 +5,7 @@
   "inventory_definition": "월말 전국 한우 사육두수 (농장 사육형태 전체)",
   "grading_definition": "월중 전국 한우 도체 판정두수 (암·수·거세 포함)",
   "price_definition": "월중 전국 한우 성별 경락단가(원/kg), 공표 원본; 한우 전체 평균으로 혼합 계산하지 않음",
-  "last_success_kst": "2026-12-03 01:10 KST",
+  "last_success_kst": "2026-12-03 01:24 KST",
   "latest_month": "2026-10",
   "records": [
     {
@@ -25,7 +25,8 @@
       "auction_price_by_sex": {
         "female": 14360,
         "male": 9742,
-        "steer": 17609
+        "steer": 17609,
+        "beef_steer": 10674
       }
     },
     {
@@ -45,7 +46,8 @@
       "auction_price_by_sex": {
         "female": 14371,
         "male": 9210,
-        "steer": 17809
+        "steer": 17809,
+        "beef_steer": 10869
       }
     },
     {
@@ -65,7 +67,8 @@
       "auction_price_by_sex": {
         "female": 13754,
         "male": 8824,
-        "steer": 17227
+        "steer": 17227,
+        "beef_steer": 10791
       }
     },
     {
@@ -85,7 +88,8 @@
       "auction_price_by_sex": {
         "female": 14084,
         "male": 9425,
-        "steer": 17353
+        "steer": 17353,
+        "beef_steer": 10661
       }
     },
     {
@@ -105,7 +109,8 @@
       "auction_price_by_sex": {
         "female": 13383,
         "male": 9418,
-        "steer": 16737
+        "steer": 16737,
+        "beef_steer": 10547
       }
     },
     {
@@ -125,7 +130,8 @@
       "auction_price_by_sex": {
         "female": 13133,
         "male": 8995,
-        "steer": 16609
+        "steer": 16609,
+        "beef_steer": 9754
       }
     },
     {
@@ -145,7 +151,8 @@
       "auction_price_by_sex": {
         "female": 13592,
         "male": 9016,
-        "steer": 17067
+        "steer": 17067,
+        "beef_steer": 9895
       }
     },
     {
@@ -165,7 +172,8 @@
       "auction_price_by_sex": {
         "female": 14650,
         "male": 9450,
-        "steer": 18024
+        "steer": 18024,
+        "beef_steer": 9894
       }
     },
     {
@@ -185,7 +193,8 @@
       "auction_price_by_sex": {
         "female": 15970,
         "male": 9723,
-        "steer": 19363
+        "steer": 19363,
+        "beef_steer": 10389
       }
     },
     {
@@ -205,7 +214,8 @@
       "auction_price_by_sex": {
         "female": 15746,
         "male": 9864,
-        "steer": 18405
+        "steer": 18405,
+        "beef_steer": 10496
       }
     },
     {
@@ -225,7 +235,8 @@
       "auction_price_by_sex": {
         "female": 16062,
         "male": 10967,
-        "steer": 18333
+        "steer": 18333,
+        "beef_steer": 10807
       }
     },
     {
@@ -245,7 +256,8 @@
       "auction_price_by_sex": {
         "female": 16333,
         "male": 11324,
-        "steer": 18745
+        "steer": 18745,
+        "beef_steer": 11173
       }
     },
     {
@@ -265,7 +277,8 @@
       "auction_price_by_sex": {
         "female": 15974,
         "male": 10808,
-        "steer": 18536
+        "steer": 18536,
+        "beef_steer": 11592
       }
     },
     {
@@ -285,7 +298,8 @@
       "auction_price_by_sex": {
         "female": 15804,
         "male": 9998,
-        "steer": 18201
+        "steer": 18201,
+        "beef_steer": 11299
       }
     },
     {
@@ -305,7 +319,8 @@
       "auction_price_by_sex": {
         "female": 15752,
         "male": 10985,
-        "steer": 17876
+        "steer": 17876,
+        "beef_steer": 11149
       }
     },
     {
@@ -325,7 +340,8 @@
       "auction_price_by_sex": {
         "female": 15779,
         "male": 11913,
-        "steer": 18168
+        "steer": 18168,
+        "beef_steer": 11246
       }
     },
     {
@@ -345,7 +361,8 @@
       "auction_price_by_sex": {
         "female": 15557,
         "male": 11369,
-        "steer": 18145
+        "steer": 18145,
+        "beef_steer": 10728
       }
     },
     {
@@ -365,7 +382,8 @@
       "auction_price_by_sex": {
         "female": 15757,
         "male": 11451,
-        "steer": 18494
+        "steer": 18494,
+        "beef_steer": 10643
       }
     },
     {
@@ -385,7 +403,8 @@
       "auction_price_by_sex": {
         "female": 16368,
         "male": 11251,
-        "steer": 19348
+        "steer": 19348,
+        "beef_steer": 10601
       }
     },
     {
@@ -405,7 +424,8 @@
       "auction_price_by_sex": {
         "female": 17315,
         "male": 12070,
-        "steer": 20402
+        "steer": 20402,
+        "beef_steer": 11079
       }
     },
     {
@@ -425,7 +445,8 @@
       "auction_price_by_sex": {
         "female": 18005,
         "male": 12778,
-        "steer": 20947
+        "steer": 20947,
+        "beef_steer": 10922
       }
     },
     {
@@ -445,7 +466,8 @@
       "auction_price_by_sex": {
         "female": 18639,
         "male": 12112,
-        "steer": 21296
+        "steer": 21296,
+        "beef_steer": 11180
       }
     },
     {
@@ -465,7 +487,8 @@
       "auction_price_by_sex": {
         "female": 18418,
         "male": 12207,
-        "steer": 20834
+        "steer": 20834,
+        "beef_steer": 10929
       }
     },
     {
@@ -485,7 +508,8 @@
       "auction_price_by_sex": {
         "female": 18642,
         "male": 13243,
-        "steer": 21296
+        "steer": 21296,
+        "beef_steer": 11408
       }
     },
     {
@@ -505,7 +529,8 @@
       "auction_price_by_sex": {
         "female": 19095,
         "male": 13755,
-        "steer": 21958
+        "steer": 21958,
+        "beef_steer": 12033
       }
     },
     {
@@ -525,7 +550,8 @@
       "auction_price_by_sex": {
         "female": 18848,
         "male": 12973,
-        "steer": 21866
+        "steer": 21866,
+        "beef_steer": 12527
       }
     },
     {
@@ -545,7 +571,8 @@
       "auction_price_by_sex": {
         "female": 18827,
         "male": 12832,
-        "steer": 21567
+        "steer": 21567,
+        "beef_steer": 13212
       }
     },
     {
@@ -565,7 +592,8 @@
       "auction_price_by_sex": {
         "female": 18073,
         "male": 13403,
-        "steer": 21230
+        "steer": 21230,
+        "beef_steer": 12718
       }
     },
     {
@@ -585,7 +613,8 @@
       "auction_price_by_sex": {
         "female": 18384,
         "male": 13402,
-        "steer": 21852
+        "steer": 21852,
+        "beef_steer": 12498
       }
     },
     {
@@ -605,7 +634,8 @@
       "auction_price_by_sex": {
         "female": 19183,
         "male": 13885,
-        "steer": 22919
+        "steer": 22919,
+        "beef_steer": 12910
       }
     },
     {
@@ -625,7 +655,8 @@
       "auction_price_by_sex": {
         "female": 19720,
         "male": 14004,
-        "steer": 23487
+        "steer": 23487,
+        "beef_steer": 12363
       }
     },
     {
@@ -645,7 +676,8 @@
       "auction_price_by_sex": {
         "female": 20392,
         "male": 15223,
-        "steer": 24137
+        "steer": 24137,
+        "beef_steer": 12401
       }
     },
     {
@@ -665,7 +697,8 @@
       "auction_price_by_sex": {
         "female": 21892,
         "male": 14540,
-        "steer": 25375
+        "steer": 25375,
+        "beef_steer": 12682
       }
     },
     {
@@ -685,7 +718,8 @@
       "auction_price_by_sex": {
         "female": 21722,
         "male": 13298,
-        "steer": 24616
+        "steer": 24616,
+        "beef_steer": 12790
       }
     }
   ]
