@@ -7,6 +7,7 @@
 - 관리자 패널: 주소 끝에 `?admin` (예: `/?admin`, `/app.html?admin`)
 
 ## 꼭 지킬 것
+- **PC 페이지는 `index.html`을 직접 고치지 말고 `dashboard_template.html`을 고친다.** 매일 자동 업데이트(update.py/auto_quality.py)가 템플릿에 데이터를 넣어 `index.html`을 다시 만든다. 템플릿을 고친 뒤 `index.html`도 같은 내용으로 맞춰 둔다(DATA·UPDATE_META 줄만 다름).
 - **수정은 항상 PC와 모바일을 같이 한다.** 화면 파일이 따로 있음.
   - PC: `index.html`(+ 안의 스크립트), `market-indicators.js`, `semen_sales_chart.js`, `calf-prices.js`, `mobile.css`(PC 페이지 반응형용)
   - 모바일: `app.html`, `app.js`, `app.css`

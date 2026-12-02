@@ -13,7 +13,7 @@ flow.append(el('small','','한우 전체 판정두수 (해당 월)'),el('strong'
 priceCard.append(el('small','','한우 거세우 경락단가 (원/kg)'),el('strong','','—'),el('em','','공식 성별 발표값'));
 cards.append(stock,flow,priceCard);card.append(cards);
 const legend=el('div','mk-legend');legend.setAttribute('aria-label','연도별 표시 여부');
-const filter=el('div','mk-filter');filter.append(el('span','','경락가격 성별:'),el('span','','공식 발표값 기준'));
+const filter=el('div','mk-filter');filter.append(el('span','','경락가격 분류:'),el('span','','공식 발표값 기준'));
 const select=el('select');for(const [value,label] of [['steer','거세우'],['female','암소'],['beef_steer','육우 거세우']]){const op=el('option','',label);op.value=value;select.append(op)}filter.insertBefore(select,filter.children[1]);
 const numberToggle=el('label','mk-value-toggle');
 const numberCheck=el('input');numberCheck.type='checkbox';numberCheck.checked=true;
