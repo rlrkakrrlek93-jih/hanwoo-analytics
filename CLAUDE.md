@@ -1,0 +1,25 @@
+# 한우 인사이트 (hanwoo-analytics) 작업 메모
+
+## 주소
+- PC: https://rlrkakrrlek93-jih.github.io/hanwoo-analytics/
+- 모바일: https://rlrkakrrlek93-jih.github.io/hanwoo-analytics/app.html
+  (폭 820px 이하에서 PC 주소로 들어오면 app.html로 자동 이동)
+- 관리자 패널: 주소 끝에 `?admin` (예: `/?admin`, `/app.html?admin`)
+
+## 꼭 지킬 것
+- **수정은 항상 PC와 모바일을 같이 한다.** 화면 파일이 따로 있음.
+  - PC: `index.html`(+ 안의 스크립트), `market-indicators.js`, `semen_sales_chart.js`, `calf-prices.js`, `mobile.css`(PC 페이지 반응형용)
+  - 모바일: `app.html`, `app.js`, `app.css`
+  - 공용: `calf-chart.js`, `calf-chart.css`, `thankscow-brand.css/js`, `*.json` 데이터
+- 모바일을 바꾸면 `service-worker.js`의 `CACHE` 버전과 `app.html`의 `?v=` 값을 올린다.
+- **수소는 다루지 않는다.** 분류는 거세우 · 암소 · 육우 거세우만. (판정두수 합계는 암·수·거세 전체라 그대로 둠)
+- 수정 전 변경 범위를 확인하고, 반영 후 PC·모바일 화면을 둘 다 열어서 확인한다.
+- 공식 원자료에 없는 값을 임의로 만들거나 보정하지 않는다.
+
+## 데이터 메모
+- 자동 수집: GitHub Actions `Hanwoo Daily Update`(매일 18:15 KST, main에 push할 때도 실행), 송아지 가격은 `calf-price.yml`.
+- 2025-10 사육두수(288.9만 두)와 2025-12 거세우 경락가격(21,296원, 10월과 같음)은 공식 원자료를 다시 확인한 결과 실제 공표값임(2026-12-03). 사육두수 2025-10은 그래프에서만 제외해 표시.
+- 송아지: 카드 = 최근 조사일 가격, 그래프 = 아그로픽 월평균 재집계, "공식 발표 월평균" = 축평원 월평균. 세 값은 기준이 달라 서로 다를 수 있음.
+
+## 작업 이력
+- 2026-12-03: 전체 점검 후 수정(수소 제거, 모바일 표/스크롤, 송아지 라벨, 그래프 겹침, 관리자 패널 숨김, 캐시 등). 수집기가 미발표 월 때문에 과거 월 재확인을 못 하던 버그 수정.
