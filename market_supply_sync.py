@@ -218,6 +218,17 @@ def collect_table(ctx,table_id,parser,months):
             collected.update(rows);sub.update(parts)
         except Exception as exc:
             print('Historical source query failed; no invented values:',table_id,batch,str(exc)[:220])
+            # One unpublished month (e.g. the current month) must not hide the others in the batch.
+            if len(batch)>1:
+                for mo in batch:
+                    key=mo[:4]+'-'+mo[4:]
+                    try:
+                        rows,parts=parser(query_months(ctx,table_id,original_form,[mo]))
+                        if key not in rows:raise ValueError('Official source omitted requested month '+key)
+                        collected.update(rows);sub.update(parts)
+                        print('Single-month recheck ok:',table_id,key)
+                    except Exception as one:
+                        print('Single-month recheck failed; no invented values:',table_id,key,str(one)[:160])
     return collected,sub
 
 def verify_records(records):
