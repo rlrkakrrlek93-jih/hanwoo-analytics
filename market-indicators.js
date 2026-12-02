@@ -14,7 +14,7 @@ priceCard.append(el('small','','한우 거세우 경락단가 (원/kg)'),el('str
 cards.append(stock,flow,priceCard);card.append(cards);
 const legend=el('div','mk-legend');legend.setAttribute('aria-label','연도별 표시 여부');
 const filter=el('div','mk-filter');filter.append(el('span','','경락가격 성별:'),el('span','','공식 발표값 기준'));
-const select=el('select');for(const [value,label] of [['steer','거세우'],['female','암소']]){const op=el('option','',label);op.value=value;select.append(op)}filter.insertBefore(select,filter.children[1]);
+const select=el('select');for(const [value,label] of [['steer','거세우'],['female','암소'],['beef_steer','육우 거세우']]){const op=el('option','',label);op.value=value;select.append(op)}filter.insertBefore(select,filter.children[1]);
 const numberToggle=el('label','mk-value-toggle');
 const numberCheck=el('input');numberCheck.type='checkbox';numberCheck.checked=true;
 numberCheck.setAttribute('aria-label','그래프 숫자 표시');
@@ -150,7 +150,7 @@ function draw(rows){
     get:r=>reviewedInventory(r,a),div:10000},
   {key:'graded_head',title:'판정두수',unit:'천 두',y0:214,y1:322,
     get:r=>r.graded_head,div:1000},
-  {key:'auction_price',title:'경락가격 ('+({steer:'거세우',female:'암소'}[sex]||'거세우')+')',unit:'원/kg',
+  {key:'auction_price',title:'경락가격 ('+({steer:'거세우',female:'암소',beef_steer:'육우 거세우'}[sex]||'거세우')+')',unit:'원/kg',
     y0:375,y1:483,get:r=>r.auction_price_by_sex?.[sex],div:1}
  ];
  for(let month=1;month<=12;month++){
@@ -214,8 +214,8 @@ function draw(rows){
 let cachedRows=[];
 function renderPrice(){
  if(!cachedRows.length)return;
- const type=select.value,label={steer:'거세우',female:'암소'}[type]||'거세우';
- priceCard.querySelector('small').textContent='한우 '+label+' 경락단가 (원/kg)';
+ const type=select.value,label={steer:'한우 거세우',female:'한우 암소',beef_steer:'육우 거세우'}[type]||'한우 거세우';
+ priceCard.querySelector('small').textContent=label+' 경락단가 (원/kg)';
  const last=cachedRows.at(-1),prev=cachedRows.at(-2),p=last.auction_price_by_sex?.[type],prior=prev?.auction_price_by_sex?.[type];
  priceCard.querySelector('strong').textContent=Number.isFinite(p)?p.toLocaleString('ko-KR')+'원/kg':'—';
  priceCard.querySelector('em').textContent=Number.isFinite(p)&&Number.isFinite(prior)?

@@ -7,7 +7,7 @@ const fmt=(n,d=0)=>(n===null||n===undefined||n===''||!Number.isFinite(Number(n))
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const validLink=u=>{try{const x=new URL(u,location.href);return x.protocol==='https:'?esc(x.href):'#'}catch(_){return '#'}};
 const yearColors={'2022':'#8969c0','2023':'#c76e78','2024':'#4c83bd','2025':'#d69a45','2026':'#2c9481'};
-const names={steer:'거세우',female:'암소'};
+const names={steer:'거세우',female:'암소',beef_steer:'육우 거세우'};
 const screenNames=['home','market','semen','quality'];
 const state={data:{},screen:'home',metric:'price',sex:'steer',marketMonth:10,semenMonth:7,marketYears:new Set(['2024','2025','2026']),semenYears:new Set(['2022','2023','2024','2025','2026']),qualitySex:'거세우',qualityBreed:'hanwoo',qualityMonth:'',beefMonth:'',qualityMetric:'weight',beefMetric:'grade1plus',qualityMode:'month',calfSex:'male'};
 let loading=false,installPrompt=null;

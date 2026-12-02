@@ -14,6 +14,9 @@ def mock_response():
         vals=[num,650,460,12,95,62,6,price]
         rows+='<tr><td>한우</td><td>%s</td><td>전체</td>%s</tr>'%(sex,''.join(
             '<td title="%d">%d</td>'%(v,v) for v in vals))
+    # 육우 거세우 row: price only; its head count must not enter the Hanwoo total
+    rows+='<tr><td>육우</td><td>거세</td><td>전체</td>%s</tr>'%''.join(
+        '<td title="%d">%d</td>'%(v,v) for v in [5000,780,437,7,74,61,2,12033])
     return {'result':['<table id="mainTable">'+header+'<tbody>'+rows+'</tbody></table>']}
 
 class TestHistoricalPrice(unittest.TestCase):
@@ -27,7 +30,7 @@ class TestHistoricalPrice(unittest.TestCase):
         counts,parts=parse_grading(mock_response())
         self.assertEqual(counts['2024-01'],102500)
         price=parts['2024-01']['auction_price_by_sex']
-        self.assertEqual(price,{'female':16600,'male':11500,'steer':19800})
+        self.assertEqual(price,{'female':16600,'male':11500,'steer':19800,'beef_steer':12033})
     def test_no_fabricated_overall_price(self):
         count,parts=parse_grading(mock_response())
         d=build({'2024-01':3200000},{'2024-01':{'breeding':400000,'fattening':400000,'integrated':2400000}},

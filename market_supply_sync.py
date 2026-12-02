@@ -112,13 +112,22 @@ def parse_grading(response):
             indexes.setdefault(mo,{})[metric]=i
     if set(indexes)!=expected or any(set(v)!={'T001','T008'} for v in indexes.values()):
         raise ValueError('National graded count and auction price fields missing')
-    grouped={};prices={};breed=sex=''
+    grouped={};prices={};beef_prices={};breed=sex=''
     for tr in table.select('tbody tr'):
         c=cells(tr)
         if len(c)<4:continue
         labels=[x.get_text(' ',strip=True) for x in c[:3]]
         breed=labels[0] or breed
         sex=labels[1] or sex
+        if breed=='육우' and sex=='거세' and labels[2]=='전체':
+            # 육우 거세우 auction price from the same official table (no head counts mixed into Hanwoo totals)
+            for month_code,fieldpos in indexes.items():
+                if 3+fieldpos['T008']>=len(c):continue
+                try:
+                    bp=strict_int(c[3+fieldpos['T008']])
+                    if 1000<=bp<=100000:beef_prices[month_code[1:5]+'-'+month_code[5:]]=bp
+                except ValueError:pass
+            continue
         if breed!='한우' or sex not in SEXES or labels[2]!='전체':continue
         for month_code,fieldpos in indexes.items():
             countidx=fieldpos['T001']
@@ -148,7 +157,8 @@ def parse_grading(response):
                         'auction_price_by_sex':{
                           'female':prices.get((month,'암')),
                           'male':prices.get((month,'수')),
-                          'steer':prices.get((month,'거세'))}}
+                          'steer':prices.get((month,'거세')),
+                          'beef_steer':beef_prices.get(month)}}
     return result,details
 
 def capture(ctx,table_id):
@@ -251,7 +261,7 @@ def verify_records(records):
         if price is not None:
             if not isinstance(price,dict):raise ValueError('Invalid auction price object')
             for sex,val in price.items():
-                if sex not in ('female','male','steer') or (val is not None and (type(val) is not int or not 1000<=val<=100000)):
+                if sex not in ('female','male','steer','beef_steer') or (val is not None and (type(val) is not int or not 1000<=val<=100000)):
                     raise ValueError('Invalid auction price '+mo+' '+sex)
     return True
 
@@ -297,7 +307,8 @@ def main():
                 missing_price={x for x in all_months if
                     (r:=stored.get(x[:4]+'-'+x[4:])) is not None and
                     ('auction_price_by_sex' not in r or
-                     any(r.get('auction_price_by_sex',{}).get(k) is None for k in ('steer','female')))}
+                     any(r.get('auction_price_by_sex',{}).get(k) is None for k in ('steer','female')) or
+                     'beef_steer' not in r.get('auction_price_by_sex',{}))}  # one-time 육우 거세우 backfill
                 months=sorted(recent|missing|missing_price|{'202510','202512'})  # Always independently recheck anomalous 2025-10 inventory and 2025-12 steer price (same value as 2025-10)
                 print('Monthly source check:',len(months),'months;',len(missing),'new,',len(missing_price),'missing price,',len(recent),'recent')
                 inv,inv_parts=collect_table(ctx,INVENTORY_TABLE,parse_inventory,months)
