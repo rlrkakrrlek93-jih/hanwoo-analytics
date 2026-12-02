@@ -7,7 +7,7 @@ const fmt=(n,d=0)=>(n===null||n===undefined||n===''||!Number.isFinite(Number(n))
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const validLink=u=>{try{const x=new URL(u,location.href);return x.protocol==='https:'?esc(x.href):'#'}catch(_){return '#'}};
 const yearColors={'2022':'#8969c0','2023':'#c76e78','2024':'#4c83bd','2025':'#d69a45','2026':'#2c9481'};
-const names={steer:'거세우',female:'암소',male:'수소'};
+const names={steer:'거세우',female:'암소'};
 const screenNames=['home','market','semen','quality'];
 const state={data:{},screen:'home',metric:'price',sex:'steer',marketMonth:10,semenMonth:7,marketYears:new Set(['2024','2025','2026']),semenYears:new Set(['2022','2023','2024','2025','2026']),qualitySex:'거세우',qualityBreed:'hanwoo',qualityMonth:'',beefMonth:'',qualityMetric:'weight',beefMetric:'grade1plus',qualityMode:'month',calfSex:'male'};
 let loading=false,installPrompt=null;
@@ -22,6 +22,7 @@ function setScreen(name,scroll=true){
  for(const section of document.querySelectorAll('.app-screen'))section.hidden=section.dataset.screen!==screen;
  for(const tab of tabs){if(tab.dataset.tab===screen)tab.setAttribute('aria-current','page');else tab.removeAttribute('aria-current')}
  if(scroll)window.scrollTo({top:0,behavior:'instant'});
+ if(typeof scrollToLatest==='function')scrollToLatest(document.querySelector('.app-screen[data-screen="'+screen+'"]'));
  document.title=({home:'홈',market:'시장 분석',semen:'정액 판매량',quality:'품질 성적'}[screen])+' | '+logoText;
 }
 function route(){const value=location.hash.replace('#','')||'home';const aliases={marketScope:'market',semenSalesScope:'semen',details:'quality',grades:'quality'};setScreen(aliases[value]||value)}
@@ -135,7 +136,10 @@ function lineChart(series,{label,unit,metric,monthKey}){
  const entries=series.flatMap(s=>s.values.filter(r=>Number.isFinite(r.value)).map(r=>r.value));
  if(!entries.length)return '<div class="loading-block">그래프 데이터가 없습니다.</div>';
  const low=Math.min(...entries),high=Math.max(...entries);
- const spread=Math.max(high-low,1),min=Math.max(0,low-spread*.17),max=high+spread*.17;
+ // Small monthly swings (e.g. carcass weight 483~489kg) shouldn't look like big jumps.
+ const floor=metric==='quality'&&unit==='kg'?24:1;
+ const extra=Math.max(0,floor-(high-low))/2;
+ const spread=Math.max(high-low,1),min=Math.max(0,low-extra-spread*.17),max=high+extra+spread*.17;
  const x=m=>28+(m-1)*(304/11),y=v=>160-(v-min)/(max-min)*122;
  const ticks=[0,1,2,3].map(i=>({v:min+(max-min)*i/3,y:160-i*(122/3)}));
  const axis=ticks.map(z=>'<line x1="28" y1="'+z.y.toFixed(1)+'" x2="332" y2="'+z.y.toFixed(1)+'" stroke="#edf1eb"/><text x="26" y="'+(z.y+3).toFixed(1)+'" text-anchor="end" font-size="8" fill="#9ca89f">'+esc(shortNum(z.v))+'</text>').join('');
@@ -182,6 +186,11 @@ function marketSeries(){
 function calfPriceRecords(d){
  return (d?.records||[]).filter(r=>r.region==='전국'&&/^20\d{2}-\d{2}-\d{2}$/.test(r.date)&&Number.isFinite(r.male_6_7)&&Number.isFinite(r.female_6_7)&&r.male_6_7>500&&r.female_6_7>500).sort((a,b)=>a.date.localeCompare(b.date));
 }
+function calfGapNote(d,month){
+ const cm=month?window.HanwooCalfChart?.seriesValue(d,month.month,'male_6_7'):null,cf=month?window.HanwooCalfChart?.seriesValue(d,month.month,'female_6_7'):null;
+ if((Number.isFinite(cm)&&cm!==month.male_6_7)||(Number.isFinite(cf)&&cf!==month.female_6_7))return '같은 달 그래프 값(재집계)은 수 '+calfWon(cm)+' · 암 '+calfWon(cf)+'으로, 집계 방식이 달라 차이가 있습니다. 조사일 가격과 월평균도 서로 다른 집계기간입니다.';
+ return '조사일 가격과 월평균은 서로 다른 집계기간입니다.';
+}
 function calfWon(n){return Number.isFinite(n)?fmt(n*1000)+'원':'—'}
 function calfPriceSection(d,mini=false){
  const list=calfPriceRecords(d),last=list.at(-1);
@@ -189,12 +198,12 @@ function calfPriceSection(d,mini=false){
  const localLink='https://xn--e20bw05b.kr/dashboard/main';
  const officialLink='https://www.ekapepia.com/v3/price/livestock/cow/producer.do';
  const month=(d.monthly_reference||[]).filter(r=>r.region==='전국'&&/^20\d{2}-\d{2}$/.test(r.month)&&Number.isFinite(r.male_6_7)&&Number.isFinite(r.female_6_7)).sort((a,b)=>a.month.localeCompare(b.month)).at(-1);
- const head='<div class="calf-mobile-head"><div><span class="calf-mobile-kicker">CALF MARKET</span><h2>한우 송아지 전국 평균가격</h2><p>6~7개월령 · 수송아지/암송아지</p></div><small>'+esc(last.date.replaceAll('-','.'))+' 확인</small></div>';
- const cards='<div class="calf-mobile-cards"><div><span>수송아지</span><strong>'+esc(calfWon(last.male_6_7))+'</strong></div><div class="female"><span>암송아지</span><strong>'+esc(calfWon(last.female_6_7))+'</strong></div></div>';
+ const head='<div class="calf-mobile-head"><div><span class="calf-mobile-kicker">CALF MARKET</span><h2>한우 송아지 전국 평균가격</h2><p>6~7개월령 · 수송아지/암송아지</p></div><small>최근 조사일 '+esc(last.date.replaceAll('-','.'))+'</small></div>';
+ const cards='<div class="calf-mobile-cards"><div><span>수송아지</span><strong>'+esc(calfWon(last.male_6_7))+'</strong></div><div class="female"><span>암송아지</span><strong>'+esc(calfWon(last.female_6_7))+'</strong></div></div><p class="calf-mobile-survey">'+esc(last.date.slice(5).replace('-','.'))+' 가축시장 조사 가격 · 전국 · 6~7개월령</p>';
  const note=mini?'<a class="calf-mobile-more" href="#market">송아지 시세 자세히 보기 ↗</a>':
- '<div class="calf-mobile-reference">전월 공식 평균'+(month?' · '+esc(month.month.replace('-','년 ')+'월'):'')+
+ '<div class="calf-mobile-reference">공식 발표 월평균'+(month?' · '+esc(month.month.replace('-','년 ')+'월'):'')+
  '<div>수송아지 <strong>'+(month?esc(calfWon(month.male_6_7)):'—')+'</strong></div><div>암송아지 <strong>'+(month?esc(calfWon(month.female_6_7)):'—')+'</strong></div></div>'+
- '<p class="calf-mobile-note">확인일별 가격과 전월 평균은 다른 집계기간입니다. 지역별 시세는 공식 전국평균과 동일 기준으로 검증되지 않아 임의 평균을 제공하지 않습니다.</p>'+
+ '<p class="calf-mobile-note">'+calfGapNote(d,month)+' 지역별 시세는 공식 전국평균과 동일 기준으로 검증되지 않아 임의 평균을 제공하지 않습니다.</p>'+
  '<div class="calf-mobile-links"><a href="'+localLink+'" target="_blank" rel="noopener noreferrer">지역 가축시장 확인 ↗</a><a href="'+officialLink+'" target="_blank" rel="noopener noreferrer">가격 원문 ↗</a></div>';
  const history=mini?'':'<div class="calf-mobile-history"><h3>2024~2026년 월별 송아지 가격 흐름</h3><div class="tc-calf-sex-picker" role="group" aria-label="송아지 가격 성별"><button type="button" data-calf-sex="male" aria-pressed="'+(state.calfSex==='male')+'">수송아지</button><button type="button" data-calf-sex="female" aria-pressed="'+(state.calfSex==='female')+'">암송아지</button></div>'+(window.HanwooCalfChart?.render(d,state.calfSex,true)||'<p>월별 데이터 확인 중</p>')+'</div>';
  return '<section class="paper-card calf-mobile '+(mini?'calf-mobile-mini':'')+'" aria-label="전국 한우 송아지 가격">'+head+cards+history+note+'</section>';
@@ -227,13 +236,14 @@ function renderMarket(){
  const flagged=state.metric==='inventory'&&m.records.some(r=>inventoryOutlier(r,m.records));
  const validationNote=flagged?'<p class="chart-note" style="color:#a36a44;padding:0 3px 9px">※ 2025년 10월 사육두수는 전후 월과 큰 차이가 있어 원자료 재확인 전까지 그래프·표에서 제외합니다. 임의 보정값을 사용하지 않습니다.</p>':'';
  const table='<div class="data-table-card"><div class="data-table-header"><h2>월별 전체 수치</h2><span class="meta-dot">'+marketUnit(state.metric)+'</span></div>'+
- '<div class="scroll-table"><table class="data-table"><thead><tr><th>월</th><th>2024년</th><th>2025년</th><th>2026년</th></tr></thead><tbody>'+tableRows+'</tbody></table></div><p class="table-hint">숫자는 공표된 원자료 기준 · 미발표 월은 — 표시</p></div>';
+ '<div class="scroll-table"><table class="data-table fit-table"><thead><tr><th>월</th><th>2024년</th><th>2025년</th><th>2026년</th></tr></thead><tbody>'+tableRows+'</tbody></table></div><p class="table-hint">숫자는 공표된 원자료 기준 · 미발표 월은 — 표시</p></div>';
  $('#marketContent').innerHTML=numbers+controls+sexSelect+selector+
  lineChart(activeYears,{label,unit:marketUnit(state.metric),metric:'market',monthKey:state.marketMonth})+
  validationNote+pills('market',state.marketMonth)+detail+
  headerSmall('월별 비교표','1~12월')+table+
  calfPriceSection(state.data.calf)+
  sourceLine('축산물품질평가원 · 전국 한우 공식 월별 통계',m.source_grading);
+ scrollToLatest($('#marketContent'));
 }
 function semenSeries(){
  const data=state.data.semen;
@@ -242,6 +252,10 @@ function semenSeries(){
  const mon=i+1,r=data.records.find(v=>v.month===year+'-'+String(mon).padStart(2,'0'));
  return {month:mon,value:r?.sold_thousand_str??null};
  })}));
+}
+function scrollToLatest(root){
+ if(!root)return;
+ requestAnimationFrame(()=>root.querySelectorAll('.calf-history-scroll,.scroll-table').forEach(box=>{if(box.scrollWidth>box.clientWidth+4)box.scrollLeft=box.scrollWidth}));
 }
 function renderSemen(){
  const s=state.data.semen;
@@ -267,6 +281,7 @@ function renderSemen(){
  '<div class="paper-card" style="margin:18px 0 5px;background:#fffbf6"><strong style="display:block;font-size:12px;margin-bottom:7px">자료 해석 안내</strong><span style="display:block;color:#89958b;font-size:11px;line-height:1.8">정액 판매량과 실제 인공수정 사용량은 다릅니다. 2022~2025년 5월은 전국한우협회, 이후는 KREI 공표값이므로 제공기관 및 숫자 정밀도가 다릅니다.</span></div>'+
  headerSmall('전체 월별 숫자표','출처 링크 포함')+table+
  sourceLine('전국한우협회·KREI 공식자료',last.source_url);
+ scrollToLatest($('#semenContent'));
 }
 // PC and mobile share the same count-weighted approximation rule for averages.
 // Do not combine grade totals with quality totals; they come from different official tables.

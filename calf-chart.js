@@ -24,11 +24,11 @@ function render(data,sex='male',compact=false){
  const change=delta==null?'비교 자료 없음':(delta>0?'▲ 상승':delta<0?'▼ 하락':'→ 보합')+' '+(delta>0?'+':'')+KR(delta/10)+'만원 ('+(chg>0?'+':'')+KR(chg)+'%)';
  const changeClass=delta==null?'':delta>0?'rising':delta<0?'falling':'stable';
  const all=rows.map(r=>r[key]),min=Math.floor((Math.min(...all)-220)/100)*100,max=Math.ceil((Math.max(...all)+220)/100)*100;
- const w=1030,h=350,l=91,right=970,top=42,bottom=285;
+ const w=1030,h=350,l=128,right=980,top=42,bottom=285;
  const X=m=>l+(m-1)*(right-l)/11;
  const Y=v=>bottom-(v-min)/(max-min)*(bottom-top);
  const series=YEARS.map(y=>({year:y,items:rows.filter(r=>r.month.startsWith(String(y))).map(r=>({month:monthOf(r.month),price:r[key]}))}));
- const grid=[0,1,2,3,4].map(i=>{const py=top+i*(bottom-top)/4,v=max-i*(max-min)/4;return '<path d="M'+l+' '+py+'H'+right+'" stroke="#e8eae6" stroke-width="1"/><text x="'+(l-16)+'" y="'+(py+4)+'" text-anchor="end" font-size="11" fill="#92a099">'+Math.round(v/10)+'</text>';}).join('');
+ const grid=[0,1,2,3,4].map(i=>{const py=top+i*(bottom-top)/4,v=max-i*(max-min)/4;return '<path d="M'+l+' '+py+'H'+right+'" stroke="#e8eae6" stroke-width="1"/><text x="'+(l-40)+'" y="'+(py+4)+'" text-anchor="end" font-size="11" fill="#92a099">'+Math.round(v/10)+'</text>';}).join('');
  const dates=Array.from({length:12},(_,i)=>'<text x="'+X(i+1)+'" y="328" text-anchor="middle" font-size="13" fill="#75887e">'+(i+1)+'월</text>').join('');
  const paths=series.map(s=>{
   let d='';
@@ -41,14 +41,18 @@ function render(data,sex='male',compact=false){
  // Resolve collisions vertically, while preserving line positions and original values.
  let leaders='',labels='';
  for(let m=1;m<=12;m++){
-  const points=series.flatMap(s=>s.items.filter(v=>v.month===m).map(v=>({year:s.year,price:v.price,y:Y(v.price),want:Y(v.price)-12}))).sort((a,b)=>a.want-b.want);
+  const points=series.flatMap(s=>s.items.filter(v=>v.month===m).map(v=>({year:s.year,price:v.price,y:Y(v.price),want:Y(v.price)-12}))).sort((a,b)=>a.y-b.y);
+  // Crowded month: put the lowest value under its own dot instead of on top of another line.
+  if(points.length>1&&points.at(-1).y-points.at(-2).y<34)points.at(-1).want=points.at(-1).y+20;
+  points.sort((a,b)=>a.want-b.want);
   const gap=18,low=23,high=306;
   points.forEach((p,i)=>{p.label=Math.max(low+i*gap,Math.min(p.want,high-(points.length-i-1)*gap));if(i>0)p.label=Math.max(p.label,points[i-1].label+gap)});
   let over=points.length&&points.at(-1).label-high;
   if(over>0)points.forEach(p=>p.label-=over);
   points.forEach(p=>{
    const xx=X(m),c=COLORS[p.year];
-   if(Math.abs(p.label-(p.y-12))>11)leaders+='<path d="M'+xx+' '+(p.y-4).toFixed(1)+'L'+xx+' '+(p.label+3).toFixed(1)+'" stroke="'+c+'" stroke-opacity=".34" stroke-width="1"/>';
+   const below=p.label>p.y;
+   if(Math.abs(p.label-p.want)>11)leaders+='<path d="M'+xx+' '+(below?p.y+5:p.y-4).toFixed(1)+'L'+xx+' '+(below?p.label-11:p.label+3).toFixed(1)+'" stroke="'+c+'" stroke-opacity=".34" stroke-width="1"/>';
    labels+='<text x="'+xx+'" y="'+p.label.toFixed(1)+'" font-size="12" font-weight="'+(p.year===2026?850:720)+'" fill="'+c+'" text-anchor="middle" stroke="white" stroke-width="3" stroke-linejoin="round" paint-order="stroke">'+KR(p.price/10)+'</text>';
   });
  }
@@ -59,7 +63,7 @@ function render(data,sex='male',compact=false){
  }).join('');
  const sexName=sex==='female'?'암송아지':'수송아지';
  return '<div class="calf-history-wrap '+(compact?'is-compact':'')+'">'+
-  '<div class="calf-history-top"><div><strong>'+sexName+' · 2024~2026 월별 가격</strong><small>6~7개월령 · 전국 · 만원/마리</small></div><div class="calf-history-move '+changeClass+'"><span>'+selected.month.replace('-','년 ')+'월</span><b>'+KR(val/10)+'만원</b><small>전월 대비 '+change+'</small></div></div>'+
+  '<div class="calf-history-top"><div><strong>'+sexName+' · 2024~2026 월별 가격</strong><small>6~7개월령 · 전국 · 만원/마리</small></div><div class="calf-history-move '+changeClass+'"><span>'+selected.month.replace('-','년 ')+'월 월평균 (재집계)</span><b>'+KR(val/10)+'만원</b><small>전월 대비 '+change+'</small></div></div>'+
   '<div class="calf-history-legend">'+legend+'</div>'+
   '<div class="calf-history-scroll"><div class="calf-history-canvas"><svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+sexName+' 2024년부터 2026년 월별 가격 비교 그래프. 각 점에 만원 단위 값 표시">'+
   grid+paths+leaders+labels+dates+'</svg></div></div>'+
@@ -68,5 +72,6 @@ function render(data,sex='male',compact=false){
   '<p class="calf-history-source">월별 값: <a href="https://agropick.martius.kr/indicator/calf-'+(sex==='female'?'female':'male')+'" target="_blank" rel="noopener noreferrer">아그로픽 월평균 재집계</a> · 원자료: <a href="https://www.ekapepia.com/v3/price/livestock/cow/producer.do" target="_blank" rel="noopener noreferrer">축산유통정보 다봄</a>. 공식 산지가격 화면의 전월 평균과 집계방식에 따라 다를 수 있습니다. 미발표 월은 연결하지 않습니다.</p>'+
  '</div>';
 }
-window.HanwooCalfChart=Object.freeze({render,valid});
+function seriesValue(data,month,key){const r=valid(data).find(x=>x.month===month);return r?r[key]:null;}
+window.HanwooCalfChart=Object.freeze({render,valid,seriesValue});
 })();

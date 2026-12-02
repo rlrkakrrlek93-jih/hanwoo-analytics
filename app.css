@@ -190,3 +190,8 @@ a{color:inherit}
 .app-screen .calf-mobile-history .calf-history-data{margin-top:15px}
 .app-screen .calf-mobile-history .calf-history-canvas{width:850px}
 .app-screen .calf-mobile-history .calf-history-scroll{border-radius:10px;background:#fff}
+
+/* 2026-12 fixes: 3-year market table fits phone width; calf survey caption */
+.data-table.fit-table{min-width:0;font-size:10.5px}
+.data-table.fit-table th,.data-table.fit-table td{padding:9px 5px}
+.app-screen .calf-mobile-survey{font-size:10px;color:#7d8d82;margin:7px 2px 0}

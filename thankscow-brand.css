@@ -173,3 +173,8 @@
  .app-header .network-flag{font-size:0!important;width:20px;min-width:20px;overflow:hidden;padding:7px 6px}
  .app-header .network-flag i{margin-right:0}
 }
+
+/* 2026-12: admin/data-check panel only with ?admin; readable header signature on light PC header */
+html:not(.show-admin) #hanwooAdminDetails,html:not(.show-admin) #hanwooMobileAdminDetails{display:none!important}
+.top .tc-topbrand{color:#3f5f55;border-color:#e2e6df;background:#fff}
+.top .tc-topbrand .tc-sig-copy small{opacity:.8}
