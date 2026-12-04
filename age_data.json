@@ -2,7 +2,7 @@
   "source": "https://mtrace.go.kr/statHtml/statHtml.do?orgId=323&tblId=DT_323901_A300000005&conn_path=I2",
   "table_id": "DT_323901_A300000005",
   "indicator": "평균도축개월령",
-  "last_success_kst": "2026-12-03 06:37 KST",
+  "last_success_kst": "2026-12-04 10:03 KST",
   "records": [
     {
       "month": "2026-01",
@@ -93,6 +93,16 @@
       "month": "2026-09",
       "sex": "암소",
       "age_months": 52.9
+    },
+    {
+      "month": "2026-10",
+      "sex": "거세우",
+      "age_months": 30.7
+    },
+    {
+      "month": "2026-10",
+      "sex": "암소",
+      "age_months": 53.0
     }
   ]
 }
