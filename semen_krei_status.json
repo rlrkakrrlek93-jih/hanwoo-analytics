@@ -1,15 +1,11 @@
 {
-  "checked_at_kst": "2026-12-03 06:39 KST",
-  "status": "verified_no_new_months",
+  "checked_at_kst": "2026-12-04 10:04 KST",
+  "status": "source_unverifiable",
   "last_verified_month": "2026-07",
   "new_months": [],
-  "verified_issues": [
-    "2026-09",
-    "2026-06",
-    "2026-03"
-  ],
+  "verified_issues": [],
   "source_errors": [
-    "2026-12 OCR rejection: No OCR table passed independent official controls"
+    "KREI publication index: HTTPSConnectionPool(host='www.aglook.kr', port=443): Max retries exceeded with url: /main/uObserveMonth/OVR0000000015?queryType=2026 (Caused by SSLError(SSLCert"
   ],
   "conflicts_preserved": [],
   "method": "KREI official image-PDF OCR with strict historical control and published total verification"
