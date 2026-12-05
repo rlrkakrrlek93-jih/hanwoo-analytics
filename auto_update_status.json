@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at_kst": "2026-12-04 10:06 KST",
+  "checked_at_kst": "2026-12-05 16:42 KST",
   "kind": "collector_run_status_not_official_release_time",
   "note": "수집 성공은 공식 데이터의 새 월 공개를 의미하지 않습니다. 갱신 월은 각 지표별 공표 시점에 따릅니다.",
   "datasets": {
@@ -10,7 +10,7 @@
       "collector_outcome": "success",
       "latest_published_month": "2026-10",
       "record_count": 20,
-      "last_collected_at_kst": "2026-12-04 10:02 KST",
+      "last_collected_at_kst": "2026-12-05 16:37 KST",
       "state": "reported_data_preserved"
     },
     "grades": {
@@ -19,7 +19,7 @@
       "collector_outcome": "success",
       "latest_published_month": "2026-10",
       "record_count": 20,
-      "last_collected_at_kst": "2026-12-04 10:02 KST",
+      "last_collected_at_kst": "2026-12-05 16:38 KST",
       "state": "reported_data_preserved"
     },
     "ages": {
@@ -28,7 +28,7 @@
       "collector_outcome": "success",
       "latest_published_month": "2026-10",
       "record_count": 20,
-      "last_collected_at_kst": "2026-12-04 10:03 KST",
+      "last_collected_at_kst": "2026-12-05 16:38 KST",
       "state": "reported_data_preserved"
     },
     "market": {
@@ -37,7 +37,7 @@
       "collector_outcome": "success",
       "latest_published_month": "2026-10",
       "record_count": 34,
-      "last_collected_at_kst": "2026-12-04 10:03 KST",
+      "last_collected_at_kst": "2026-12-05 16:39 KST",
       "state": "reported_data_preserved"
     },
     "semen_association": {
@@ -58,11 +58,11 @@
       "last_collected_at_kst": "2026-11-21",
       "state": "check_failed",
       "krei_check_status": "source_unverifiable",
-      "krei_last_check_at": "2026-12-04 10:04 KST",
+      "krei_last_check_at": "2026-12-05 16:39 KST",
       "krei_verified_issues": [],
       "krei_new_months": [],
       "krei_source_errors": [
-        "KREI publication index: HTTPSConnectionPool(host='www.aglook.kr', port=443): Max retries exceeded with url: /main/uObserveMonth/OVR0000000015?queryType=2026 (Caused by SSLError(SSLCert"
+        "KREI publication index: HTTPSConnectionPool(host='www.aglook.kr', port=443): Read timed out. (read timeout=30)"
       ],
       "krei_conflicts_preserved": []
     },
