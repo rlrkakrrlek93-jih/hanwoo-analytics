@@ -1,11 +1,11 @@
 {
-  "checked_at_kst": "2026-12-05 16:39 KST",
+  "checked_at_kst": "2026-12-06 16:25 KST",
   "status": "source_unverifiable",
   "last_verified_month": "2026-07",
   "new_months": [],
   "verified_issues": [],
   "source_errors": [
-    "KREI publication index: HTTPSConnectionPool(host='www.aglook.kr', port=443): Read timed out. (read timeout=30)"
+    "KREI publication index: HTTPSConnectionPool(host='www.aglook.kr', port=443): Max retries exceeded with url: /main/uObserveMonth/OVR0000000015?queryType=2026 (Caused by SSLError(SSLCert"
   ],
   "conflicts_preserved": [],
   "method": "KREI official image-PDF OCR with strict historical control and published total verification"
