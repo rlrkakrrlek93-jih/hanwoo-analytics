@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at_kst": "2026-12-09 21:48 KST",
+  "checked_at_kst": "2026-12-09 23:55 KST",
   "kind": "collector_run_status_not_official_release_time",
   "note": "수집 성공은 공식 데이터의 새 월 공개를 의미하지 않습니다. 갱신 월은 각 지표별 공표 시점에 따릅니다.",
   "datasets": {
@@ -10,7 +10,7 @@
       "collector_outcome": "success",
       "latest_published_month": "2026-11",
       "record_count": 22,
-      "last_collected_at_kst": "2026-12-09 21:44 KST",
+      "last_collected_at_kst": "2026-12-09 23:50 KST",
       "state": "reported_data_preserved"
     },
     "grades": {
@@ -19,7 +19,7 @@
       "collector_outcome": "success",
       "latest_published_month": "2026-11",
       "record_count": 22,
-      "last_collected_at_kst": "2026-12-09 21:44 KST",
+      "last_collected_at_kst": "2026-12-09 23:50 KST",
       "state": "reported_data_preserved"
     },
     "ages": {
@@ -28,7 +28,7 @@
       "collector_outcome": "success",
       "latest_published_month": "2026-10",
       "record_count": 20,
-      "last_collected_at_kst": "2026-12-09 21:44 KST",
+      "last_collected_at_kst": "2026-12-09 23:51 KST",
       "state": "reported_data_preserved"
     },
     "market": {
@@ -37,7 +37,7 @@
       "collector_outcome": "success",
       "latest_published_month": "2026-11",
       "record_count": 35,
-      "last_collected_at_kst": "2026-12-09 21:45 KST",
+      "last_collected_at_kst": "2026-12-09 23:51 KST",
       "state": "reported_data_preserved"
     },
     "semen_association": {
@@ -46,7 +46,7 @@
       "collector_outcome": "success",
       "latest_published_month": "2026-10",
       "record_count": 58,
-      "last_collected_at_kst": "2026-12-09 21:46 KST",
+      "last_collected_at_kst": "2026-12-09 23:52 KST",
       "state": "reported_data_preserved"
     },
     "semen_krei": {
@@ -55,10 +55,10 @@
       "collector_outcome": "success",
       "latest_published_month": "2026-10",
       "record_count": 58,
-      "last_collected_at_kst": "2026-12-09 21:46 KST",
+      "last_collected_at_kst": "2026-12-09 23:52 KST",
       "state": "reported_data_preserved",
       "krei_check_status": "updated",
-      "krei_last_check_at": "2026-12-09 21:46 KST",
+      "krei_last_check_at": "2026-12-09 23:52 KST",
       "krei_verified_issues": [
         "2026-12",
         "2026-09",
@@ -66,12 +66,18 @@
         "2026-03"
       ],
       "krei_new_months": [
-        "2026-08",
-        "2026-09",
-        "2026-10"
+        "2026-06"
       ],
       "krei_source_errors": [],
-      "krei_conflicts_preserved": []
+      "krei_conflicts_preserved": [
+        {
+          "month": "2026-06",
+          "saved": 179.3,
+          "new": 179.4,
+          "report": "2026-12",
+          "action": "revised_to_newer_KREI_report"
+        }
+      ]
     },
     "beef": {
       "label": "육우 거세우",
