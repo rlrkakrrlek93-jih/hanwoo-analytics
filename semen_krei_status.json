@@ -1,16 +1,19 @@
 {
-  "checked_at_kst": "2026-12-09 21:35 KST",
-  "status": "verified_no_new_months",
-  "last_verified_month": "2026-07",
-  "new_months": [],
+  "checked_at_kst": "2026-12-09 21:46 KST",
+  "status": "updated",
+  "last_verified_month": "2026-10",
+  "new_months": [
+    "2026-08",
+    "2026-09",
+    "2026-10"
+  ],
   "verified_issues": [
+    "2026-12",
     "2026-09",
     "2026-06",
     "2026-03"
   ],
-  "source_errors": [
-    "2026-12 OCR rejection: No OCR table passed independent official controls"
-  ],
+  "source_errors": [],
   "conflicts_preserved": [],
   "method": "KREI official image-PDF OCR with strict historical control and published total verification"
 }

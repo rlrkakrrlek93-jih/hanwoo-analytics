@@ -6,8 +6,8 @@
   "source": "전국한우협회 한우동향분석 <표 6> (원자료: 농협경제지주 한우개량사업소)",
   "source_report_2024": "https://www.ihanwoo.org/file_c/file_download?fname=ax_6049658841.pdf&furl=%2Fupload&orifname=2025%EB%85%84+2%EC%9B%94+%ED%95%9C%EC%9A%B0+%EB%8F%99%ED%96%A5+%EB%B6%84%EC%84%9D.pdf",
   "source_report_2025": "https://www.ihanwoo.org/file_c/file_download?furl=/upload&fname=ax_9838022113.pdf&orifname=2025%EB%85%84+6%EC%9B%94+%ED%95%9C%EC%9A%B0+%EB%8F%99%ED%96%A5+%EB%B6%84%EC%84%9D.pdf",
-  "coverage": "2022-01 ~ 2026-07 (공식 출처가 확인된 55개월; 2026-08 이후 월별 표 미확보)",
-  "last_verified_kst": "2026-11-21",
+  "coverage": "2022-01 ~ 2026-10 (공식 확인된 월만)",
+  "last_verified_kst": "2026-12-09 21:46 KST",
   "records": [
     {
       "month": "2022-01",
@@ -323,6 +323,30 @@
       "sold_thousand_str": 171.3,
       "source_url": "https://www.aglook.kr/main/uObserveMonth/OVR0000000015/download/8752/ORGTEXT_FILE",
       "source_name": "한국농촌경제연구원(KREI) 2026년 9월 한육우 축산관측",
+      "source_unit": "천 스트로 (소수 첫째 자리)",
+      "source_type": "국책연구기관 공표 / 원자료 농협중앙회 가축개량원"
+    },
+    {
+      "month": "2026-08",
+      "sold_thousand_str": 215.4,
+      "source_url": "https://www.aglook.kr/main/uObserveMonth/OVR0000000015/download/8796/ORGTEXT_FILE",
+      "source_name": "한국농촌경제연구원(KREI) 2026년 12월 한육우 축산관측",
+      "source_unit": "천 스트로 (소수 첫째 자리)",
+      "source_type": "국책연구기관 공표 / 원자료 농협중앙회 가축개량원"
+    },
+    {
+      "month": "2026-09",
+      "sold_thousand_str": 213.7,
+      "source_url": "https://www.aglook.kr/main/uObserveMonth/OVR0000000015/download/8796/ORGTEXT_FILE",
+      "source_name": "한국농촌경제연구원(KREI) 2026년 12월 한육우 축산관측",
+      "source_unit": "천 스트로 (소수 첫째 자리)",
+      "source_type": "국책연구기관 공표 / 원자료 농협중앙회 가축개량원"
+    },
+    {
+      "month": "2026-10",
+      "sold_thousand_str": 194.4,
+      "source_url": "https://www.aglook.kr/main/uObserveMonth/OVR0000000015/download/8796/ORGTEXT_FILE",
+      "source_name": "한국농촌경제연구원(KREI) 2026년 12월 한육우 축산관측",
       "source_unit": "천 스트로 (소수 첫째 자리)",
       "source_type": "국책연구기관 공표 / 원자료 농협중앙회 가축개량원"
     }
