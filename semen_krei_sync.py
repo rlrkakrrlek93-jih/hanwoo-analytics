@@ -223,17 +223,32 @@ def merge(previous,candidates):
     last_closed=now().year*12+now().month-2
     new=[]
     conflicts=[]
-    for issue,url,rows in candidates:
+    seen=set()
+    def issue_of(record):
+        m=re.search(r"(20\d{2})년\s*(\d{1,2})월 한육우",record.get("source_name",""))
+        return f"{int(m.group(1)):04d}-{int(m.group(2)):02d}" if m else None
+    # Newest report first: KREI's latest publication is the current official figure.
+    for issue,url,rows in sorted(candidates,key=lambda c:c[0],reverse=True):
         for year,vals in rows.items():
             if year<2025:continue
             for i,value in enumerate(vals):
                 if year*12+i>last_closed:continue
                 month=f"{year}-{i+1:02d}"
+                if month in seen:continue
+                seen.add(month)
                 prior=old.get(month)
                 if prior is not None:
-                    if abs(float(prior["sold_thousand_str"])-value)>.11 and "KREI" in prior.get("source_name",""):
-                        conflicts.append({"month":month,"saved":prior["sold_thousand_str"],"new":value,"report":issue})
-                    continue
+                    prior_issue=issue_of(prior)
+                    differs=abs(float(prior["sold_thousand_str"])-value)>.05
+                    if differs and "KREI" in prior.get("source_name","") and prior_issue and prior_issue<issue:
+                        # KREI revised its own earlier figure in a newer report: adopt the revision.
+                        conflicts.append({"month":month,"saved":prior["sold_thousand_str"],"new":value,
+                                          "report":issue,"action":"revised_to_newer_KREI_report"})
+                    elif differs and "KREI" in prior.get("source_name",""):
+                        conflicts.append({"month":month,"saved":prior["sold_thousand_str"],"new":value,"report":issue,"action":"kept"})
+                        continue
+                    else:
+                        continue
                 old[month]={"month":month,"sold_thousand_str":value,"source_url":url,
                   "source_name":f"한국농촌경제연구원(KREI) {issue[:4]}년 {int(issue[5:])}월 한육우 축산관측",
                   "source_unit":"천 스트로 (소수 첫째 자리)",
