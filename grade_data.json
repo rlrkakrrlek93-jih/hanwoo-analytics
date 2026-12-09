@@ -1,7 +1,7 @@
 {
   "source": "https://mtrace.go.kr/statHtml/statHtml.do?orgId=323&tblId=DT_323903_E1050005&conn_path=I3",
   "table_id": "DT_323903_E1050005",
-  "last_success_kst": "2026-12-08 19:54 KST",
+  "last_success_kst": "2026-12-09 20:12 KST",
   "records": [
     {
       "month": "2026-01",
@@ -542,6 +542,60 @@
         }
       },
       "count": 27644
+    },
+    {
+      "month": "2026-11",
+      "sex": "거세우",
+      "grades": {
+        "1++": {
+          "count": 15227,
+          "rate": 48.2
+        },
+        "1+": {
+          "count": 8562,
+          "rate": 27.1
+        },
+        "1": {
+          "count": 5587,
+          "rate": 17.7
+        },
+        "2": {
+          "count": 1950,
+          "rate": 6.2
+        },
+        "3": {
+          "count": 229,
+          "rate": 0.7
+        }
+      },
+      "count": 31577
+    },
+    {
+      "month": "2026-11",
+      "sex": "암소",
+      "grades": {
+        "1++": {
+          "count": 4645,
+          "rate": 17.3
+        },
+        "1+": {
+          "count": 5780,
+          "rate": 21.5
+        },
+        "1": {
+          "count": 7552,
+          "rate": 28.1
+        },
+        "2": {
+          "count": 5846,
+          "rate": 21.8
+        },
+        "3": {
+          "count": 2949,
+          "rate": 11.0
+        }
+      },
+      "count": 26845
     }
   ]
 }
