@@ -183,7 +183,12 @@ def read_table_on_page(page,existing):
         # Rows must contain January through last disclosed month without gaps.
         ordered=list(range(1,len(cells)+1))
         if not cells or sorted(cells)!=ordered:continue
-        if any(not 25<=cells[m][0]<=400 or cells[m][1]<72 for m in ordered):
+        # Low OCR confidence is tolerated only for a cell that equals an
+        # independently known official value (it is verified, not guessed).
+        def trusted(m):
+            known=known_value(existing,year,m)
+            return cells[m][1]>=72 or (known is not None and abs(cells[m][0]-known)<=.05)
+        if any(not 25<=cells[m][0]<=400 or not trusted(m) for m in ordered):
             continue
         nums=[cells[m][0] for m in ordered]
         if total is None or abs(sum(nums)-total)>2.5:continue
