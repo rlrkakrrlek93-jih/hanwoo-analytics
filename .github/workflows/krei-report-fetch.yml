@@ -1,0 +1,35 @@
+name: Fetch latest KREI Hanwoo outlook PDF (diagnostic)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests beautifulsoup4 cryptography certifi pymupdf pillow pytesseract
+      - name: Download official report PDFs (read-only)
+        run: |
+          mkdir -p krei_debug
+          python - <<'PY'
+          import re,sys
+          sys.argv=['x']
+          import semen_krei_sync as k
+          s=k.verified_session()
+          found=k.discover(s)
+          print('DISCOVERED',found if not isinstance(found,dict) else list(found))
+          items=found.items() if isinstance(found,dict) else found
+          for issue,url in list(items)[:4]:
+              u=url if isinstance(url,str) else url[0]
+              r=s.get(u,headers=k.UA,timeout=60);r.raise_for_status()
+              open(f'krei_debug/{issue}.pdf','wb').write(r.content);print('saved',issue,len(r.content))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: krei-report
+          path: krei_debug/
