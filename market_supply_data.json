@@ -5,8 +5,8 @@
   "inventory_definition": "월말 전국 한우 사육두수 (농장 사육형태 전체)",
   "grading_definition": "월중 전국 한우 도체 판정두수 (암·수·거세 포함)",
   "price_definition": "월중 전국 한우 성별 경락단가(원/kg), 공표 원본; 한우 전체 평균으로 혼합 계산하지 않음",
-  "last_success_kst": "2026-12-08 19:55 KST",
-  "latest_month": "2026-10",
+  "last_success_kst": "2026-12-09 20:13 KST",
+  "latest_month": "2026-11",
   "records": [
     {
       "month": "2024-01",
@@ -720,6 +720,27 @@
         "male": 13298,
         "steer": 24616,
         "beef_steer": 12790
+      }
+    },
+    {
+      "month": "2026-11",
+      "inventory_head": 3121039,
+      "graded_head": 58506,
+      "inventory_by_farm": {
+        "breeding": 427932,
+        "fattening": 322013,
+        "integrated": 2371094
+      },
+      "graded_by_sex": {
+        "female": 26772,
+        "male": 179,
+        "steer": 31555
+      },
+      "auction_price_by_sex": {
+        "female": 21209,
+        "male": 15120,
+        "steer": 23941,
+        "beef_steer": 12819
       }
     }
   ]
