@@ -2,7 +2,7 @@ name: Fetch latest KREI Hanwoo outlook PDF (diagnostic)
 on:
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   fetch:
     runs-on: ubuntu-latest
@@ -29,7 +29,16 @@ jobs:
               r=s.get(u,headers=k.UA,timeout=60);r.raise_for_status()
               open(f'krei_debug/{issue}.pdf','wb').write(r.content);print('saved',issue,len(r.content))
           PY
-      - uses: actions/upload-artifact@v4
-        with:
-          name: krei-report
-          path: krei_debug/
+      - name: Render pages 2-7 and push to krei-debug branch (not the site)
+        run: |
+          python - <<'PY'
+          import fitz,glob
+          for f in glob.glob('krei_debug/*.pdf'):
+              d=fitz.open(f)
+              for i in range(1,min(7,len(d))):
+                  d[i].get_pixmap(dpi=110).save(f.replace('.pdf',f'_p{i+1}.png'))
+          PY
+          rm -f krei_debug/*.pdf
+          cd krei_debug && git init -q && git checkout -q -b krei-debug
+          git -c user.name=bot -c user.email=bot@users.noreply.github.com add . && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "KREI pages (diagnostic)"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" krei-debug
