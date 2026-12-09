@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at_kst": "2026-12-09 20:16 KST",
+  "checked_at_kst": "2026-12-09 21:48 KST",
   "kind": "collector_run_status_not_official_release_time",
   "note": "수집 성공은 공식 데이터의 새 월 공개를 의미하지 않습니다. 갱신 월은 각 지표별 공표 시점에 따릅니다.",
   "datasets": {
@@ -10,7 +10,7 @@
       "collector_outcome": "success",
       "latest_published_month": "2026-11",
       "record_count": 22,
-      "last_collected_at_kst": "2026-12-09 20:12 KST",
+      "last_collected_at_kst": "2026-12-09 21:44 KST",
       "state": "reported_data_preserved"
     },
     "grades": {
@@ -19,7 +19,7 @@
       "collector_outcome": "success",
       "latest_published_month": "2026-11",
       "record_count": 22,
-      "last_collected_at_kst": "2026-12-09 20:12 KST",
+      "last_collected_at_kst": "2026-12-09 21:44 KST",
       "state": "reported_data_preserved"
     },
     "ages": {
@@ -28,7 +28,7 @@
       "collector_outcome": "success",
       "latest_published_month": "2026-10",
       "record_count": 20,
-      "last_collected_at_kst": "2026-12-09 20:12 KST",
+      "last_collected_at_kst": "2026-12-09 21:44 KST",
       "state": "reported_data_preserved"
     },
     "market": {
@@ -37,33 +37,40 @@
       "collector_outcome": "success",
       "latest_published_month": "2026-11",
       "record_count": 35,
-      "last_collected_at_kst": "2026-12-09 20:13 KST",
+      "last_collected_at_kst": "2026-12-09 21:45 KST",
       "state": "reported_data_preserved"
     },
     "semen_association": {
       "label": "정액 판매량: 전국한우협회",
       "filename": "semen_sales_data.json",
       "collector_outcome": "success",
-      "latest_published_month": "2026-07",
-      "record_count": 55,
-      "last_collected_at_kst": "2026-11-21",
+      "latest_published_month": "2026-10",
+      "record_count": 58,
+      "last_collected_at_kst": "2026-12-09 21:46 KST",
       "state": "reported_data_preserved"
     },
     "semen_krei": {
       "label": "정액 판매량: KREI",
       "filename": "semen_sales_data.json",
-      "collector_outcome": "failure",
-      "latest_published_month": "2026-07",
-      "record_count": 55,
-      "last_collected_at_kst": "2026-11-21",
-      "state": "check_failed",
-      "krei_check_status": "source_unverifiable",
-      "krei_last_check_at": "2026-12-09 20:14 KST",
-      "krei_verified_issues": [],
-      "krei_new_months": [],
-      "krei_source_errors": [
-        "KREI publication index: HTTPSConnectionPool(host='www.aglook.kr', port=443): Max retries exceeded with url: /main/uObserveMonth/OVR0000000015?queryType=2026 (Caused by SSLError(SSLCert"
+      "collector_outcome": "success",
+      "latest_published_month": "2026-10",
+      "record_count": 58,
+      "last_collected_at_kst": "2026-12-09 21:46 KST",
+      "state": "reported_data_preserved",
+      "krei_check_status": "updated",
+      "krei_last_check_at": "2026-12-09 21:46 KST",
+      "krei_verified_issues": [
+        "2026-12",
+        "2026-09",
+        "2026-06",
+        "2026-03"
       ],
+      "krei_new_months": [
+        "2026-08",
+        "2026-09",
+        "2026-10"
+      ],
+      "krei_source_errors": [],
       "krei_conflicts_preserved": []
     },
     "beef": {
