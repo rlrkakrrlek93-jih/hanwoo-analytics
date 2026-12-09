@@ -1,11 +1,9 @@
 {
-  "checked_at_kst": "2026-12-09 21:46 KST",
+  "checked_at_kst": "2026-12-09 23:52 KST",
   "status": "updated",
   "last_verified_month": "2026-10",
   "new_months": [
-    "2026-08",
-    "2026-09",
-    "2026-10"
+    "2026-06"
   ],
   "verified_issues": [
     "2026-12",
@@ -14,6 +12,14 @@
     "2026-03"
   ],
   "source_errors": [],
-  "conflicts_preserved": [],
+  "conflicts_preserved": [
+    {
+      "month": "2026-06",
+      "saved": 179.3,
+      "new": 179.4,
+      "report": "2026-12",
+      "action": "revised_to_newer_KREI_report"
+    }
+  ],
   "method": "KREI official image-PDF OCR with strict historical control and published total verification"
 }
