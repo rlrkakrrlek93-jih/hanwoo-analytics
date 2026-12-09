@@ -25,6 +25,48 @@ DEST=ROOT/"semen_sales_data.json"
 STATUS=ROOT/"semen_krei_status.json"
 INDEX="https://www.aglook.kr/main/uObserveMonth/OVR0000000015"
 UA={"User-Agent":"Mozilla/5.0 (compatible; HANWOO-INSIGHT verified public statistics)"}
+def verified_session(host="www.aglook.kr"):
+    """requests.Session that still verifies TLS, but repairs a server that omits its
+    intermediate certificate (fetches it from the leaf's AIA 'CA Issuers' URL and
+    validates the whole chain against the normal trusted roots)."""
+    session=requests.Session()
+    try:
+        session.head("https://"+host+"/",headers=UA,timeout=20)
+        return session
+    except requests.exceptions.SSLError as exc:
+        print("KREI_TLS_DIAG first attempt:",str(exc)[:400])
+    import ssl,certifi
+    from cryptography import x509
+    from cryptography.hazmat.primitives.serialization import Encoding
+    from cryptography.x509.oid import AuthorityInformationAccessOID,ExtensionOID
+    pem=ssl.get_server_certificate((host,443),timeout=20)  # inspection only; trust is decided below
+    cert=x509.load_pem_x509_certificate(pem.encode())
+    print("KREI_TLS_DIAG leaf:",cert.subject.rfc4514_string(),"issuer:",cert.issuer.rfc4514_string(),
+          "valid:",cert.not_valid_before_utc,"~",cert.not_valid_after_utc)
+    extra=[]
+    for _ in range(3):
+        try:
+            aia=cert.extensions.get_extension_for_oid(ExtensionOID.AUTHORITY_INFORMATION_ACCESS).value
+        except x509.ExtensionNotFound:
+            break
+        urls=[d.access_location.value for d in aia if d.access_method==AuthorityInformationAccessOID.CA_ISSUERS]
+        if not urls:break
+        blob=requests.get(urls[0],headers=UA,timeout=20).content
+        try:cert=x509.load_der_x509_certificate(blob)
+        except ValueError:cert=x509.load_pem_x509_certificate(blob)
+        extra.append(cert.public_bytes(Encoding.PEM).decode())
+        print("KREI_TLS_DIAG fetched intermediate:",cert.subject.rfc4514_string())
+        if cert.issuer==cert.subject:break
+    if not extra:raise RuntimeError("KREI TLS: no intermediate certificate available; not disabling verification")
+    fd,bundle=tempfile.mkstemp(suffix=".pem")
+    with os.fdopen(fd,"w") as f:
+        f.write(Path(certifi.where()).read_text())
+        f.write("\n"+"\n".join(extra))
+    session.verify=bundle
+    session.head("https://"+host+"/",headers=UA,timeout=20)  # raises if the repaired chain is still untrusted
+    print("KREI_TLS_DIAG chain repaired with",len(extra),"intermediate(s); verification on")
+    return session
+
 REFERENCE_2025=[139.1,142.9,117.7,139.6,178.7,157.6,166.3,218.7,223.4,195.0,221.0,196.1]
 REFERENCE_2024=[127.7,206.1,140.1,161.9,193.0,194.9,187.9,168.2,179.6,164.6,132.6,161.4]
 
@@ -203,7 +245,11 @@ def main():
     arg.add_argument("--self-check",action="store_true",help="Validate seeded 2026 KREI documents, no data writes")
     args=arg.parse_args()
     previous=json.loads(DEST.read_text(encoding="utf8"))
-    s=requests.Session()
+    try:
+        s=verified_session()
+    except Exception as exc:
+        print("KREI_TLS_DIAG repair failed:",str(exc)[:400])
+        s=requests.Session()
     if args.self_check:
         for issue,url,month in [
             ("2026-03","https://www.aglook.kr/upload/observeFiles/cb83caf9fe9648a58f43611e1d0c06b3.pdf","2026-02"),
