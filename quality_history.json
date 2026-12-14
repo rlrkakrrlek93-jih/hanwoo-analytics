@@ -1,0 +1,711 @@
+{
+ "purpose": "예측용 과거 자료 (홈페이지 표시 데이터와 별도)",
+ "source_carcass": "mtrace DT_323903_E1080008",
+ "source_grade": "https://mtrace.go.kr/statHtml/statHtml.do?orgId=323&tblId=DT_323903_E1050005&conn_path=I3",
+ "checked_at_kst": "2026-12-14 13:47 KST",
+ "errors": [
+  "DT_323903_E1080008 ['202507', '202508', '202509']: 202509 암 전국 항목 숫자 형식 오류: ['58729', '-', '375', '13', '88', '61', '5', '18005']"
+ ],
+ "records": [
+  {
+   "month": "2024-01",
+   "sex": "거세우",
+   "count": 64839,
+   "weight": 474.0,
+   "marbling": 6.0,
+   "price": 17609.0,
+   "graded_count": 70,
+   "rate_1pp": 58.6,
+   "rate_1plus_up": 77.2
+  },
+  {
+   "month": "2024-01",
+   "sex": "암소",
+   "count": 58127,
+   "weight": 375.0,
+   "marbling": 5.0,
+   "price": 14360.0,
+   "graded_count": 24,
+   "rate_1pp": 8.3,
+   "rate_1plus_up": 20.8
+  },
+  {
+   "month": "2024-02",
+   "sex": "거세우",
+   "count": 30780,
+   "weight": 472.0,
+   "marbling": 6.0,
+   "price": 17809.0
+  },
+  {
+   "month": "2024-02",
+   "sex": "암소",
+   "count": 28077,
+   "weight": 373.0,
+   "marbling": 5.0,
+   "price": 14371.0
+  },
+  {
+   "month": "2024-03",
+   "sex": "거세우",
+   "count": 32925,
+   "weight": 471.0,
+   "marbling": 6.0,
+   "price": 17227.0,
+   "graded_count": 32949,
+   "rate_1pp": 40.0,
+   "rate_1plus_up": 69.0
+  },
+  {
+   "month": "2024-03",
+   "sex": "암소",
+   "count": 35849,
+   "weight": 374.0,
+   "marbling": 5.0,
+   "price": 13754.0,
+   "graded_count": 36084,
+   "rate_1pp": 14.4,
+   "rate_1plus_up": 34.9
+  },
+  {
+   "month": "2024-04",
+   "sex": "거세우",
+   "count": 37004,
+   "weight": 471.0,
+   "marbling": 6.0,
+   "price": 17353.0,
+   "graded_count": 10,
+   "rate_1pp": 30.0,
+   "rate_1plus_up": 50.0
+  },
+  {
+   "month": "2024-04",
+   "sex": "암소",
+   "count": 39151,
+   "weight": 375.0,
+   "marbling": 5.0,
+   "price": 14084.0,
+   "graded_count": 1300,
+   "rate_1pp": 25.5,
+   "rate_1plus_up": 51.2
+  },
+  {
+   "month": "2024-05",
+   "sex": "거세우",
+   "count": 36546,
+   "weight": 472.0,
+   "marbling": 6.0,
+   "price": 16737.0,
+   "graded_count": 119,
+   "rate_1pp": 64.7,
+   "rate_1plus_up": 84.0
+  },
+  {
+   "month": "2024-05",
+   "sex": "암소",
+   "count": 41654,
+   "weight": 374.0,
+   "marbling": 5.0,
+   "price": 13383.0,
+   "graded_count": 30,
+   "rate_1pp": 6.7,
+   "rate_1plus_up": 33.4
+  },
+  {
+   "month": "2024-06",
+   "sex": "거세우",
+   "count": 31414,
+   "weight": 473.0,
+   "marbling": 6.0,
+   "price": 16609.0,
+   "graded_count": 31433,
+   "rate_1pp": 37.0,
+   "rate_1plus_up": 67.8
+  },
+  {
+   "month": "2024-06",
+   "sex": "암소",
+   "count": 37008,
+   "weight": 371.0,
+   "marbling": 5.0,
+   "price": 13133.0,
+   "graded_count": 37153,
+   "rate_1pp": 14.0,
+   "rate_1plus_up": 34.4
+  },
+  {
+   "month": "2024-07",
+   "sex": "거세우",
+   "count": 36640,
+   "weight": 470.0,
+   "marbling": 6.0,
+   "price": 17067.0,
+   "graded_count": 11,
+   "rate_1pp": 18.2,
+   "rate_1plus_up": 27.3
+  },
+  {
+   "month": "2024-07",
+   "sex": "암소",
+   "count": 41512,
+   "weight": 370.0,
+   "marbling": 5.0,
+   "price": 13592.0,
+   "graded_count": 1375,
+   "rate_1pp": 19.7,
+   "rate_1plus_up": 43.9
+  },
+  {
+   "month": "2024-08",
+   "sex": "거세우",
+   "count": 55413,
+   "weight": 467.0,
+   "marbling": 6.0,
+   "price": 18024.0,
+   "graded_count": 120,
+   "rate_1pp": 56.7,
+   "rate_1plus_up": 81.7
+  },
+  {
+   "month": "2024-08",
+   "sex": "암소",
+   "count": 53718,
+   "weight": 368.0,
+   "marbling": 5.0,
+   "price": 14650.0,
+   "graded_count": 52,
+   "rate_1pp": 17.3,
+   "rate_1plus_up": 34.6
+  },
+  {
+   "month": "2024-09",
+   "sex": "거세우",
+   "count": 39860,
+   "weight": 467.0,
+   "marbling": 6.0,
+   "price": 19363.0,
+   "graded_count": 39889,
+   "rate_1pp": 37.4,
+   "rate_1plus_up": 67.5
+  },
+  {
+   "month": "2024-09",
+   "sex": "암소",
+   "count": 35863,
+   "weight": 366.0,
+   "marbling": 5.0,
+   "price": 15970.0,
+   "graded_count": 35948,
+   "rate_1pp": 15.2,
+   "rate_1plus_up": 36.7
+  },
+  {
+   "month": "2024-10",
+   "sex": "거세우",
+   "count": 44644,
+   "weight": 467.0,
+   "marbling": 6.0,
+   "price": 18405.0
+  },
+  {
+   "month": "2024-10",
+   "sex": "암소",
+   "count": 37966,
+   "weight": 364.0,
+   "marbling": 5.0,
+   "price": 15746.0
+  },
+  {
+   "month": "2024-11",
+   "sex": "거세우",
+   "count": 37021,
+   "weight": 469.0,
+   "marbling": 6.0,
+   "price": 18333.0,
+   "graded_count": 123,
+   "rate_1pp": 41.5,
+   "rate_1plus_up": 71.6
+  },
+  {
+   "month": "2024-11",
+   "sex": "암소",
+   "count": 33252,
+   "weight": 367.0,
+   "marbling": 5.0,
+   "price": 16062.0,
+   "graded_count": 39,
+   "rate_1pp": 10.3,
+   "rate_1plus_up": 25.7
+  },
+  {
+   "month": "2024-12",
+   "sex": "거세우",
+   "count": 50748,
+   "weight": 473.0,
+   "marbling": 6.0,
+   "price": 18745.0,
+   "graded_count": 50769,
+   "rate_1pp": 40.9,
+   "rate_1plus_up": 71.2
+  },
+  {
+   "month": "2024-12",
+   "sex": "암소",
+   "count": 43376,
+   "weight": 373.0,
+   "marbling": 5.0,
+   "price": 16333.0,
+   "graded_count": 43541,
+   "rate_1pp": 16.1,
+   "rate_1plus_up": 37.5
+  },
+  {
+   "month": "2025-01",
+   "sex": "거세우",
+   "count": 58558,
+   "weight": 476.0,
+   "marbling": 6.0,
+   "price": 18536.0
+  },
+  {
+   "month": "2025-01",
+   "sex": "암소",
+   "count": 48621,
+   "weight": 380.0,
+   "marbling": 5.0,
+   "price": 15974.0
+  },
+  {
+   "month": "2025-02",
+   "sex": "거세우",
+   "count": 33505,
+   "weight": 475.0,
+   "marbling": 6.0,
+   "price": 18201.0,
+   "graded_count": 80,
+   "rate_1pp": 36.3,
+   "rate_1plus_up": 62.6
+  },
+  {
+   "month": "2025-02",
+   "sex": "암소",
+   "count": 28646,
+   "weight": 375.0,
+   "marbling": 5.0,
+   "price": 15804.0,
+   "graded_count": 30,
+   "rate_1pp": 3.3,
+   "rate_1plus_up": 43.3
+  },
+  {
+   "month": "2025-03",
+   "sex": "거세우",
+   "count": 33232,
+   "weight": 475.0,
+   "marbling": 6.0,
+   "price": 17876.0,
+   "graded_count": 33255,
+   "rate_1pp": 39.8,
+   "rate_1plus_up": 69.8
+  },
+  {
+   "month": "2025-03",
+   "sex": "암소",
+   "count": 31244,
+   "weight": 378.0,
+   "marbling": 5.0,
+   "price": 15752.0,
+   "graded_count": 31385,
+   "rate_1pp": 16.0,
+   "rate_1plus_up": 37.5
+  },
+  {
+   "month": "2025-04",
+   "sex": "거세우",
+   "count": 43809,
+   "weight": 480.0,
+   "marbling": 6.0,
+   "price": 18168.0,
+   "graded_count": 9,
+   "rate_1pp": 11.1,
+   "rate_1plus_up": 44.4
+  },
+  {
+   "month": "2025-04",
+   "sex": "암소",
+   "count": 40886,
+   "weight": 383.0,
+   "marbling": 5.0,
+   "price": 15779.0,
+   "graded_count": 1455,
+   "rate_1pp": 15.8,
+   "rate_1plus_up": 39.4
+  },
+  {
+   "month": "2025-05",
+   "sex": "거세우",
+   "count": 34422,
+   "weight": 479.0,
+   "marbling": 6.0,
+   "price": 18145.0
+  },
+  {
+   "month": "2025-05",
+   "sex": "암소",
+   "count": 36425,
+   "weight": 382.0,
+   "marbling": 5.0,
+   "price": 15557.0
+  },
+  {
+   "month": "2025-06",
+   "sex": "거세우",
+   "count": 32214,
+   "weight": 478.0,
+   "marbling": 6.0,
+   "price": 18494.0,
+   "graded_count": 32239,
+   "rate_1pp": 41.1,
+   "rate_1plus_up": 71.3
+  },
+  {
+   "month": "2025-06",
+   "sex": "암소",
+   "count": 33652,
+   "weight": 380.0,
+   "marbling": 5.0,
+   "price": 15757.0,
+   "graded_count": 33781,
+   "rate_1pp": 14.8,
+   "rate_1plus_up": 36.7
+  },
+  {
+   "month": "2025-07",
+   "sex": "거세우",
+   "count": 37731,
+   "weight": 478.0,
+   "marbling": 6.0,
+   "price": 19348.0,
+   "graded_count": 25,
+   "rate_1pp": 32.0,
+   "rate_1plus_up": 72.0
+  },
+  {
+   "month": "2025-07",
+   "sex": "암소",
+   "count": 41088,
+   "weight": 375.0,
+   "marbling": 5.0,
+   "price": 16368.0,
+   "graded_count": 1817,
+   "rate_1pp": 17.5,
+   "rate_1plus_up": 45.4
+  },
+  {
+   "month": "2025-08",
+   "sex": "거세우",
+   "graded_count": 160,
+   "rate_1pp": 38.8,
+   "rate_1plus_up": 61.9
+  },
+  {
+   "month": "2025-08",
+   "sex": "암소",
+   "graded_count": 78,
+   "rate_1pp": 9.0,
+   "rate_1plus_up": 33.4
+  },
+  {
+   "month": "2025-09",
+   "sex": "거세우",
+   "graded_count": 67164,
+   "rate_1pp": 42.3,
+   "rate_1plus_up": 71.7
+  },
+  {
+   "month": "2025-09",
+   "sex": "암소",
+   "graded_count": 58845,
+   "rate_1pp": 16.0,
+   "rate_1plus_up": 37.6
+  },
+  {
+   "month": "2025-10",
+   "sex": "거세우",
+   "count": 33075,
+   "weight": 478.0,
+   "marbling": 6.0,
+   "price": 21296.0
+  },
+  {
+   "month": "2025-10",
+   "sex": "암소",
+   "count": 26266,
+   "weight": 372.0,
+   "marbling": 5.0,
+   "price": 18639.0
+  },
+  {
+   "month": "2025-11",
+   "sex": "거세우",
+   "count": 34543,
+   "weight": 480.0,
+   "marbling": 6.0,
+   "price": 20834.0,
+   "graded_count": 147,
+   "rate_1pp": 52.4,
+   "rate_1plus_up": 78.9
+  },
+  {
+   "month": "2025-11",
+   "sex": "암소",
+   "count": 29822,
+   "weight": 372.0,
+   "marbling": 5.0,
+   "price": 18418.0,
+   "graded_count": 22,
+   "rate_1pp": 4.5,
+   "rate_1plus_up": 13.6
+  },
+  {
+   "month": "2025-12",
+   "sex": "거세우",
+   "count": 45357,
+   "weight": 482.0,
+   "marbling": 6.0,
+   "price": 21296.0,
+   "graded_count": 45374,
+   "rate_1pp": 42.9,
+   "rate_1plus_up": 72.6
+  },
+  {
+   "month": "2025-12",
+   "sex": "암소",
+   "count": 37042,
+   "weight": 378.0,
+   "marbling": 5.0,
+   "price": 18642.0,
+   "graded_count": 37149,
+   "rate_1pp": 15.5,
+   "rate_1plus_up": 36.4
+  },
+  {
+   "month": "2026-01",
+   "sex": "거세우",
+   "count": 60946,
+   "weight": 488.0,
+   "marbling": 7.0,
+   "price": 21958.0,
+   "graded_count": 18,
+   "rate_1pp": 38.9,
+   "rate_1plus_up": 61.1
+  },
+  {
+   "month": "2026-01",
+   "sex": "암소",
+   "count": 48105,
+   "weight": 389.0,
+   "marbling": 5.0,
+   "price": 19095.0,
+   "graded_count": 1292,
+   "rate_1pp": 19.3,
+   "rate_1plus_up": 46.2
+  },
+  {
+   "month": "2026-02",
+   "sex": "거세우",
+   "count": 30230,
+   "weight": 486.0,
+   "marbling": 7.0,
+   "price": 21866.0,
+   "graded_count": 116,
+   "rate_1pp": 69.8,
+   "rate_1plus_up": 87.9
+  },
+  {
+   "month": "2026-02",
+   "sex": "암소",
+   "count": 27058,
+   "weight": 385.0,
+   "marbling": 5.0,
+   "price": 18848.0,
+   "graded_count": 15,
+   "rate_1pp": 13.3,
+   "rate_1plus_up": 26.6
+  },
+  {
+   "month": "2026-03",
+   "sex": "거세우",
+   "count": 34141,
+   "weight": 486.0,
+   "marbling": 6.0,
+   "price": 21567.0,
+   "graded_count": 34159,
+   "rate_1pp": 44.0,
+   "rate_1plus_up": 73.4
+  },
+  {
+   "month": "2026-03",
+   "sex": "암소",
+   "count": 31110,
+   "weight": 388.0,
+   "marbling": 5.0,
+   "price": 18827.0,
+   "graded_count": 31190,
+   "rate_1pp": 15.8,
+   "rate_1plus_up": 38.1
+  },
+  {
+   "month": "2026-04",
+   "sex": "거세우",
+   "count": 37688,
+   "weight": 487.0,
+   "marbling": 6.0,
+   "price": 21230.0
+  },
+  {
+   "month": "2026-04",
+   "sex": "암소",
+   "count": 38136,
+   "weight": 389.0,
+   "marbling": 5.0,
+   "price": 18073.0
+  },
+  {
+   "month": "2026-05",
+   "sex": "거세우",
+   "count": 29828,
+   "weight": 487.0,
+   "marbling": 7.0,
+   "price": 21852.0
+  },
+  {
+   "month": "2026-05",
+   "sex": "암소",
+   "count": 32241,
+   "weight": 388.0,
+   "marbling": 5.0,
+   "price": 18384.0
+  },
+  {
+   "month": "2026-06",
+   "sex": "거세우",
+   "count": 31011,
+   "weight": 487.0,
+   "marbling": 7.0,
+   "price": 22919.0,
+   "graded_count": 31040,
+   "rate_1pp": 47.0,
+   "rate_1plus_up": 75.0
+  },
+  {
+   "month": "2026-06",
+   "sex": "암소",
+   "count": 34781,
+   "weight": 386.0,
+   "marbling": 5.0,
+   "price": 19183.0,
+   "graded_count": 34860,
+   "rate_1pp": 17.0,
+   "rate_1plus_up": 39.0
+  },
+  {
+   "month": "2026-07",
+   "sex": "거세우",
+   "count": 32219,
+   "weight": 484.0,
+   "marbling": 7.0,
+   "price": 23487.0
+  },
+  {
+   "month": "2026-07",
+   "sex": "암소",
+   "count": 36154,
+   "weight": 382.0,
+   "marbling": 5.0,
+   "price": 19720.0
+  },
+  {
+   "month": "2026-08",
+   "sex": "거세우",
+   "count": 37553,
+   "weight": 485.0,
+   "marbling": 7.0,
+   "price": 24137.0,
+   "graded_count": 125,
+   "rate_1pp": 66.4,
+   "rate_1plus_up": 87.2
+  },
+  {
+   "month": "2026-08",
+   "sex": "암소",
+   "count": 36914,
+   "weight": 379.0,
+   "marbling": 5.0,
+   "price": 20392.0,
+   "graded_count": 23,
+   "rate_1pp": 26.1,
+   "rate_1plus_up": 39.1
+  },
+  {
+   "month": "2026-09",
+   "sex": "거세우",
+   "count": 51266,
+   "weight": 486.0,
+   "marbling": 7.0,
+   "price": 25375.0,
+   "graded_count": 51288,
+   "rate_1pp": 48.0,
+   "rate_1plus_up": 76.1
+  },
+  {
+   "month": "2026-09",
+   "sex": "암소",
+   "count": 46869,
+   "weight": 381.0,
+   "marbling": 5.0,
+   "price": 21892.0,
+   "graded_count": 46921,
+   "rate_1pp": 18.2,
+   "rate_1plus_up": 40.5
+  },
+  {
+   "month": "2026-10",
+   "sex": "거세우",
+   "count": 34328,
+   "weight": 486.0,
+   "marbling": 7.0,
+   "price": 24616.0
+  },
+  {
+   "month": "2026-10",
+   "sex": "암소",
+   "count": 27570,
+   "weight": 378.0,
+   "marbling": 5.0,
+   "price": 21722.0
+  },
+  {
+   "month": "2026-11",
+   "sex": "거세우",
+   "count": 31555,
+   "weight": 488.0,
+   "marbling": 7.0,
+   "price": 23941.0,
+   "graded_count": 31577,
+   "rate_1pp": 48.2,
+   "rate_1plus_up": 75.3
+  },
+  {
+   "month": "2026-11",
+   "sex": "암소",
+   "count": 26772,
+   "weight": 380.0,
+   "marbling": 5.0,
+   "price": 21209.0,
+   "graded_count": 26845,
+   "rate_1pp": 17.3,
+   "rate_1plus_up": 38.8
+  }
+ ]
+}
