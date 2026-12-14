@@ -2,7 +2,7 @@
  "purpose": "예측용 과거 자료 (홈페이지 표시 데이터와 별도)",
  "source_carcass": "mtrace DT_323903_E1080008",
  "source_grade": "https://mtrace.go.kr/statHtml/statHtml.do?orgId=323&tblId=DT_323903_E1050005&conn_path=I3",
- "checked_at_kst": "2026-12-14 13:53 KST",
+ "checked_at_kst": "2026-12-14 15:10 KST",
  "errors": [
   "DT_323903_E1080008 ['202507', '202508', '202509']: 202509 암 전국 항목 숫자 형식 오류: ['58729', '-', '375', '13', '88', '61', '5', '18005']"
  ],
@@ -637,8 +637,8 @@
    "marbling": 7.0,
    "price": 22919.0,
    "graded_count": 31040,
-   "rate_1pp": 47.0,
-   "rate_1plus_up": 75.0
+   "rate_1pp": 47.5,
+   "rate_1plus_up": 75.2
   },
   {
    "month": "2026-06",
@@ -648,8 +648,8 @@
    "marbling": 5.0,
    "price": 19183.0,
    "graded_count": 34860,
-   "rate_1pp": 17.0,
-   "rate_1plus_up": 39.0
+   "rate_1pp": 16.6,
+   "rate_1plus_up": 38.7
   },
   {
    "month": "2026-07",
