@@ -8,6 +8,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Thread
 
+import json
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent
@@ -30,13 +31,21 @@ def test_page():
                 svg = page.locator("#marketScope svg")
                 svg.locator('path[data-year="2024"]').first.wait_for(timeout=18000)
                 assert svg.locator("path[data-year]").count() == 9, "3 metrics x 3 yearly lines required"
-                assert svg.locator('circle[data-metric="graded_head"]').count()==34
-                assert svg.locator('circle[data-metric="auction_price"]').count()==34
-                assert svg.locator('circle[data-metric="inventory_head"]').count() in (33,34), "One historical stock value may be quarantined pending official recheck"
-                assert svg.locator('circle[data-year]').count() in (101,102)
+                # Expected counts follow the data file, so monthly updates don't break the test.
+                recs = json.loads((ROOT / "market_supply_data.json").read_text("utf8"))["records"]
+                n = len(recs); n26 = sum(r["month"].startswith("2026") for r in recs)
+                last = recs[-1]["month"]; nxt = int(last[5:]) + 1 if last.startswith("2026") and last[5:] != "12" else None
+                assert svg.locator('circle[data-metric="graded_head"]').count() == n
+                assert svg.locator('circle[data-metric="auction_price"]').count() == n
+                assert svg.locator('circle[data-metric="inventory_head"]').count() in (n - 1, n), "One historical stock value may be quarantined pending official recheck"
+                assert svg.locator('circle[data-year]').count() in (3 * n - 1, 3 * n)
                 assert svg.locator('circle[data-year="2024"][data-metric="graded_head"]').count() == 12
                 assert svg.locator('circle[data-year="2025"][data-metric="graded_head"]').count() == 12
-                assert svg.locator('circle[data-year="2026"][data-metric="graded_head"]').count() == 10
+                assert svg.locator('circle[data-year="2026"][data-metric="graded_head"]').count() == n26
+                # 6-month outlook: separate dashed marks, never counted as observed points.
+                if json.loads((ROOT / "forecast_data.json").read_text("utf8")).get("targets"):
+                    assert svg.locator('circle[data-forecast]').count() > 0
+                    assert svg.locator('path[data-forecast]').count() >= 3
                 jan = [
                     svg.locator(f'circle[data-year="{y}"][data-month="1"][data-metric="inventory_head"]')
                     .get_attribute("cx")
@@ -52,7 +61,8 @@ def test_page():
                 assert svg.locator('text[data-value-label="true"][data-year="2024"][data-month="1"][data-metric="inventory_head"]').text_content() == "335.8"
                 assert svg.locator('text[data-value-label="true"][data-year="2024"][data-month="1"][data-metric="graded_head"]').text_content() == "123.6"
                 assert svg.locator('text[data-value-label="true"][data-year="2024"][data-month="1"][data-metric="auction_price"]').text_content() == "17,609"
-                assert svg.locator('text[data-value-label="true"][data-year="2026"][data-month="11"]').count() == 0
+                if nxt:
+                    assert svg.locator(f'text[data-value-label="true"][data-year="2026"][data-month="{nxt}"]').count() == 0
                 assert page.locator('#marketScope .mk-value-toggle input').is_checked()
                 panel = page.locator("#marketScope")
                 output = ROOT / "test_artifacts"
@@ -65,14 +75,14 @@ def test_page():
                 page.locator('#marketScope .mk-year input[value="2025"]').uncheck()
                 assert svg.locator("path[data-year]").count() == 6, "Year toggle should hide 2025 plots"
                 assert svg.locator("path[data-year='2025']").count() == 0
-                assert labels.count() == 66, "Hiding one complete year should hide its numeric labels"
+                assert labels.count() == svg.locator('circle[data-year]').count(), "Hiding one complete year should hide its numeric labels"
                 page.locator('#marketScope .mk-value-toggle input').uncheck()
                 assert labels.count() == 0, "Label checkbox should hide numbers without hiding curves"
                 assert svg.locator('path[data-year]').count() == 6
                 page.locator('#marketScope .mk-value-toggle input').check()
-                assert labels.count() == 66
-                assert svg.locator("circle[data-year='2026'][data-month='11']").count() == 0
-                assert svg.locator("circle[data-year='2026'][data-month='12']").count() == 0
+                assert labels.count() == svg.locator('circle[data-year]').count()
+                if nxt:
+                    assert svg.locator(f"circle[data-year='2026'][data-month='{nxt}']").count() == 0
                 quality = page.locator("#maleChart")
                 quality.locator('[data-quality-value="true"]').first.wait_for(timeout=7000)
                 assert quality.locator('text[data-quality-value="true"]').count() == quality.locator("circle").count()

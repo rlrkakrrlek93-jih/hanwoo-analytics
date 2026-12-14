@@ -53,9 +53,12 @@ def run():
      assert page.locator('.app-screen').count()==4
      assert page.locator('.bottom-tabs a').count()==4
      page.locator('#home .overview-hero .lead-number').wait_for(timeout=18000)
-     assert '24,616' in page.locator('#home .overview-hero .lead-number').inner_text()
-     assert '313.9' in page.locator('#home .stat-grid').inner_text()
-     assert '171.3' in page.locator('#home .stat-grid').inner_text()
+     # Expected numbers come from the data files, so the test stays valid after each monthly update.
+     market=json.loads((ROOT/'market_supply_data.json').read_text('utf8'))['records'][-1]
+     semen=json.loads((ROOT/'semen_sales_data.json').read_text('utf8'))['records'][-1]
+     assert f"{market['auction_price_by_sex']['steer']:,}" in page.locator('#home .overview-hero .lead-number').inner_text()
+     assert f"{market['inventory_head']/10000:.1f}" in page.locator('#home .stat-grid').inner_text()
+     assert f"{semen['sold_thousand_str']:.1f}" in page.locator('#home .stat-grid').inner_text()
      assert page.locator('#home').is_visible()
      assert page.locator('#home .calf-mobile').count()==0, 'Calf market should not dominate the home header'
 
@@ -69,7 +72,7 @@ def run():
      assert calf_recent['date'].replace('-','.') in page.locator('#market .calf-mobile').inner_text()
      assert won(calf_reference['male_6_7']) in page.locator('#market .calf-mobile').inner_text()
      assert page.locator('#market .calf-mobile-links a').count()==2
-     assert page.locator('#market .calf-history-legend .calf-legend-year').count()==3
+     assert page.locator('#market .calf-history-legend .calf-legend-year:not(.is-forecast)').count()==3
      assert page.locator('#market .calf-history-canvas svg').count()==1
      assert page.locator('#market .calf-history-canvas svg text').count()>35
      assert '2024~2026년 월별 송아지 가격 흐름' in page.locator('#market .calf-mobile-history').inner_text()
@@ -92,13 +95,17 @@ def run():
       assert ' L ' in line.get_attribute('d'), "Months must join with solid line segments"
       assert line.get_attribute('stroke-width')=='1.9'
       assert line.get_attribute('stroke-dasharray') is None
+     # The 6-month outlook is a separate dashed line, never one of the observed year lines.
+     if json.loads((ROOT/'forecast_data.json').read_text('utf8')).get('targets',{}).get('steer_price'):
+      fc_line=page.locator('#market svg [data-chart-line="market-forecast"]')
+      assert fc_line.count()==1 and fc_line.get_attribute('stroke-dasharray')
 
      page.locator('[data-market-metric="graded"]').click()
      assert '판정두수' in page.locator('#marketContent .chart-heading').inner_text()
      page.locator('[data-market-metric="price"]').click()
      page.locator('#marketSex').select_option('female')
      assert '암소 경락가격' in page.locator('#marketContent .chart-heading').inner_text()
-     assert '21,722' in page.locator('#marketContent .kpi-mini').first.inner_text()
+     assert f"{market['auction_price_by_sex']['female']:,}" in page.locator('#marketContent .kpi-mini').first.inner_text()
      page.locator('button[data-month-choice="market"][data-month="1"]').click()
      assert '1월 · 암소 경락가격' in page.locator('#marketContent .month-detail b').inner_text()
      page.locator('a[data-tab="semen"]').click()
@@ -107,7 +114,9 @@ def run():
      assert page.locator('#semen .data-table thead th').count()==6
      assert page.locator('#semen .data-table tbody tr').nth(5).locator('td').nth(4).inner_text()=='157.6'
      assert page.locator('#semen .data-table tbody tr').nth(6).locator('td').nth(5).inner_text()=='171.3'
-     assert page.locator('#semen [data-chart-point="semen"]').count()==55
+     semen_rows=json.loads((ROOT/'semen_sales_data.json').read_text('utf8'))['records']
+     semen_n=lambda years:sum(1 for r in semen_rows if r['month'][:4] in years)
+     assert page.locator('#semen [data-chart-point="semen"]').count()==semen_n({'2022','2023','2024','2025','2026'})
      semen_lines=page.locator('#semen svg [data-chart-line="semen"]')
      assert semen_lines.count()==5
      for line in semen_lines.all():
@@ -115,13 +124,15 @@ def run():
       assert ' L ' in line.get_attribute('d'), "Semen sale monthly dots should be connected"
       assert line.get_attribute('stroke-width')=='1.9'
      july_2026=page.locator('#semen svg path[data-chart-line="semen"][data-year="2026"]')
-     assert july_2026.get_attribute('d').count(' L ')==6, "2026 seven published months yield six line segments"
+     assert july_2026.get_attribute('d').count(' L ')==semen_n({'2026'})-1, "consecutive published 2026 months are joined"
 
      assert page.locator('#semen .data-table tbody tr').nth(6).locator('td').nth(5).locator('a').get_attribute('href').startswith('https://')
      page.locator('button[data-semen-year="2023"]').click()
-     assert page.locator('#semen [data-chart-point="semen"]').count()==43
+     assert page.locator('#semen [data-chart-point="semen"]').count()==semen_n({'2022','2024','2025','2026'})
      page.locator('a[data-tab="quality"]').click()
      page.locator('#quality').wait_for(state='visible',timeout=10000)
+     # Checks below use October 2026 official figures, which do not change after later monthly updates.
+     page.locator('#qualityMonth').select_option('2026-10')
      assert page.locator('#quality .grade-item').count()==5
      # The summary uses the separately published grade-distribution table.
      top_grade=page.locator('#quality .stat-card').nth(2)
@@ -163,6 +174,7 @@ def run():
      # Breed must be distinguished: Hanwoo steer, Hanwoo female, beef steer.
      assert page.locator('#quality [data-quality-kind]').count()==3
      page.locator('[data-quality-kind="beef-steer"]').click()
+     page.locator('#beefMonth').select_option('2026-10')
      assert page.locator('[data-quality-kind="beef-steer"]').get_attribute('aria-selected')=='true'
      assert '육우 거세우' in page.locator('#qualityContent .quality-breed-description').inner_text()
      assert '1등급 이상 출현율' in page.locator('#quality .stat-card').first.inner_text()
@@ -173,9 +185,10 @@ def run():
      assert '12,790' in page.locator('#quality .stat-card').nth(3).inner_text()
      assert page.locator('#beefMetric').input_value()=='grade1plus'
      assert '1등급 이상 출현율' in page.locator('#qualityContent .chart-heading').inner_text()
-     assert page.locator('#quality [data-chart-point="beef"]').count()==10
-     assert page.locator('#quality .data-table tbody tr').count()==10
-     assert '20.8%' in page.locator('#quality .data-table tbody tr').first.inner_text()
+     beef_months=len({r['month'] for r in json.loads((ROOT/'beef_grade_data.json').read_text('utf8'))['records']})
+     assert page.locator('#quality [data-chart-point="beef"]').count()==beef_months
+     assert page.locator('#quality .data-table tbody tr').count()==beef_months
+     assert '20.8%' in page.locator('#quality .data-table').inner_text()
      assert '육우 1등급 이상 출현율은' in page.locator('#qualityContent').inner_text()
      page.locator('[data-quality-mode="ytd"]').click()
      assert '17.9' in page.locator('#quality .stat-card').first.inner_text()
@@ -226,7 +239,7 @@ def run():
     assert won(calf_recent['female_6_7']) in dpage.locator('#calfPrices').inner_text()
     assert dpage.locator('#calfPrices .tc-calf-plot svg').count()==1
     assert dpage.locator('#calfPrices').evaluate("e=>e.nextElementSibling?.id==='semenSalesScope'"),'Calf section must be immediately before semen sales'
-    assert dpage.locator('#calfPrices .calf-legend-year').count()==3
+    assert dpage.locator('#calfPrices .calf-legend-year:not(.is-forecast)').count()==3
     assert man_price in dpage.locator('#calfPrices .calf-history-move').inner_text()
     assert dpage.locator('#calfPrices .calf-history-data tbody tr').count()==12
     dpage.locator('#calfPrices [data-calf-sex="female"]').click()
@@ -236,10 +249,12 @@ def run():
     assert dpage.locator('#nationalBeef').count()==1, 'desktop beef steer section must remain available'
     assert dpage.locator('#chooseBeef').count()==1
     dpage.locator('#chooseBeef').click()
-    dpage.locator('#beefNGrade1').get_by_text('20.8%',exact=True).wait_for(timeout=18000)
-    assert '870 / 4,176' in dpage.locator('#beefGradeNote').inner_text()
+    beef_last=json.loads((ROOT/'beef_grade_data.json').read_text('utf8'))['records'][-1]
+    beef_rate=f"{beef_last['grade1plus_rate']:.1f}%"
+    dpage.locator('#beefNGrade1').get_by_text(beef_rate,exact=True).wait_for(timeout=18000)
+    assert f"{beef_last['grade1plus_count']:,} / {beef_last['count']:,}" in dpage.locator('#beefGradeNote').inner_text()
     assert dpage.locator('#beefGradeTrend svg').count()==1
-    assert '20.8%' in dpage.locator('#beefNationalRows tr').first.inner_text()
+    assert beef_rate in dpage.locator('#beefNationalRows tr').first.inner_text()
     assert '육우 거세우' in dpage.locator('#nationalBeef .farmer-head').inner_text()
     assert not dpage.locator('#marketScope').evaluate("node=>Boolean(node.closest('#hanwooAdminDetails'))"),"public market chart must be outside admin details"
     assert not dpage.locator('#semenSalesScope').evaluate("node=>Boolean(node.closest('#hanwooAdminDetails'))"),"public semen chart must be outside admin details"
@@ -253,6 +268,6 @@ def run():
     forced.close()
    finally:browser.close()
  finally:server.shutdown();server.server_close()
- print('PASS: dedicated mobile native-style UI, 4 tabs, market/semen/quality interactions, 55 semen records, offline, desktop preserved')
+ print('PASS: dedicated mobile native-style UI, 4 tabs, market/semen/quality interactions, semen records, offline, desktop preserved')
 
 if __name__=='__main__':run()

@@ -164,7 +164,7 @@ function lineChart(series,{label,unit,metric,monthKey}){
   }
   const dash=s.isForecast?' stroke-dasharray="4 3"':'';
   const fcDots=s.isForecast?dots.replace(/fill="[^"]*" stroke="#fff"/g,'fill="#fff" stroke="'+esc(s.color)+'"'):dots;
-  return ranges+'<path data-chart-line="'+esc(metric)+'" data-year="'+esc(s.year)+'" d="'+path.trim()+'" fill="none" stroke="'+esc(s.color)+'" stroke-width="1.9" stroke-opacity="0.68" stroke-linejoin="round" stroke-linecap="round"'+dash+'/>'+fcDots+tail;
+  return ranges+'<path data-chart-line="'+esc(metric)+(s.isForecast?'-forecast':'')+'" data-year="'+esc(s.year)+'" d="'+path.trim()+'" fill="none" stroke="'+esc(s.color)+'" stroke-width="1.9" stroke-opacity="0.68" stroke-linejoin="round" stroke-linecap="round"'+dash+'/>'+fcDots+tail;
  }).join('');
  const legend=series.map(s=>'<span><i style="background:'+(s.isForecast?'transparent;border:1.5px dashed '+s.color:s.color)+'"></i>'+esc(s.legendLabel||s.year+'년')+'</span>').join('');
  const fcNote=series.some(s=>s.isForecast||(s.tail&&s.tail.length))?' 점선·빈 점은 6개월 전망, 세로 막대는 80% 범위입니다.':'';

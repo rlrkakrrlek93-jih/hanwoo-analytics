@@ -141,7 +141,7 @@ function drawValueLabels(panel,years,byYear,monthX,yFor,extra=[]){
        fill:yearColor(item.year,years),stroke:'#fff','stroke-width':3.4,
        'font-style':item.forecast?'italic':'normal','fill-opacity':item.forecast?0.85:1,
        'stroke-linejoin':'round','paint-order':'stroke',
-       'data-value-label':'true','data-year':item.year,'data-month':month,
+       'data-value-label':item.forecast?'forecast':'true','data-year':item.year,'data-month':month,
        'data-metric':panel.key,
        'aria-label':item.year+'년 '+month+'월 '+panel.title+' '+Number(item.value).toLocaleString('ko-KR')
      },formatPointValue(panel.key,item.value)));
@@ -231,10 +231,10 @@ function draw(rows){
      const lastActual=byYear.get(year)?[...byYear.get(year).entries()].filter(([,r])=>Number.isFinite(p.get(r))).at(-1):null;
      if(lastActual&&lastActual[0]===pts[0].month-1)d='M'+monthX(lastActual[0]).toFixed(1)+' '+yy(p.get(lastActual[1])).toFixed(1);
      for(const f of pts)d+=(d?' L':'M')+monthX(f.month).toFixed(1)+' '+yy(f.value).toFixed(1);
-     svg.append(svgNode('path',{d,stroke:col,'stroke-width':2.4,'stroke-dasharray':'6 4',fill:'none','data-forecast':year,'data-metric':p.key}));
+     svg.append(svgNode('path',{d,stroke:col,'stroke-width':2.4,'stroke-dasharray':'6 4',fill:'none','data-forecast':year,'data-forecast-metric':p.key}));
      for(const f of pts){
        svg.append(svgNode('line',{x1:monthX(f.month),x2:monthX(f.month),y1:yy(f.low),y2:yy(f.high),stroke:col,'stroke-opacity':0.45,'stroke-width':8,'stroke-linecap':'round','data-forecast-range':year}));
-       const dot=svgNode('circle',{cx:monthX(f.month),cy:yy(f.value),r:4,stroke:col,'stroke-width':2.2,fill:'#fff','stroke-dasharray':'2 1.5','data-forecast':year,'data-month':f.month,'data-metric':p.key});
+       const dot=svgNode('circle',{cx:monthX(f.month),cy:yy(f.value),r:4,stroke:col,'stroke-width':2.2,fill:'#fff','stroke-dasharray':'2 1.5','data-forecast':year,'data-forecast-month':f.month,'data-forecast-metric':p.key});
        dot.append(svgNode('title',{},f.year+'년 '+f.month+'월 전망 · '+p.title+' '+Number(f.value).toLocaleString('ko-KR')+' (80% 범위 '+Number(f.low).toLocaleString('ko-KR')+' ~ '+Number(f.high).toLocaleString('ko-KR')+')'));
        fcMarks.push(dot);
      }
