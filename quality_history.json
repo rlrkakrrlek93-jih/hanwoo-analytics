@@ -2,7 +2,7 @@
  "purpose": "예측용 과거 자료 (홈페이지 표시 데이터와 별도)",
  "source_carcass": "mtrace DT_323903_E1080008",
  "source_grade": "https://mtrace.go.kr/statHtml/statHtml.do?orgId=323&tblId=DT_323903_E1050005&conn_path=I3",
- "checked_at_kst": "2026-12-14 13:47 KST",
+ "checked_at_kst": "2026-12-14 13:53 KST",
  "errors": [
   "DT_323903_E1080008 ['202507', '202508', '202509']: 202509 암 전국 항목 숫자 형식 오류: ['58729', '-', '375', '13', '88', '61', '5', '18005']"
  ],
@@ -14,9 +14,9 @@
    "weight": 474.0,
    "marbling": 6.0,
    "price": 17609.0,
-   "graded_count": 70,
-   "rate_1pp": 58.6,
-   "rate_1plus_up": 77.2
+   "graded_count": 64862,
+   "rate_1pp": 39.9,
+   "rate_1plus_up": 69.5
   },
   {
    "month": "2024-01",
@@ -25,9 +25,9 @@
    "weight": 375.0,
    "marbling": 5.0,
    "price": 14360.0,
-   "graded_count": 24,
-   "rate_1pp": 8.3,
-   "rate_1plus_up": 20.8
+   "graded_count": 58275,
+   "rate_1pp": 14.2,
+   "rate_1plus_up": 34.6
   },
   {
    "month": "2024-02",
@@ -35,7 +35,10 @@
    "count": 30780,
    "weight": 472.0,
    "marbling": 6.0,
-   "price": 17809.0
+   "price": 17809.0,
+   "graded_count": 30805,
+   "rate_1pp": 38.7,
+   "rate_1plus_up": 67.9
   },
   {
    "month": "2024-02",
@@ -43,7 +46,10 @@
    "count": 28077,
    "weight": 373.0,
    "marbling": 5.0,
-   "price": 14371.0
+   "price": 14371.0,
+   "graded_count": 28241,
+   "rate_1pp": 14.2,
+   "rate_1plus_up": 34.4
   },
   {
    "month": "2024-03",
@@ -74,9 +80,9 @@
    "weight": 471.0,
    "marbling": 6.0,
    "price": 17353.0,
-   "graded_count": 10,
-   "rate_1pp": 30.0,
-   "rate_1plus_up": 50.0
+   "graded_count": 37033,
+   "rate_1pp": 39.9,
+   "rate_1plus_up": 68.9
   },
   {
    "month": "2024-04",
@@ -85,9 +91,9 @@
    "weight": 375.0,
    "marbling": 5.0,
    "price": 14084.0,
-   "graded_count": 1300,
-   "rate_1pp": 25.5,
-   "rate_1plus_up": 51.2
+   "graded_count": 39272,
+   "rate_1pp": 14.4,
+   "rate_1plus_up": 35.0
   },
   {
    "month": "2024-05",
@@ -96,9 +102,9 @@
    "weight": 472.0,
    "marbling": 6.0,
    "price": 16737.0,
-   "graded_count": 119,
-   "rate_1pp": 64.7,
-   "rate_1plus_up": 84.0
+   "graded_count": 36564,
+   "rate_1pp": 38.3,
+   "rate_1plus_up": 68.2
   },
   {
    "month": "2024-05",
@@ -107,9 +113,9 @@
    "weight": 374.0,
    "marbling": 5.0,
    "price": 13383.0,
-   "graded_count": 30,
-   "rate_1pp": 6.7,
-   "rate_1plus_up": 33.4
+   "graded_count": 41819,
+   "rate_1pp": 14.5,
+   "rate_1plus_up": 35.0
   },
   {
    "month": "2024-06",
@@ -140,9 +146,9 @@
    "weight": 470.0,
    "marbling": 6.0,
    "price": 17067.0,
-   "graded_count": 11,
-   "rate_1pp": 18.2,
-   "rate_1plus_up": 27.3
+   "graded_count": 36671,
+   "rate_1pp": 38.1,
+   "rate_1plus_up": 67.7
   },
   {
    "month": "2024-07",
@@ -151,9 +157,9 @@
    "weight": 370.0,
    "marbling": 5.0,
    "price": 13592.0,
-   "graded_count": 1375,
-   "rate_1pp": 19.7,
-   "rate_1plus_up": 43.9
+   "graded_count": 41684,
+   "rate_1pp": 14.5,
+   "rate_1plus_up": 34.9
   },
   {
    "month": "2024-08",
@@ -162,9 +168,9 @@
    "weight": 467.0,
    "marbling": 6.0,
    "price": 18024.0,
-   "graded_count": 120,
-   "rate_1pp": 56.7,
-   "rate_1plus_up": 81.7
+   "graded_count": 55434,
+   "rate_1pp": 38.2,
+   "rate_1plus_up": 68.7
   },
   {
    "month": "2024-08",
@@ -173,9 +179,9 @@
    "weight": 368.0,
    "marbling": 5.0,
    "price": 14650.0,
-   "graded_count": 52,
-   "rate_1pp": 17.3,
-   "rate_1plus_up": 34.6
+   "graded_count": 53816,
+   "rate_1pp": 14.9,
+   "rate_1plus_up": 36.2
   },
   {
    "month": "2024-09",
@@ -205,7 +211,10 @@
    "count": 44644,
    "weight": 467.0,
    "marbling": 6.0,
-   "price": 18405.0
+   "price": 18405.0,
+   "graded_count": 44679,
+   "rate_1pp": 38.9,
+   "rate_1plus_up": 68.5
   },
   {
    "month": "2024-10",
@@ -213,7 +222,10 @@
    "count": 37966,
    "weight": 364.0,
    "marbling": 5.0,
-   "price": 15746.0
+   "price": 15746.0,
+   "graded_count": 38085,
+   "rate_1pp": 14.8,
+   "rate_1plus_up": 35.3
   },
   {
    "month": "2024-11",
@@ -222,9 +234,9 @@
    "weight": 469.0,
    "marbling": 6.0,
    "price": 18333.0,
-   "graded_count": 123,
-   "rate_1pp": 41.5,
-   "rate_1plus_up": 71.6
+   "graded_count": 37036,
+   "rate_1pp": 40.6,
+   "rate_1plus_up": 70.3
   },
   {
    "month": "2024-11",
@@ -233,9 +245,9 @@
    "weight": 367.0,
    "marbling": 5.0,
    "price": 16062.0,
-   "graded_count": 39,
-   "rate_1pp": 10.3,
-   "rate_1plus_up": 25.7
+   "graded_count": 33392,
+   "rate_1pp": 14.8,
+   "rate_1plus_up": 35.3
   },
   {
    "month": "2024-12",
@@ -265,7 +277,10 @@
    "count": 58558,
    "weight": 476.0,
    "marbling": 6.0,
-   "price": 18536.0
+   "price": 18536.0,
+   "graded_count": 58575,
+   "rate_1pp": 39.2,
+   "rate_1plus_up": 69.7
   },
   {
    "month": "2025-01",
@@ -273,7 +288,10 @@
    "count": 48621,
    "weight": 380.0,
    "marbling": 5.0,
-   "price": 15974.0
+   "price": 15974.0,
+   "graded_count": 48734,
+   "rate_1pp": 15.3,
+   "rate_1plus_up": 36.9
   },
   {
    "month": "2025-02",
@@ -282,9 +300,9 @@
    "weight": 475.0,
    "marbling": 6.0,
    "price": 18201.0,
-   "graded_count": 80,
-   "rate_1pp": 36.3,
-   "rate_1plus_up": 62.6
+   "graded_count": 33525,
+   "rate_1pp": 40.8,
+   "rate_1plus_up": 70.8
   },
   {
    "month": "2025-02",
@@ -293,9 +311,9 @@
    "weight": 375.0,
    "marbling": 5.0,
    "price": 15804.0,
-   "graded_count": 30,
-   "rate_1pp": 3.3,
-   "rate_1plus_up": 43.3
+   "graded_count": 28792,
+   "rate_1pp": 15.3,
+   "rate_1plus_up": 36.6
   },
   {
    "month": "2025-03",
@@ -326,9 +344,9 @@
    "weight": 480.0,
    "marbling": 6.0,
    "price": 18168.0,
-   "graded_count": 9,
-   "rate_1pp": 11.1,
-   "rate_1plus_up": 44.4
+   "graded_count": 43833,
+   "rate_1pp": 40.4,
+   "rate_1plus_up": 70.9
   },
   {
    "month": "2025-04",
@@ -337,9 +355,9 @@
    "weight": 383.0,
    "marbling": 5.0,
    "price": 15779.0,
-   "graded_count": 1455,
-   "rate_1pp": 15.8,
-   "rate_1plus_up": 39.4
+   "graded_count": 41041,
+   "rate_1pp": 15.7,
+   "rate_1plus_up": 37.1
   },
   {
    "month": "2025-05",
@@ -347,7 +365,10 @@
    "count": 34422,
    "weight": 479.0,
    "marbling": 6.0,
-   "price": 18145.0
+   "price": 18145.0,
+   "graded_count": 34443,
+   "rate_1pp": 40.3,
+   "rate_1plus_up": 70.5
   },
   {
    "month": "2025-05",
@@ -355,7 +376,10 @@
    "count": 36425,
    "weight": 382.0,
    "marbling": 5.0,
-   "price": 15557.0
+   "price": 15557.0,
+   "graded_count": 36548,
+   "rate_1pp": 15.1,
+   "rate_1plus_up": 37.8
   },
   {
    "month": "2025-06",
@@ -386,9 +410,9 @@
    "weight": 478.0,
    "marbling": 6.0,
    "price": 19348.0,
-   "graded_count": 25,
-   "rate_1pp": 32.0,
-   "rate_1plus_up": 72.0
+   "graded_count": 37751,
+   "rate_1pp": 42.9,
+   "rate_1plus_up": 72.5
   },
   {
    "month": "2025-07",
@@ -397,23 +421,23 @@
    "weight": 375.0,
    "marbling": 5.0,
    "price": 16368.0,
-   "graded_count": 1817,
-   "rate_1pp": 17.5,
-   "rate_1plus_up": 45.4
+   "graded_count": 41231,
+   "rate_1pp": 14.4,
+   "rate_1plus_up": 35.9
   },
   {
    "month": "2025-08",
    "sex": "거세우",
-   "graded_count": 160,
-   "rate_1pp": 38.8,
-   "rate_1plus_up": 61.9
+   "graded_count": 38179,
+   "rate_1pp": 41.6,
+   "rate_1plus_up": 71.0
   },
   {
    "month": "2025-08",
    "sex": "암소",
-   "graded_count": 78,
-   "rate_1pp": 9.0,
-   "rate_1plus_up": 33.4
+   "graded_count": 38144,
+   "rate_1pp": 14.9,
+   "rate_1plus_up": 35.9
   },
   {
    "month": "2025-09",
@@ -435,7 +459,10 @@
    "count": 33075,
    "weight": 478.0,
    "marbling": 6.0,
-   "price": 21296.0
+   "price": 21296.0,
+   "graded_count": 33099,
+   "rate_1pp": 44.0,
+   "rate_1plus_up": 73.0
   },
   {
    "month": "2025-10",
@@ -443,7 +470,10 @@
    "count": 26266,
    "weight": 372.0,
    "marbling": 5.0,
-   "price": 18639.0
+   "price": 18639.0,
+   "graded_count": 26346,
+   "rate_1pp": 16.8,
+   "rate_1plus_up": 38.0
   },
   {
    "month": "2025-11",
@@ -452,9 +482,9 @@
    "weight": 480.0,
    "marbling": 6.0,
    "price": 20834.0,
-   "graded_count": 147,
-   "rate_1pp": 52.4,
-   "rate_1plus_up": 78.9
+   "graded_count": 34562,
+   "rate_1pp": 42.5,
+   "rate_1plus_up": 72.2
   },
   {
    "month": "2025-11",
@@ -463,9 +493,9 @@
    "weight": 372.0,
    "marbling": 5.0,
    "price": 18418.0,
-   "graded_count": 22,
-   "rate_1pp": 4.5,
-   "rate_1plus_up": 13.6
+   "graded_count": 29929,
+   "rate_1pp": 15.0,
+   "rate_1plus_up": 35.7
   },
   {
    "month": "2025-12",
@@ -496,9 +526,9 @@
    "weight": 488.0,
    "marbling": 7.0,
    "price": 21958.0,
-   "graded_count": 18,
-   "rate_1pp": 38.9,
-   "rate_1plus_up": 61.1
+   "graded_count": 60962,
+   "rate_1pp": 45.1,
+   "rate_1plus_up": 74.4
   },
   {
    "month": "2026-01",
@@ -507,9 +537,9 @@
    "weight": 389.0,
    "marbling": 5.0,
    "price": 19095.0,
-   "graded_count": 1292,
-   "rate_1pp": 19.3,
-   "rate_1plus_up": 46.2
+   "graded_count": 48186,
+   "rate_1pp": 16.7,
+   "rate_1plus_up": 38.8
   },
   {
    "month": "2026-02",
@@ -518,9 +548,9 @@
    "weight": 486.0,
    "marbling": 7.0,
    "price": 21866.0,
-   "graded_count": 116,
-   "rate_1pp": 69.8,
-   "rate_1plus_up": 87.9
+   "graded_count": 30239,
+   "rate_1pp": 44.5,
+   "rate_1plus_up": 73.9
   },
   {
    "month": "2026-02",
@@ -529,9 +559,9 @@
    "weight": 385.0,
    "marbling": 5.0,
    "price": 18848.0,
-   "graded_count": 15,
-   "rate_1pp": 13.3,
-   "rate_1plus_up": 26.6
+   "graded_count": 27123,
+   "rate_1pp": 16.1,
+   "rate_1plus_up": 38.6
   },
   {
    "month": "2026-03",
@@ -561,7 +591,10 @@
    "count": 37688,
    "weight": 487.0,
    "marbling": 6.0,
-   "price": 21230.0
+   "price": 21230.0,
+   "graded_count": 37729,
+   "rate_1pp": 44.1,
+   "rate_1plus_up": 72.7
   },
   {
    "month": "2026-04",
@@ -569,7 +602,10 @@
    "count": 38136,
    "weight": 389.0,
    "marbling": 5.0,
-   "price": 18073.0
+   "price": 18073.0,
+   "graded_count": 38242,
+   "rate_1pp": 15.3,
+   "rate_1plus_up": 36.9
   },
   {
    "month": "2026-05",
@@ -577,7 +613,10 @@
    "count": 29828,
    "weight": 487.0,
    "marbling": 7.0,
-   "price": 21852.0
+   "price": 21852.0,
+   "graded_count": 29853,
+   "rate_1pp": 46.5,
+   "rate_1plus_up": 74.4
   },
   {
    "month": "2026-05",
@@ -585,7 +624,10 @@
    "count": 32241,
    "weight": 388.0,
    "marbling": 5.0,
-   "price": 18384.0
+   "price": 18384.0,
+   "graded_count": 32337,
+   "rate_1pp": 17.3,
+   "rate_1plus_up": 39.2
   },
   {
    "month": "2026-06",
@@ -615,7 +657,10 @@
    "count": 32219,
    "weight": 484.0,
    "marbling": 7.0,
-   "price": 23487.0
+   "price": 23487.0,
+   "graded_count": 32255,
+   "rate_1pp": 47.2,
+   "rate_1plus_up": 74.9
   },
   {
    "month": "2026-07",
@@ -623,7 +668,10 @@
    "count": 36154,
    "weight": 382.0,
    "marbling": 5.0,
-   "price": 19720.0
+   "price": 19720.0,
+   "graded_count": 36229,
+   "rate_1pp": 17.1,
+   "rate_1plus_up": 39.1
   },
   {
    "month": "2026-08",
@@ -632,9 +680,9 @@
    "weight": 485.0,
    "marbling": 7.0,
    "price": 24137.0,
-   "graded_count": 125,
-   "rate_1pp": 66.4,
-   "rate_1plus_up": 87.2
+   "graded_count": 37584,
+   "rate_1pp": 46.9,
+   "rate_1plus_up": 75.4
   },
   {
    "month": "2026-08",
@@ -643,9 +691,9 @@
    "weight": 379.0,
    "marbling": 5.0,
    "price": 20392.0,
-   "graded_count": 23,
-   "rate_1pp": 26.1,
-   "rate_1plus_up": 39.1
+   "graded_count": 37008,
+   "rate_1pp": 16.7,
+   "rate_1plus_up": 38.2
   },
   {
    "month": "2026-09",
@@ -675,7 +723,10 @@
    "count": 34328,
    "weight": 486.0,
    "marbling": 7.0,
-   "price": 24616.0
+   "price": 24616.0,
+   "graded_count": 34357,
+   "rate_1pp": 48.3,
+   "rate_1plus_up": 75.5
   },
   {
    "month": "2026-10",
@@ -683,7 +734,10 @@
    "count": 27570,
    "weight": 378.0,
    "marbling": 5.0,
-   "price": 21722.0
+   "price": 21722.0,
+   "graded_count": 27644,
+   "rate_1pp": 18.5,
+   "rate_1plus_up": 40.2
   },
   {
    "month": "2026-11",
