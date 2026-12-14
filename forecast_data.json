@@ -1,5 +1,5 @@
 {
- "generated_at_kst": "2026-12-14 13:59 KST",
+ "generated_at_kst": "2026-12-14 14:06 KST",
  "horizon_months": 6,
  "method": "모형 평균(작년 같은 달×최근 추세 / 작년 월별 흐름 / 추세+계절 / 요인 회귀). 범위는 2025~2026년 과거 시점 모의예측 오차로 계산한 80% 구간.",
  "excluded_outliers": [
