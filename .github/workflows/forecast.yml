@@ -45,7 +45,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add quality_history.json forecast_data.json 2>/dev/null || true
+          for f in quality_history.json forecast_data.json; do [ -f "$f" ] && git add "$f"; done
           if ! git diff --cached --quiet; then
             git commit -m "Update Hanwoo forecast inputs/outputs"
             git pull --rebase -q origin main
