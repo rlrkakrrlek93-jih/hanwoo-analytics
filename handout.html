@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<script>if(screen.width<820)document.querySelector('meta[name=viewport]').setAttribute('content','width=860');</script>
+<title>한우 시장 브리핑 · HANWOO INSIGHT</title>
+<style>
+/* A4 printable handout. Built only from the site's official data files + forecast_data.json. */
+@page{size:A4 portrait;margin:12mm 12mm 13mm}
+*{box-sizing:border-box}
+html,body{margin:0;background:#eef0ec;color:#1f2d26;font-family:"Apple SD Gothic Neo",Pretendard,"Noto Sans KR","Malgun Gothic",system-ui,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.toolbar{position:sticky;top:0;z-index:5;display:flex;gap:8px;align-items:center;justify-content:center;padding:10px;background:#1f3a31;color:#fff;font-size:14px}
+.toolbar button{font:inherit;border:0;border-radius:8px;padding:8px 14px;background:#fff;color:#1f3a31;font-weight:700;cursor:pointer}
+.toolbar a{color:#cfe3da}
+.sheet{width:210mm;min-height:297mm;margin:10mm auto;background:#fff;padding:12mm;box-shadow:0 2px 14px #0002}
+.sheet+.sheet{margin-top:6mm}
+@media print{html,body{background:#fff}.toolbar{display:none}.sheet{width:auto;min-height:0;margin:0;padding:0;box-shadow:none}.sheet+.sheet{break-before:page;margin:0}}
+header.hd{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2.5px solid #1f3a31;padding-bottom:3.5mm;margin-bottom:4.5mm}
+.brand{display:flex;gap:3mm;align-items:center}
+.logo{width:11mm;height:11mm;border-radius:3mm;background:#a8574a;color:#fff;font-size:20pt;font-weight:800;display:grid;place-items:center}
+.brand b{display:block;font-size:17pt;letter-spacing:-.5px}
+.brand small{display:block;font-size:8.5pt;color:#6b7b72;letter-spacing:1.4px}
+.meta{text-align:right;font-size:8.5pt;color:#5f6f66;line-height:1.55}
+.meta strong{color:#1f2d26;font-size:10pt}
+h2{font-size:12pt;margin:0 0 2mm;display:flex;align-items:baseline;gap:2mm}
+h2 small{font-size:8pt;color:#788880;font-weight:500}
+section{margin-bottom:5mm}
+.lead{font-size:10pt;line-height:1.6;background:#f4f6f1;border-left:3px solid #2c9481;padding:2.6mm 3.5mm;margin:0 0 5mm}
+table{width:100%;border-collapse:collapse;font-size:9pt}
+th,td{padding:1.7mm 1.8mm;border-bottom:1px solid #e3e7e1;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+thead th{background:#f1f4ef;font-size:8.2pt;color:#4d5d55;font-weight:700}
+td.name{font-weight:700}
+td small,th small{display:block;font-size:7.2pt;color:#7a8a82;font-weight:500}
+.up{color:#b2493b}.down{color:#2f6db3}.flat{color:#6b7b72}
+.fc td{font-variant-numeric:tabular-nums}
+.fc td b{font-size:9.2pt}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:4mm}
+.chart{border:1px solid #e3e7e1;border-radius:2.5mm;padding:2.5mm 3mm 1.5mm}
+.chart h3{margin:0 0 .8mm;font-size:9.6pt}
+.chart p{margin:0 0 1mm;font-size:7.6pt;color:#6b7b72}
+.chart svg{width:100%;height:auto;display:block}
+.legend{display:flex;gap:4mm;font-size:7.8pt;color:#4d5d55;margin:0 0 2mm}
+.legend i{display:inline-block;width:7mm;height:0;border-top:2px solid #8f9a93;vertical-align:middle;margin-right:1.3mm}
+.legend i.fc{border-top:2px dashed #6d4fd1}
+.legend i.rg{border-top:6px solid #6d4fd155}
+.notes{font-size:8pt;line-height:1.65;color:#4d5d55}
+.notes li{margin-bottom:.8mm}
+footer.ft{margin-top:4mm;border-top:1px solid #dfe4dc;padding-top:2mm;font-size:7.6pt;color:#7a8a82;display:flex;justify-content:space-between}
+.err{padding:20mm;text-align:center;color:#9b3c31}
+</style>
+</head>
+<body>
+<div class="toolbar"><span>A4 유인물 미리보기</span><button type="button" id="printBtn">인쇄 / PDF 저장</button><a href="./">홈페이지로</a></div>
+<div id="root"><div class="sheet"><p class="err" id="status">자료를 불러오는 중…</p></div></div>
+<script>
+(async function(){
+'use strict';
+const $=s=>document.querySelector(s);
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf=(v,d=0)=>Number(v).toLocaleString('ko-KR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const ym=m=>m.slice(0,4)+'년 '+Number(m.slice(5))+'월';
+const shift=(m,k)=>{let y=+m.slice(0,4),mo=+m.slice(5)-1+k;y+=Math.floor(mo/12);mo=((mo%12)+12)%12;return y+'-'+String(mo+1).padStart(2,'0')};
+async function load(p,optional){try{const r=await fetch('./'+p+'?v='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error(p+' '+r.status);return await r.json()}catch(e){if(optional)return null;throw e}}
+$('#printBtn').onclick=()=>window.print();
+let market,calf,grade,quality,semen,fc;
+let hist;
+try{[market,calf,grade,quality,semen,fc,hist]=await Promise.all([load('market_supply_data.json'),load('calf_price_data.json'),load('grade_data.json'),load('data.json'),load('semen_sales_data.json'),load('forecast_data.json',true),load('quality_history.json',true)])}
+catch(e){$('#status').textContent='자료를 불러오지 못했습니다: '+e.message;return}
+
+// ---------- observed values (official) ----------
+const M=new Map(market.records.map(r=>[r.month,r]));
+const lastM=market.records.map(r=>r.month).sort().at(-1);
+const calfM=new Map((calf.monthly_series||[]).filter(r=>r.region==='전국').map(r=>[r.month,r]));
+const lastCalf=[...calfM.keys()].sort().at(-1);
+// 2024~2025 from the official history file (same tables, read for the forecast); site files win where both exist.
+const hs=(hist?.records||[]).filter(r=>r.sex==='거세우');
+const G=new Map(hs.filter(r=>Number.isFinite(r.rate_1pp)).map(r=>[r.month,r.rate_1pp]));
+grade.records.filter(r=>r.sex==='거세우').forEach(r=>G.set(r.month,r.grades?.['1++']?.rate));
+const Q=new Map(hs.filter(r=>Number.isFinite(r.weight)).map(r=>[r.month,r.weight]));
+quality.records.filter(r=>r.sex==='거세우').forEach(r=>Q.set(r.month,r.weight));
+const S=new Map(semen.records.map(r=>[r.month,r.sold_thousand_str]));
+const lastQ=[...G.keys()].sort().at(-1),lastS=[...S.keys()].sort().at(-1);
+// The site hides the official 2025-10 inventory outlier (see CLAUDE.md); the handout does the same.
+const inv=m=>m==='2025-10'?null:M.get(m)?.inventory_head;
+const rows=[
+ {name:'한우 거세우 경락가격',unit:'원/kg',m:lastM,get:m=>M.get(m)?.auction_price_by_sex?.steer,d:0},
+ {name:'한우 암소 경락가격',unit:'원/kg',m:lastM,get:m=>M.get(m)?.auction_price_by_sex?.female,d:0},
+ {name:'육우 거세우 경락가격',unit:'원/kg',m:lastM,get:m=>M.get(m)?.auction_price_by_sex?.beef_steer,d:0},
+ {name:'한우 판정두수 (암·수·거세)',unit:'두',m:lastM,get:m=>M.get(m)?.graded_head,d:0},
+ {name:'한우 사육두수 (이력제)',unit:'두',m:lastM,get:inv,d:0},
+ {name:'수송아지 (6~7개월령)',unit:'만원',m:lastCalf,get:m=>calfM.get(m)?.male_6_7/10,d:1},
+ {name:'암송아지 (6~7개월령)',unit:'만원',m:lastCalf,get:m=>calfM.get(m)?.female_6_7/10,d:1},
+ {name:'거세우 1++ 출현율',unit:'%',m:lastQ,get:m=>G.get(m),d:1,pp:true},
+ {name:'거세우 평균 도체중',unit:'kg',m:lastQ,get:m=>Q.get(m),d:0},
+ {name:'한우 정액 판매량',unit:'천 스트로',m:lastS,get:m=>S.get(m),d:1}
+];
+function change(r,base){
+ const a=r.get(r.m),b=r.get(base);
+ if(!Number.isFinite(a)||!Number.isFinite(b))return '<td class="flat">—</td>';
+ const diff=r.pp?a-b:(a/b-1)*100,cls=diff>0.05?'up':diff<-0.05?'down':'flat';
+ return '<td class="'+cls+'">'+(diff>0?'+':'')+nf(diff,1)+(r.pp?'%p':'%')+'</td>';
+}
+const kpi=rows.map(r=>{const v=r.get(r.m);return '<tr><td class="name">'+esc(r.name)+'</td><td>'+esc(ym(r.m))+'</td><td><b>'+(Number.isFinite(v)?nf(v,r.d):'—')+'</b> <small style="display:inline">'+esc(r.unit)+'</small></td>'+change(r,shift(r.m,-1))+change(r,shift(r.m,-12))+'</tr>'}).join('');
+
+// ---------- forecast ----------
+const T=fc?.targets||{};
+const FC=[['steer_price','거세우 경락가격','원/kg',1,0],['calf_male','수송아지','만원',10,1],['calf_female','암송아지','만원',10,1],['graded_total','판정두수','천 두',1000,1],['inventory','사육두수','만 두',10000,1],['rate_1pp_steer','거세우 1++ 출현율','%',1,1],['weight_steer','거세우 도체중','kg',1,0]].filter(([k])=>T[k]&&T[k].forecast?.length);
+const months=FC.length?T[FC[0][0]].forecast.map(f=>f.month):[];
+const fcTable=FC.length?'<table class="fc"><thead><tr><th>항목 <small>단위</small></th>'+months.map(m=>'<th>'+(m.endsWith('-01')||m===months[0]?m.slice(2,4)+'년 ':'')+Number(m.slice(5))+'월</th>').join('')+'<th>과거 검증<small>평균 오차</small></th></tr></thead><tbody>'+
+ FC.map(([k,name,unit,div,d])=>{const t=T[k];const by=new Map(t.forecast.map(f=>[f.month,f]));
+  return '<tr><td class="name">'+esc(name)+'<small>'+esc(unit)+'</small></td>'+months.map(m=>{const f=by.get(m);return f?'<td><b>'+nf(f.point/div,d)+'</b><small>'+nf(f.low/div,d)+'~'+nf(f.high/div,d)+'</small></td>':'<td>—</td>'}).join('')+'<td>'+(t.backtest_mape_pct!=null?nf(t.backtest_mape_pct,1)+'%':'—')+'</td></tr>'}).join('')+
+ '</tbody></table>':'<p class="notes">전망 자료가 아직 없습니다.</p>';
+
+// ---------- small charts: last 24 months observed + 6-month outlook ----------
+function chart(key,title,unit,div,d){
+ const t=T[key];if(!t)return '';
+ const hist=t.history.slice(-24).map(h=>({m:h.month,v:h.value/div}));
+ const f=t.forecast.map(x=>({m:x.month,v:x.point/div,lo:x.low/div,hi:x.high/div}));
+ const all=hist.map(h=>h.v).concat(f.flatMap(x=>[x.lo,x.hi]));
+ let lo=Math.min(...all),hi=Math.max(...all);const pad=(hi-lo)*.1||1;lo-=pad;hi+=pad;
+ const W=330,H=150,L=34,R=322,T0=10,B=128,n=hist.length+f.length;
+ const X=i=>L+i*(R-L)/(n-1),Y=v=>B-(v-lo)/(hi-lo)*(B-T0);
+ const raw=(hi-lo)/4,mag=Math.pow(10,Math.floor(Math.log10(raw))),step=[1,2,2.5,5,10].map(s=>s*mag).find(s=>s>=raw);
+ let ticks='';for(let v=Math.ceil(lo/step)*step;v<=hi;v+=step)ticks+='<line x1="'+L+'" x2="'+R+'" y1="'+Y(v).toFixed(1)+'" y2="'+Y(v).toFixed(1)+'" stroke="#e8ebe6"/><text x="'+(L-3)+'" y="'+(Y(v)+3).toFixed(1)+'" text-anchor="end" font-size="7" fill="#7a8a82">'+nf(v,step<1?1:0)+'</text>';
+ const ix=hist.length-1;
+ const path=hist.map((h,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(h.v).toFixed(1)).join(' ');
+ const fpath='M'+X(ix).toFixed(1)+' '+Y(hist[ix].v).toFixed(1)+f.map((x,k)=>' L'+X(ix+1+k).toFixed(1)+' '+Y(x.v).toFixed(1)).join('');
+ const xl=[0,6,12,18,ix].filter((v,i,a)=>a.indexOf(v)===i).map(i=>'<text x="'+X(i).toFixed(1)+'" y="140" text-anchor="middle" font-size="7" fill="#7a8a82">'+hist[i].m.slice(2,4)+'.'+hist[i].m.slice(5)+'</text>').join('')+
+  '<text x="'+X(n-1).toFixed(1)+'" y="140" text-anchor="end" font-size="7" fill="#6d4fd1">'+f.at(-1).m.slice(2,4)+'.'+f.at(-1).m.slice(5)+'</text>';
+ const peak=f.reduce((a,x)=>x.v>a.v?x:a,f[0]),ip=ix+1+f.indexOf(peak);
+ const svg='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(title)+'">'+ticks+
+  '<rect x="'+(X(ix)+2).toFixed(1)+'" y="'+T0+'" width="'+(R-X(ix)-2).toFixed(1)+'" height="'+(B-T0)+'" fill="#6d4fd1" opacity=".05"/>'+
+  '<path d="'+path+'" fill="none" stroke="#8f9a93" stroke-width="1.6"/>'+
+  f.map((x,k)=>'<line x1="'+X(ix+1+k).toFixed(1)+'" x2="'+X(ix+1+k).toFixed(1)+'" y1="'+Y(x.lo).toFixed(1)+'" y2="'+Y(x.hi).toFixed(1)+'" stroke="#6d4fd1" stroke-opacity=".33" stroke-width="4" stroke-linecap="round"/>').join('')+
+  '<path d="'+fpath+'" fill="none" stroke="#6d4fd1" stroke-width="1.6" stroke-dasharray="3 2"/>'+
+  f.map((x,k)=>'<circle cx="'+X(ix+1+k).toFixed(1)+'" cy="'+Y(x.v).toFixed(1)+'" r="2" fill="#fff" stroke="#6d4fd1" stroke-width="1.2"/>').join('')+
+  '<circle cx="'+X(ix).toFixed(1)+'" cy="'+Y(hist[ix].v).toFixed(1)+'" r="2.2" fill="#1f2d26"/>'+
+  '<text x="'+(X(ix)-3).toFixed(1)+'" y="'+(Y(hist[ix].v)+10).toFixed(1)+'" text-anchor="end" font-size="7.5" font-weight="700" fill="#1f2d26">'+nf(hist[ix].v,d)+'</text>'+
+  '<text x="'+(X(ip)>R-14?R+4:X(ip)).toFixed(1)+'" y="'+(Y(peak.hi)-3).toFixed(1)+'" text-anchor="'+(X(ip)>R-14?'end':'middle')+'" font-size="7.5" font-weight="700" fill="#6d4fd1">'+nf(peak.v,d)+'</text>'+
+  xl+'</svg>';
+ return '<div class="chart"><h3>'+esc(title)+'</h3><p>'+esc(unit)+' · 최근 24개월 실적과 6개월 전망</p>'+svg+'</div>';
+}
+const charts=[chart('steer_price','거세우 경락가격','원/kg',1,0),chart('graded_total','한우 판정두수','천 두',1000,1),chart('calf_male','수송아지 가격 (6~7개월령)','만원/마리',10,1),chart('rate_1pp_steer','거세우 1++ 출현율','%',1,1)].join('');
+
+// ---------- one-paragraph summary built from the numbers ----------
+const sp=T.steer_price,gt=T.graded_total;
+let lead='';
+if(sp&&gt){
+ const jan=sp.forecast.find(f=>f.month.endsWith('-01'))||sp.forecast[0];
+ const q=gt.forecast.filter(f=>/-0[1-3]$/.test(f.month)),qPrev=q.map(f=>M.get(shift(f.month,-12))?.graded_head).filter(Number.isFinite);
+ const qChg=q.length===3&&qPrev.length===3?(q.reduce((a,f)=>a+f.point,0)/qPrev.reduce((a,b)=>a+b,0)-1)*100:null;
+ lead='거세우 경락가격은 '+ym(jan.month)+' '+nf(jan.point)+'원/kg(80% 범위 '+nf(jan.low)+'~'+nf(jan.high)+'원) 전망이며, 작년 같은 달보다 '+(jan.yoy_pct>0?'+':'')+nf(jan.yoy_pct,1)+'%입니다.'+
+  (qChg!=null?' 판정두수는 '+q[0].month.slice(0,4)+'년 1~3월 합계가 작년보다 '+(qChg>0?'+':'')+nf(qChg,1)+'%로 예상됩니다.':'');
+}
+const printed=new Date().toLocaleDateString('ko-KR',{year:'numeric',month:'long',day:'numeric'});
+const head=(sub)=>'<header class="hd"><div class="brand"><div class="logo">牛</div><div><b>한우 시장 브리핑</b><small>HANWOO INSIGHT · thankscow</small></div></div><div class="meta"><strong>'+esc(sub)+'</strong><br/>공식 통계 '+esc(ym(lastM))+' 기준 · 출력 '+esc(printed)+'</div></header>';
+const foot=(p)=>'<footer class="ft"><span>자료: 축산물품질평가원 · 축산물이력제 · 축산유통정보 다봄(아그로픽 월평균) · KREI 축산관측 · 전망: 한우 인사이트 자체 계산</span><span>'+p+' / 2</span></footer>';
+
+$('#root').innerHTML=
+ '<div class="sheet">'+head('이번 달 지표와 6개월 전망')+
+ (lead?'<p class="lead">'+esc(lead)+'</p>':'')+
+ '<section><h2>이번 달 핵심 지표 <small>공식 발표값 · 가장 최근 월</small></h2><table><thead><tr><th>지표</th><th>기준월</th><th>최근 값</th><th>전월 대비</th><th>작년 같은 달 대비</th></tr></thead><tbody>'+kpi+'</tbody></table></section>'+
+ '<section><h2>6개월 전망 <small>굵은 숫자 = 전망치, 아래 = 80% 범위'+(fc?.generated_at_kst?' · '+esc(fc.generated_at_kst.slice(0,10))+' 계산':'')+'</small></h2>'+fcTable+'</section>'+
+ foot(1)+'</div>'+
+ '<div class="sheet">'+head('흐름 그래프')+
+ '<div class="legend"><span><i></i>실적</span><span><i class="fc"></i>전망</span><span><i class="rg"></i>80% 범위</span></div>'+
+ '<div class="charts">'+charts+'</div>'+
+ '<section style="margin-top:5mm"><h2>읽는 법과 주의</h2><ul class="notes">'+
+ '<li>전망은 2024년 이후 공식 자료로 계산했습니다. 같은 달 작년 값, 최근 추세, 계절 흐름을 섞었고, 2025~2026년에 미리 예측해 본 오차로 80% 범위(10번 중 8번 들어오는 폭)를 정했습니다.</li>'+
+ '<li>명절 날짜(설·추석), 수입 소고기, 사료값, 정책 변화는 직접 반영하지 않았습니다. 매월 16일 새 자료로 다시 계산합니다.</li>'+
+ '<li>송아지 가격은 축산유통정보 다봄 조사가격의 월평균 재집계(아그로픽)라 공식 월평균과 조금 다를 수 있습니다.</li>'+
+ '<li>사육두수 2025년 10월 공표값(288.9만 두)은 앞뒤 달과 차이가 커서 홈페이지와 같이 계산·비교에서 뺐습니다.</li>'+
+ '<li>최신 자료와 전체 그래프: rlrkakrrlek93-jih.github.io/hanwoo-analytics</li></ul></section>'+
+ foot(2)+'</div>';
+if(new URLSearchParams(location.search).has('print'))setTimeout(()=>window.print(),600);
+})();
+</script>
+</body>
+</html>

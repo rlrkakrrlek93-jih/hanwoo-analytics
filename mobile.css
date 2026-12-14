@@ -97,3 +97,8 @@ html{scroll-behavior:smooth}
 .shell #marketScope,.shell #semenSalesScope{padding-left:0!important;padding-right:0!important;max-width:none}
 /* 2026-12: PC page opened on a phone (?desktop) — header wraps instead of overflowing */
 @media(max-width:600px){.top{flex-wrap:wrap;row-gap:8px}}
+
+/* 2026-12: printable A4 handout button (opens handout.html and the print dialog) */
+.top .handout-btn{margin-left:auto;margin-right:12px;display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:9px;background:#1f3a31;color:#fff!important;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap}
+.top .handout-btn:hover{background:#2c5446}
+@media print{.top .handout-btn{display:none}}
