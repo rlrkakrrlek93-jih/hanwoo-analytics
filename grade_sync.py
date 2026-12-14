@@ -15,7 +15,7 @@ URL='https://mtrace.go.kr/statHtml/statHtml.do?orgId=323&tblId=DT_323903_E105000
 POST_URL='https://mtrace.go.kr/statHtml/html.do'
 GRADES=['1++','1+','1','2','3']
 
-def parse_grade_response(raw):
+def parse_grade_response(raw,min_month='2026-01'):
     if not isinstance(raw,dict) or not isinstance(raw.get('result'),list) or not raw['result']:
         raise ValueError('응답 result 배열 없음: 서버 응답 구조 확인 필요')
     soup=BeautifulSoup(raw['result'][0],'html.parser')
@@ -52,7 +52,7 @@ def parse_grade_response(raw):
             else:data['grades'][grade]={'count':count,'rate':rate}
     valid=[]
     for k,data in sorted(rows.items()):
-        if data['month']<'2026-01':continue
+        if min_month and data['month']<min_month:continue
         total=data.get('count',0)
         if total<=0 or any(g not in data['grades'] for g in GRADES):continue
         for grade,info in data['grades'].items():

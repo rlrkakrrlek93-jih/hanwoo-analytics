@@ -12,7 +12,7 @@ ROOT=Path(__file__).resolve().parent
 METRICS=['count','live','weight','fat','rea','yield_index','marbling','price']
 SOURCE='https://mtrace.go.kr/statHtml/statHtml.do?orgId=323&tblId=DT_323903_E1080008&conn_path=I2'
 
-def parse_saved_response(path):
+def parse_saved_response(path,min_month='2026-01'):
     raw=json.loads(Path(path).read_text(encoding='utf-8-sig'))
     if not isinstance(raw,dict) or not raw.get('result') or not isinstance(raw['result'][0],str):
         raise ValueError('통계 응답 JSON의 result[0]에서 HTML 표를 찾을 수 없습니다.')
@@ -64,7 +64,7 @@ def parse_saved_response(path):
             records.append(dict(month=month[:4]+'-'+month[4:],sex='거세우' if current_sex=='거세' else '암소',count=int(nums[0]),live=nums[1],weight=nums[2],fat=nums[3],rea=nums[4],marbling=nums[6],price=nums[7]))
     records.sort(key=lambda r:(r['month'],0 if r['sex']=='거세우' else 1))
     if len(records)!=len(national)*2:raise ValueError(f'한우 거세우·암소 행 누락: {len(records)}개')
-    if any(r['month']<'2026-01' for r in records): records=[r for r in records if r['month']>='2026-01']
+    if min_month and any(r['month']<min_month for r in records): records=[r for r in records if r['month']>=min_month]
     return records
 
 def build(response,template,destination):
