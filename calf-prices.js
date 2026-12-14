@@ -14,11 +14,11 @@ else{
  if(market&&market.parentNode)market.insertAdjacentElement('afterend',el);
  else(document.querySelector('main')||document.body).append(el);
 }
-let selectedSex='male',cachedData=null;
+let selectedSex='male',cachedData=null,forecastData=null;
 function updateHistory(){
  const target=document.querySelector('#calfHistoryDesktop');
  if(!target||!cachedData)return;
- target.innerHTML=window.HanwooCalfChart?.render(cachedData,selectedSex,false)||'<p>월별 송아지 가격표를 불러오지 못했습니다.</p>';
+ target.innerHTML=window.HanwooCalfChart?.render(cachedData,selectedSex,false,forecastData)||'<p>월별 송아지 가격표를 불러오지 못했습니다.</p>';
  el.querySelectorAll('[data-calf-sex]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.calfSex===selectedSex)));
 }
 el.addEventListener('click',event=>{
@@ -45,4 +45,6 @@ function draw(data){
  cachedData=data;updateHistory();
 }
 fetch('./calf_price_data.json?v='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(draw).catch(()=>draw(null));
+// 6-month outlook overlay; the chart simply redraws once it arrives (optional).
+fetch('./forecast_data.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(f=>{if(f&&f.targets){forecastData=f;updateHistory();}}).catch(()=>{});
 })();

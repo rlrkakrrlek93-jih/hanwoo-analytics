@@ -25,7 +25,7 @@ const scroll=el('div','mk-chartscroll'),svg=document.createElementNS('http://www
 svg.setAttribute('viewBox','0 0 980 570');svg.setAttribute('role','img');svg.setAttribute('aria-label','1~12월을 기준으로 2024~2026년 사육두수 판정두수 경락가격을 색으로 겹쳐 비교한 3단 그래프');scroll.append(svg);card.append(scroll);
 card.append(el('div','mk-note','해석 주의: 각 연도 1~12월을 같은 가로축 위치에서 비교합니다. 사육두수는 월말 재고량, 판정두수는 해당 월 암·수·거세 총판정두수, 경락가격은 선택한 성별의 공식 경락단가(원/kg)입니다. 지표별로 세로축을 독립적으로 사용하고, 미발표 월은 0으로 표시하지 않습니다.'));
 const semen=el('div','mk-semen');
-semen.append(el('strong','','번식 선행지표 · 한우 정액 판매량'),el('p','mk-sub','전국한우협회와 한국농촌경제연구원(KREI) 축산관측의 월별 한우 정액 판매량을 비교합니다. 바로 아래 그래프에는 2022~2025년 전체 및 2026년 7월까지 공식 확인값을 반영하고, 각 월의 출처를 표시했습니다. 2026년 8월 이후 미확인 월은 비워 둡니다. 정액 판매량은 인공수정 실제 사용량과 다릅니다.'));
+semen.append(el('strong','','번식 선행지표 · 한우 정액 판매량'),el('p','mk-sub','전국한우협회와 한국농촌경제연구원(KREI) 축산관측의 월별 한우 정액 판매량을 비교합니다. 바로 아래 그래프에는 2022년부터 최신 공식 확인월까지 반영하고, 각 월의 출처를 표시했습니다. 아직 발표되지 않은 월은 비워 둡니다. 정액 판매량은 인공수정 실제 사용량과 다릅니다.'));
 const semenLink=el('a','','공식 정액 판매량 자료 안내');semenLink.href='https://www.data.go.kr/data/15147844/fileData.do';semenLink.target='_blank';semenLink.rel='noopener noreferrer';semen.append(semenLink);const semenReport=el('a','',' / 최신 공식 월간 수급 보고서 안내');semenReport.href='https://www.ekape.or.kr/board/view.do?boardInfoNo=0025&boardNo=1439&menuId=menu160301';semenReport.target='_blank';semenReport.rel='noopener noreferrer';semen.append(semenReport);card.append(semen);
 const footer=el('div','mk-footer'),invLink=el('a','','사육두수 공식 원표'),gradingLink=el('a','','판정두수 공식 원표');
 invLink.href='https://mtrace.go.kr/statHtml/statHtml.do?orgId=323&tblId=DT_323901_A100000011&conn_path=I2';
@@ -42,7 +42,18 @@ const nf=n=>Number(n).toLocaleString('ko-KR'),svgNode=(tag,attrs,text)=>{
  const e=document.createElementNS('http://www.w3.org/2000/svg',tag);
  Object.entries(attrs||{}).forEach(([k,v])=>e.setAttribute(k,String(v)));
  if(text!==undefined)e.textContent=text;return e;};
-const colors={'2024':'#2563eb','2025':'#e27b29','2026':'#0d9475'};
+const colors={'2024':'#2563eb','2025':'#e27b29','2026':'#0d9475','2027':'#8b5cf6'};
+// 6-month outlook (forecast.py → forecast_data.json). Drawn dashed with 80% range bars; never mixed into observed data.
+let forecastData=null;
+const FORECAST_KEY={inventory_head:'inventory',graded_head:'graded_total'};
+function forecastFor(panelKey,rows){
+ if(!forecastData?.targets)return [];
+ const key=panelKey==='auction_price'?(select.value==='steer'?'steer_price':null):FORECAST_KEY[panelKey];
+ const t=key&&forecastData.targets[key];
+ if(!t)return [];
+ const lastObserved=rows.at(-1)?.month||'';
+ return t.forecast.filter(f=>f.month>lastObserved).map(f=>({year:f.month.slice(0,4),month:Number(f.month.slice(5)),value:f.point,low:f.low,high:f.high}));
+}
 const overflowColors=['#8b5cf6','#b35a8c','#64748b','#db2777'];
 let selectedYears=new Set();
 numberCheck.addEventListener('change',()=>draw(cachedRows));
@@ -62,14 +73,22 @@ function makeYearLegend(rows){
    });
    item.append(checkbox,dot,document.createTextNode(year+'년'));legend.append(item);
  }
- legend.append(el('span','mk-hint','체크로 연도를 선택할 수 있어요.'));
+ if(forecastData?.targets){
+   const item=el('label','mk-year'),checkbox=el('input'),dot=el('span','mk-dot');
+   checkbox.type='checkbox';checkbox.value='forecast';checkbox.checked=true;selectedYears.add('forecast');
+   checkbox.setAttribute('aria-label','6개월 전망 표시');
+   dot.style.background='transparent';dot.style.border='2px dashed '+colors['2027'];
+   checkbox.addEventListener('change',()=>{if(checkbox.checked)selectedYears.add('forecast');else selectedYears.delete('forecast');draw(cachedRows);});
+   item.append(checkbox,dot,document.createTextNode('2027년 · 6개월 전망'));legend.append(item);
+ }
+ legend.append(el('span','mk-hint','체크로 연도를 선택할 수 있어요. 점선·빈 점 = 전망, 세로 막대 = 80% 범위.'));
 }
 function formatPointValue(key,value){
   if(key==='inventory_head')return (value/10000).toLocaleString('ko-KR',{minimumFractionDigits:1,maximumFractionDigits:1});
   if(key==='graded_head')return (value/1000).toLocaleString('ko-KR',{minimumFractionDigits:1,maximumFractionDigits:1});
   return value.toLocaleString('ko-KR',{maximumFractionDigits:0});
 }
-function drawValueLabels(panel,years,byYear,monthX,yFor){
+function drawValueLabels(panel,years,byYear,monthX,yFor,extra=[]){
  if(!numberCheck.checked)return;
  const fontSize=10.5, gap=17, minY=panel.y0-4, maxY=panel.y1+14;
  const group=svgNode('g',{'data-value-labels':panel.key,'aria-label':panel.title+' 월별 수치'});
@@ -81,6 +100,10 @@ function drawValueLabels(panel,years,byYear,monthX,yFor){
      const value=row?panel.get(row):null;
      if(!Number.isFinite(value))continue;
      labels.push({year,value,pointY:yFor(value),desired:yFor(value)-11});
+   }
+   for(const f of extra){
+     if(f.month!==month)continue;
+     labels.push({year:f.year,value:f.value,pointY:yFor(f.value),desired:yFor(f.value)-11,forecast:true});
    }
    if(!labels.length)continue;
    // When several years meet at one month, put the lowest point's value under its dot
@@ -116,6 +139,7 @@ function drawValueLabels(panel,years,byYear,monthX,yFor){
        x:xx,y:item.labelY,
        'text-anchor':'middle','font-size':fontSize,'font-weight':750,
        fill:yearColor(item.year,years),stroke:'#fff','stroke-width':3.4,
+       'font-style':item.forecast?'italic':'normal','fill-opacity':item.forecast?0.85:1,
        'stroke-linejoin':'round','paint-order':'stroke',
        'data-value-label':'true','data-year':item.year,'data-month':month,
        'data-metric':panel.key,
@@ -161,7 +185,8 @@ function draw(rows){
  }
  for(const p of panels){
    svg.append(svgNode('text',{x:9,y:p.y0-20,fill:'#324760','font-size':14,'font-weight':700},p.title+' · '+p.unit));
-   const vals=a.map(p.get).filter(Number.isFinite);
+   const fc=selectedYears.has('forecast')?forecastFor(p.key,a).filter(f=>f.year!=='2026'||selectedYears.has('2026')):[];
+   const vals=a.map(p.get).filter(Number.isFinite).concat(fc.flatMap(f=>[f.low,f.high]));
    if(!vals.length){
       svg.append(svgNode('text',{x:490,y:(p.y0+p.y1)/2,'text-anchor':'middle',fill:'#94a3b8'},'공식 가격 미확보'));
       continue;
@@ -198,13 +223,31 @@ function draw(rows){
        'stroke-width':3,'stroke-linecap':'round','stroke-linejoin':'round',
        fill:'none','data-year':year,'data-metric':p.key}));
    }
+   // Forecast: dashed continuation of the latest year, new dashed line for next year, 80% range bars.
+   const fcMarks=[];
+   for(const year of [...new Set(fc.map(f=>f.year))]){
+     const pts=fc.filter(f=>f.year===year),col=yearColor(year,years);
+     let d='';
+     const lastActual=byYear.get(year)?[...byYear.get(year).entries()].filter(([,r])=>Number.isFinite(p.get(r))).at(-1):null;
+     if(lastActual&&lastActual[0]===pts[0].month-1)d='M'+monthX(lastActual[0]).toFixed(1)+' '+yy(p.get(lastActual[1])).toFixed(1);
+     for(const f of pts)d+=(d?' L':'M')+monthX(f.month).toFixed(1)+' '+yy(f.value).toFixed(1);
+     svg.append(svgNode('path',{d,stroke:col,'stroke-width':2.4,'stroke-dasharray':'6 4',fill:'none','data-forecast':year,'data-metric':p.key}));
+     for(const f of pts){
+       svg.append(svgNode('line',{x1:monthX(f.month),x2:monthX(f.month),y1:yy(f.low),y2:yy(f.high),stroke:col,'stroke-opacity':0.45,'stroke-width':8,'stroke-linecap':'round','data-forecast-range':year}));
+       const dot=svgNode('circle',{cx:monthX(f.month),cy:yy(f.value),r:4,stroke:col,'stroke-width':2.2,fill:'#fff','stroke-dasharray':'2 1.5','data-forecast':year,'data-month':f.month,'data-metric':p.key});
+       dot.append(svgNode('title',{},f.year+'년 '+f.month+'월 전망 · '+p.title+' '+Number(f.value).toLocaleString('ko-KR')+' (80% 범위 '+Number(f.low).toLocaleString('ko-KR')+' ~ '+Number(f.high).toLocaleString('ko-KR')+')'));
+       fcMarks.push(dot);
+     }
+   }
    for(const marker of markers)svg.append(marker);
-   drawValueLabels(p,years,byYear,monthX,yy);
+   for(const marker of fcMarks)svg.append(marker);
+   drawValueLabels(p,years,byYear,monthX,yy,fc);
  }
  const last=a.at(-1),yr=last.month.slice(0,4),mo=Number(last.month.slice(5));
  const note=mo<12?yr+'년은 '+mo+'월까지만 발표 · 나머지 월은 빈칸으로 표시':
    '2024년부터 월별 공식 통계를 같은 1~12월 기준으로 비교';
- svg.append(svgNode('text',{x:500,y:548,'text-anchor':'middle','font-size':12,fill:'#73869a'},note));
+ const fcNote=selectedYears.has('forecast')&&forecastData?.targets?' · 점선은 6개월 전망(80% 범위), '+String(forecastData.generated_at_kst||'').slice(0,10)+' 계산':'';
+ svg.append(svgNode('text',{x:500,y:548,'text-anchor':'middle','font-size':12,fill:'#73869a'},note+fcNote));
  if(a.some(row=>Number.isFinite(row.inventory_head)&&reviewedInventory(row,a)===null)){
   svg.append(svgNode('text',{x:500,y:566,'text-anchor':'middle','font-size':10,fill:'#a16e53'},'급격한 단일월 사육두수는 원자료 대조 전까지 표시 제외 · 임의 보정 없음'));
  }
@@ -241,7 +284,11 @@ function renderTable(rows){
    }t.append(tr);
  }tableWrap.append(t);
 }
-fetch('market_supply_data.json?check='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(obj=>{
+Promise.all([
+ fetch('market_supply_data.json?check='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}),
+ fetch('forecast_data.json?check='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)
+]).then(([obj,fcObj])=>{
+ forecastData=fcObj&&fcObj.targets?fcObj:null;
  if(!Array.isArray(obj.records)||!obj.records.length)throw Error('저장된 공식 월별 데이터 없음');
  const rows=obj.records.filter(v=>Number.isInteger(v.inventory_head)&&Number.isInteger(v.graded_head))
    .sort((a,b)=>a.month.localeCompare(b.month));

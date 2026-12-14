@@ -6,10 +6,10 @@ const nf=new Intl.NumberFormat('ko-KR');
 const fmt=(n,d=0)=>(n===null||n===undefined||n===''||!Number.isFinite(Number(n)))?'—':Number(n).toLocaleString('ko-KR',{maximumFractionDigits:d,minimumFractionDigits:d});
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const validLink=u=>{try{const x=new URL(u,location.href);return x.protocol==='https:'?esc(x.href):'#'}catch(_){return '#'}};
-const yearColors={'2022':'#8969c0','2023':'#c76e78','2024':'#4c83bd','2025':'#d69a45','2026':'#2c9481'};
+const yearColors={'2022':'#8969c0','2023':'#c76e78','2024':'#4c83bd','2025':'#d69a45','2026':'#2c9481','2027':'#8b5cf6'};
 const names={steer:'거세우',female:'암소',beef_steer:'육우 거세우'};
 const screenNames=['home','market','semen','quality'];
-const state={data:{},screen:'home',metric:'price',sex:'steer',marketMonth:10,semenMonth:7,marketYears:new Set(['2024','2025','2026']),semenYears:new Set(['2022','2023','2024','2025','2026']),qualitySex:'거세우',qualityBreed:'hanwoo',qualityMonth:'',beefMonth:'',qualityMetric:'weight',beefMetric:'grade1plus',qualityMode:'month',calfSex:'male'};
+const state={data:{},screen:'home',metric:'price',sex:'steer',marketMonth:10,semenMonth:7,marketYears:new Set(['2024','2025','2026','2027']),semenYears:new Set(['2022','2023','2024','2025','2026']),qualitySex:'거세우',qualityBreed:'hanwoo',qualityMonth:'',beefMonth:'',qualityMetric:'weight',beefMetric:'grade1plus',qualityMode:'month',calfSex:'male'};
 let loading=false,installPrompt=null;
 const tabs=[...document.querySelectorAll('.bottom-tabs [data-tab]')];
 const sourceLine=(label,url)=>'<p class="source-line">자료 출처 · <a href="'+validLink(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a></p>';
@@ -37,14 +37,14 @@ async function loadJSON(path){
  const response=await fetch('./'+path+'?v='+Date.now(),{cache:'no-store'});
  if(!response.ok)throw Error(path+': HTTP '+response.status);
  const result=await response.json();
- if(!Array.isArray(result.records))throw Error(path+': 형식 오류');
+ if(!Array.isArray(result.records)&&!result.targets)throw Error(path+': 형식 오류');
  return result;
 }
 async function loadAll(){
  if(loading)return;loading=true;
  const refresh=$('#refreshBtn');refresh.disabled=true;
  refresh.style.opacity='.5';
- const files={market:'market_supply_data.json',semen:'semen_sales_data.json',quality:'data.json',grades:'grade_data.json',ages:'age_data.json',beef:'beef_national_data.json',beefGrades:'beef_grade_data.json',calf:'calf_price_data.json'};
+ const files={market:'market_supply_data.json',semen:'semen_sales_data.json',quality:'data.json',grades:'grade_data.json',ages:'age_data.json',beef:'beef_national_data.json',beefGrades:'beef_grade_data.json',calf:'calf_price_data.json',forecast:'forecast_data.json'};
  const results=await Promise.allSettled(Object.entries(files).map(async([k,path])=>[k,await loadJSON(path)]));
  for(let i=0;i<results.length;i++){
   const result=results[i];
@@ -133,7 +133,7 @@ function panelMetric(row,key,sex){
 }
 function marketUnit(key){return key==='price'?'원/kg':'두'}
 function lineChart(series,{label,unit,metric,monthKey}){
- const entries=series.flatMap(s=>s.values.filter(r=>Number.isFinite(r.value)).map(r=>r.value));
+ const entries=series.flatMap(s=>s.values.concat(s.tail||[]).filter(r=>Number.isFinite(r.value)).flatMap(r=>[r.value,r.low??r.value,r.high??r.value]));
  if(!entries.length)return '<div class="loading-block">그래프 데이터가 없습니다.</div>';
  const low=Math.min(...entries),high=Math.max(...entries);
  // Small monthly swings (e.g. carcass weight 483~489kg) shouldn't look like big jumps.
@@ -154,12 +154,23 @@ function lineChart(series,{label,unit,metric,monthKey}){
    previousMonth=v.month;
   }
   const dots=s.values.filter(r=>Number.isFinite(r.value)).map(v=>'<circle data-chart-point="'+esc(metric)+'" data-month="'+v.month+'" data-year="'+esc(s.year)+'" tabindex="0" role="button" aria-label="'+esc((s.legendLabel?s.legendLabel+' ':'')+s.year+'년 '+v.month+'월 '+fmt(v.value,1)+' '+unit)+'" cx="'+x(v.month).toFixed(1)+'" cy="'+y(v.value).toFixed(1)+'" r="'+(v.month===monthKey?4.8:3.1)+'" fill="'+esc(s.color)+'" stroke="#fff" stroke-width="1.6"><title>'+esc((s.legendLabel?s.legendLabel+' ':'')+s.year+'년 '+v.month+'월 '+fmt(v.value,1)+' '+unit)+'</title></circle>').join('');
-  return '<path data-chart-line="'+esc(metric)+'" data-year="'+esc(s.year)+'" d="'+path.trim()+'" fill="none" stroke="'+esc(s.color)+'" stroke-width="1.9" stroke-opacity="0.68" stroke-linejoin="round" stroke-linecap="round"/>'+dots;
+  const ranges=s.values.concat(s.tail||[]).filter(r=>Number.isFinite(r.low)&&Number.isFinite(r.high)).map(r=>'<line x1="'+x(r.month).toFixed(1)+'" x2="'+x(r.month).toFixed(1)+'" y1="'+y(r.low).toFixed(1)+'" y2="'+y(r.high).toFixed(1)+'" stroke="'+esc(s.color)+'" stroke-opacity="0.4" stroke-width="5" stroke-linecap="round"/>').join('');
+  let tail='';
+  if(s.tail&&s.tail.length){
+   const lastReal=s.values.filter(r=>Number.isFinite(r.value)).at(-1);
+   let d=lastReal&&lastReal.month===s.tail[0].month-1?'M '+x(lastReal.month).toFixed(1)+' '+y(lastReal.value).toFixed(1):'';
+   for(const f of s.tail)d+=(d?' L ':'M ')+x(f.month).toFixed(1)+' '+y(f.value).toFixed(1);
+   tail='<path d="'+d+'" fill="none" stroke="'+esc(s.color)+'" stroke-width="1.9" stroke-dasharray="4 3"/>'+s.tail.map(f=>'<circle cx="'+x(f.month).toFixed(1)+'" cy="'+y(f.value).toFixed(1)+'" r="3.1" fill="#fff" stroke="'+esc(s.color)+'" stroke-width="1.6"><title>'+esc(s.year+'년 '+f.month+'월 전망 '+fmt(f.value,1)+' '+unit+' (80% 범위 '+fmt(f.low,1)+'~'+fmt(f.high,1)+')')+'</title></circle>').join('');
+  }
+  const dash=s.isForecast?' stroke-dasharray="4 3"':'';
+  const fcDots=s.isForecast?dots.replace(/fill="[^"]*" stroke="#fff"/g,'fill="#fff" stroke="'+esc(s.color)+'"'):dots;
+  return ranges+'<path data-chart-line="'+esc(metric)+'" data-year="'+esc(s.year)+'" d="'+path.trim()+'" fill="none" stroke="'+esc(s.color)+'" stroke-width="1.9" stroke-opacity="0.68" stroke-linejoin="round" stroke-linecap="round"'+dash+'/>'+fcDots+tail;
  }).join('');
- const legend=series.map(s=>'<span><i style="background:'+s.color+'"></i>'+esc(s.legendLabel||s.year+'년')+'</span>').join('');
+ const legend=series.map(s=>'<span><i style="background:'+(s.isForecast?'transparent;border:1.5px dashed '+s.color:s.color)+'"></i>'+esc(s.legendLabel||s.year+'년')+'</span>').join('');
+ const fcNote=series.some(s=>s.isForecast||(s.tail&&s.tail.length))?' 점선·빈 점은 6개월 전망, 세로 막대는 80% 범위입니다.':'';
  return '<div class="chart-surface"><div class="chart-heading"><strong>'+esc(label)+'</strong><span>'+esc(unit)+'</span></div>'+
  '<svg viewBox="0 0 360 201" role="img" aria-label="'+esc(label+' 연도별 월간 비교')+'">'+axis+monthLabels+lines+'</svg>'+
- '<div class="chart-legend">'+legend+'</div><p class="chart-note">점을 누르면 해당 월 수치가 아래에 표시됩니다. 미발표 월은 연결하지 않습니다.</p></div>';
+ '<div class="chart-legend">'+legend+'</div><p class="chart-note">점을 누르면 해당 월 수치가 아래에 표시됩니다. 미발표 월은 연결하지 않습니다.'+fcNote+'</p></div>';
 }
 function shortNum(v){return Math.abs(v)>=1000000?fmt(v/1000000,1)+'M':Math.abs(v)>=1000?fmt(v/1000,0)+'k':fmt(v,0)}
 function pills(key,value){
@@ -169,19 +180,30 @@ function pills(key,value){
 }
 function monthDetail(rows,month,label,unit){
  return '<div class="month-detail"><b>'+month+'월 · '+esc(label)+'</b><div class="detail-list">'+rows.map(r=>
- '<div class="detail-row"><span><i style="background:'+r.color+'"></i>'+esc(r.year)+'년</span><strong>'+ (Number.isFinite(r.value)?fmt(r.value,r.decimal||0)+' '+esc(unit):'자료 미확인')+'</strong></div>'
+ '<div class="detail-row"><span><i style="background:'+r.color+'"></i>'+esc(r.year)+'년'+(r.fc?' 전망':'')+'</span><strong>'+ (Number.isFinite(r.value)?fmt(r.value,r.decimal||0)+' '+esc(unit)+(r.fc&&Number.isFinite(r.low)?'<small style="display:block;font-weight:500;color:#7d8d82">80% 범위 '+fmt(r.low,r.decimal||0)+'~'+fmt(r.high,r.decimal||0)+'</small>':''):'자료 미확인')+'</strong></div>'
  ).join('')+'</div></div>';
 }
 function headerSmall(title,right=''){return '<div class="section-intro"><h2>'+esc(title)+'</h2><span class="meta-dot">'+esc(right)+'</span></div>'}
+// 6-month outlook (forecast_data.json): drawn dashed with 80% range bars, never mixed into observed values.
+function marketForecast(){
+ const t=state.data.forecast?.targets;if(!t)return [];
+ const key=state.metric==='inventory'?'inventory':state.metric==='graded'?'graded_total':(state.sex==='steer'?'steer_price':null);
+ const lastObserved=state.data.market?.records?.map(r=>r.month).sort().at(-1)||'';
+ return key&&t[key]?t[key].forecast.filter(f=>f.month>lastObserved).map(f=>({year:f.month.slice(0,4),month:Number(f.month.slice(5)),value:f.point,low:f.low,high:f.high})):[];
+}
 function marketSeries(){
- const m=state.data.market,years=['2024','2025','2026'];
- return years.filter(y=>state.marketYears.has(y)).map(year=>({
+ const m=state.data.market,years=['2024','2025','2026'],fc=state.marketYears.has('2027')?marketForecast():[];
+ const series=years.filter(y=>state.marketYears.has(y)).map(year=>({
   year,color:yearColors[year],values:Array.from({length:12},(_,i)=>{
    const mon=i+1,row=m.records.find(r=>r.month===year+'-'+String(mon).padStart(2,'0'));
    const value=panelMetric(row,state.metric,state.sex);
    return {month:mon,value:Number.isFinite(value)?value:null};
-  })
+  }),tail:fc.filter(f=>f.year===year)
  }));
+ const next=fc.filter(f=>!years.includes(f.year));
+ if(next.length)series.push({year:next[0].year,color:yearColors[next[0].year]||'#8b5cf6',legendLabel:next[0].year.slice(2)+'년 전망',isForecast:true,
+  values:Array.from({length:12},(_,i)=>{const f=next.find(x=>x.month===i+1);return f?{month:i+1,value:f.value,low:f.low,high:f.high}:{month:i+1,value:null}})});
+ return series;
 }
 function calfPriceRecords(d){
  return (d?.records||[]).filter(r=>r.region==='전국'&&/^20\d{2}-\d{2}-\d{2}$/.test(r.date)&&Number.isFinite(r.male_6_7)&&Number.isFinite(r.female_6_7)&&r.male_6_7>500&&r.female_6_7>500).sort((a,b)=>a.date.localeCompare(b.date));
@@ -205,7 +227,7 @@ function calfPriceSection(d,mini=false){
  '<div>수송아지 <strong>'+(month?esc(calfWon(month.male_6_7)):'—')+'</strong></div><div>암송아지 <strong>'+(month?esc(calfWon(month.female_6_7)):'—')+'</strong></div></div>'+
  '<p class="calf-mobile-note">'+calfGapNote(d,month)+' 지역별 시세는 공식 전국평균과 동일 기준으로 검증되지 않아 임의 평균을 제공하지 않습니다.</p>'+
  '<div class="calf-mobile-links"><a href="'+localLink+'" target="_blank" rel="noopener noreferrer">지역 가축시장 확인 ↗</a><a href="'+officialLink+'" target="_blank" rel="noopener noreferrer">가격 원문 ↗</a></div>';
- const history=mini?'':'<div class="calf-mobile-history"><h3>2024~2026년 월별 송아지 가격 흐름</h3><div class="tc-calf-sex-picker" role="group" aria-label="송아지 가격 성별"><button type="button" data-calf-sex="male" aria-pressed="'+(state.calfSex==='male')+'">수송아지</button><button type="button" data-calf-sex="female" aria-pressed="'+(state.calfSex==='female')+'">암송아지</button></div>'+(window.HanwooCalfChart?.render(d,state.calfSex,true)||'<p>월별 데이터 확인 중</p>')+'</div>';
+ const history=mini?'':'<div class="calf-mobile-history"><h3>2024~2026년 월별 송아지 가격 흐름</h3><div class="tc-calf-sex-picker" role="group" aria-label="송아지 가격 성별"><button type="button" data-calf-sex="male" aria-pressed="'+(state.calfSex==='male')+'">수송아지</button><button type="button" data-calf-sex="female" aria-pressed="'+(state.calfSex==='female')+'">암송아지</button></div>'+(window.HanwooCalfChart?.render(d,state.calfSex,true,state.data.forecast)||'<p>월별 데이터 확인 중</p>')+'</div>';
  return '<section class="paper-card calf-mobile '+(mini?'calf-mobile-mini':'')+'" aria-label="전국 한우 송아지 가격">'+head+cards+history+note+'</section>';
 }
 function renderMarket(){
@@ -216,13 +238,16 @@ function renderMarket(){
  const metricNames={inventory:'사육두수',graded:'판정두수',price:'경락가격'};
  const label=(state.metric==='price'?names[state.sex]+' ':'')+metricNames[state.metric];
  const activeYears=marketSeries();
- const toggles=['2024','2025','2026'].map(y=>'<button type="button" data-market-year="'+y+'" aria-pressed="'+state.marketYears.has(y)+'" style="--year-color:'+yearColors[y]+'">'+y.slice(2)+'년</button>').join('');
+ const toggles=['2024','2025','2026'].concat(marketForecast().length?['2027']:[]).map(y=>'<button type="button" data-market-year="'+y+'" aria-pressed="'+state.marketYears.has(y)+'" style="--year-color:'+yearColors[y]+'">'+y.slice(2)+(y==='2027'?'년 전망':'년')+'</button>').join('');
  const controls='<div class="segmented" role="group" aria-label="시장 지표">'+[
   ['inventory','사육두수'],['graded','판정두수'],['price','경락가격']
  ].map(([id,name])=>'<button type="button" data-market-metric="'+id+'" aria-selected="'+(state.metric===id)+'">'+name+'</button>').join('')+'</div>';
  const sexSelect=state.metric==='price'?'<div class="select-row"><label for="marketSex">경락가격 분류</label><select class="mini-select" id="marketSex">'+Object.entries(names).map(([id,n])=>'<option value="'+id+'"'+(id===state.sex?' selected':'')+'>'+n+'</option>').join('')+'</select></div>':'';
  const selector='<div class="year-toggles" role="group" aria-label="비교 연도">'+toggles+'</div>';
- const detail=monthDetail(activeYears.map(s=>({...s,value:s.values[state.marketMonth-1]?.value})),state.marketMonth,label,marketUnit(state.metric));
+ const detail=monthDetail(activeYears.map(s=>{const v=s.values[state.marketMonth-1],t=(s.tail||[]).find(f=>f.month===state.marketMonth);
+  if(Number.isFinite(v?.value))return {...s,value:v.value,low:v.low,high:v.high,fc:!!s.isForecast};
+  if(t)return {...s,value:t.value,low:t.low,high:t.high,fc:true};
+  return {...s,value:null};}).filter(r=>!r.isForecast||Number.isFinite(r.value)),state.marketMonth,label,marketUnit(state.metric));
  const numbers='<div class="kpi-strip">'+
    '<div class="kpi-mini"><span>최신 '+esc(label)+'</span><strong>'+fmt(panelMetric(latest,state.metric,state.sex),0)+'</strong><small>'+dateText(latestVerified)+' · '+marketUnit(state.metric)+'</small></div>'+
    '</div>';
@@ -415,7 +440,7 @@ function renderQuality(){
  const gradeKeys=['1++','1+','1','2','3'];
  const ss=qualityBreedSelector();
  const sel='<div class="quality-selects"><select class="mini-select" id="qualityMonth" aria-label="통계 월 선택">'+months.map(m=>'<option value="'+m+'"'+(m===state.qualityMonth?' selected':'')+'>'+dateText(m)+'</option>').join('')+'</select><select class="mini-select" id="qualityMetric" aria-label="그래프 지표 선택">'+[
- ['weight','평균 도체중'],['price','경락가격'],['marbling','근내지방도'],['rea','등심단면적']
+ ['weight','평균 도체중'],['price','경락가격'],['grade1pp','1++ 출현율'],['marbling','근내지방도'],['rea','등심단면적']
  ].map(([key,n])=>'<option value="'+key+'"'+(state.qualityMetric===key?' selected':'')+'>'+n+'</option>').join('')+'</select></div>';
  const modePicker='<div class="segmented quality-period-switch" role="group" aria-label="품질 통계 집계 기간">'+
  '<button type="button" data-quality-mode="month" aria-selected="'+!cumulative+'">선택 월</button>'+
@@ -439,12 +464,26 @@ function renderQuality(){
  }
  const modeNote=cumulative?
   '<p class="quality-rollup-note">누적은 '+esc(periodLabel)+'을 기준으로 합니다. 판정두수는 월별 합계이며 도체중·경락단가는 월별 판정두수 가중 추정치입니다. 육질등급 출현율은 별도 공식 표의 등급별 두수로 계산합니다. 누락된 월이 있으면 누적값을 표시하지 않습니다.</p>':'';
- const metricMap={weight:['평균 도체중','kg'],price:['경락단가','원/kg'],marbling:['근내지방도','No.'],rea:['등심단면적','㎠']};
+ const metricMap={weight:['평균 도체중','kg'],price:['경락단가','원/kg'],grade1pp:['1++ 출현율','%'],marbling:['근내지방도','No.'],rea:['등심단면적','㎠']};
  const [label,unit]=metricMap[state.qualityMetric];
  const series=[{year:state.qualityMonth.slice(0,4),legendLabel:state.qualitySex,color:state.qualitySex==='거세우'?'#357d73':'#ca776d',values:Array.from({length:12},(_,i)=>{
-   const mon=i+1,r=d.records.find(r=>r.month===state.qualityMonth.slice(0,4)+'-'+String(mon).padStart(2,'0')&&r.sex===state.qualitySex);
+   const mon=i+1,key=state.qualityMonth.slice(0,4)+'-'+String(mon).padStart(2,'0');
+   if(state.qualityMetric==='grade1pp'){const g=state.data.grades?.records?.find(r=>r.month===key&&r.sex===state.qualitySex);return {month:mon,value:g?.grades?.['1++']?.rate??null};}
+   const r=d.records.find(r=>r.month===key&&r.sex===state.qualitySex);
    return {month:mon,value:r?.[state.qualityMetric]??null};
  })}];
+ // 6-month outlook for 거세우 (도체중 / 경락가격 / 1++): dashed tail for this year + next year's line, 80% range bars.
+ const qKey={weight:'weight_steer',price:'steer_price',grade1pp:'rate_1pp_steer'}[state.qualityMetric];
+ const qT=state.qualitySex==='거세우'&&qKey?state.data.forecast?.targets?.[qKey]:null;
+ const qLast=series[0].values.filter(v=>Number.isFinite(v.value)).at(-1);
+ const latestMonth=d.records.map(r=>r.month).sort().at(-1);
+ if(qT&&qLast&&state.qualityMonth===latestMonth){
+  const yr=state.qualityMonth.slice(0,4),fc=qT.forecast.filter(f=>f.month>latestMonth);
+  series[0].tail=fc.filter(f=>f.month.startsWith(yr)).map(f=>({month:Number(f.month.slice(5)),value:f.point,low:f.low,high:f.high}));
+  const next=fc.filter(f=>!f.month.startsWith(yr));
+  if(next.length)series.push({year:next[0].month.slice(0,4),legendLabel:next[0].month.slice(2,4)+'년 전망',color:'#8b5cf6',isForecast:true,
+   values:Array.from({length:12},(_,i)=>{const f=next.find(x=>Number(x.month.slice(5))===i+1);return f?{month:i+1,value:f.point,low:f.low,high:f.high}:{month:i+1,value:null}})});
+ }
  const grades=gradeKeys.map((key,i)=>{
   const v=gr?.grades?.[key];
   const percent=cumulative?summary?.gradeRate(key):(Number.isFinite(v?.rate)?v.rate:null);
