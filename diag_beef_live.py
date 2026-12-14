@@ -30,9 +30,12 @@ def national_rows(raw):
         vals = cells[3:]
         for month, f in idx.items():
             rec = {}
+            i4 = f.get('T004')
             for j, name in enumerate(NAMES):
                 c = f.get(f'T{j+1:03}')
+                if c is None and i4 is not None and j < 3: c = i4 - 3 + j  # contiguous item block
                 rec[name] = vals[c].get('title', '').strip() if c is not None and c < len(vals) else None
+            rec['_hdr'] = [items[i4 - 3 + j] + '/' + regions[i4 - 3 + j] for j in range(8)] if i4 is not None else None
             out[(tuple(cur), month)] = rec
         # header names of items for transparency
     return out, idx
