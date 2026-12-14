@@ -75,7 +75,7 @@ function render(data,sex='male',compact=false,fc=null){
   });
  }
  const legend=series.map(s=>'<span class="calf-legend-year"><i style="background:'+COLORS[s.year]+'"></i>'+s.year+'년</span>').join('')+
-  (fcRows.length?'<span class="calf-legend-year is-forecast"><i style="background:transparent;border:2px dashed '+COLORS[2027]+'"></i>6개월 전망 (점선 · 막대 = 80% 범위)</span>':'');
+  (fcRows.length?'<span class="calf-legend-year is-forecast"><i style="background:transparent;border:2px dashed '+COLORS[2027]+'"></i>6개월 전망 (점선 · 막대 = 80% 범위 · 과거 흐름 기반 참고치)</span>':'');
  const monthTable=Array.from({length:12},(_,i)=>{
   const month=i+1,td=YEARS.map(y=>{const row=rows.find(r=>r.month===y+'-'+String(month).padStart(2,'0'));return '<td class="'+(y===2026?'is-current':'')+'">'+(row?KR(row[key]/10):'—')+'</td>';}).join('');
   return '<tr><th>'+month+'월</th>'+td+'</tr>';

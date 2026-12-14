@@ -170,6 +170,7 @@ TARGETS = {
 def backtest(y, models, ctx, last, weights=None):
     """Pseudo out-of-sample: for each past origin, forecast 1..6 months ahead and compare."""
     errs = {h: [] for h in range(1, HORIZON + 1)}
+    abs_err = []  # absolute errors in the target's own unit (for MAE / RMSE)
     per_model = {m.__name__: [] for m in models}
     origins = [m for m in sorted(y) if '2025-03' <= m < last]
     for t in origins:
@@ -184,7 +185,10 @@ def backtest(y, models, ctx, last, weights=None):
                     w = 1.0 if weights is None else weights.get(m.__name__, 0.0)
                     if w > 0: vals.append(v); ws.append(w)
             if vals:
-                errs[h].append(float(np.average(vals, weights=ws)) / actual - 1)
+                pred = float(np.average(vals, weights=ws))
+                errs[h].append(pred / actual - 1)
+                abs_err.append(pred - actual)
+    backtest.last_abs = abs_err
     return errs, {k: (float(np.mean(v)) * 100 if v else None, len(v)) for k, v in per_model.items()}
 
 
@@ -224,6 +228,9 @@ def main():
             'last_value': y[last], 'forecast': rows, 'history': hist,
             'backtest_mape_pct': round(float(np.mean(mape_all)) * 100, 1) if mape_all else None,
             'backtest_points': len(mape_all),
+            'backtest_mae': round(float(np.mean(np.abs(backtest.last_abs))), spec['digits'] + 1) if backtest.last_abs else None,
+            'backtest_rmse': round(float(np.sqrt(np.mean(np.square(backtest.last_abs)))), spec['digits'] + 1) if backtest.last_abs else None,
+            'backtest_note': '같은 기간으로 방법을 고르고 오차를 계산해 실제 오차는 조금 더 클 수 있음 (자료 2024년~)',
             'backtest_by_model_mape_pct': {k: (round(v, 1) if v is not None else None, n) for k, (v, n) in per_model.items()},
             'model_weights': {k: round(w / sum(weights.values()), 2) for k, w in weights.items() if w > 0} if weights else None,
             'range_pct_by_horizon': {h: round(Z80 * sig[h] * 100, 1) if sig[h] else None for h in sig}}

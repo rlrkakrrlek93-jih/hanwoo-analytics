@@ -167,7 +167,7 @@ function lineChart(series,{label,unit,metric,monthKey}){
   return ranges+'<path data-chart-line="'+esc(metric)+(s.isForecast?'-forecast':'')+'" data-year="'+esc(s.year)+'" d="'+path.trim()+'" fill="none" stroke="'+esc(s.color)+'" stroke-width="1.9" stroke-opacity="0.68" stroke-linejoin="round" stroke-linecap="round"'+dash+'/>'+fcDots+tail;
  }).join('');
  const legend=series.map(s=>'<span><i style="background:'+(s.isForecast?'transparent;border:1.5px dashed '+s.color:s.color)+'"></i>'+esc(s.legendLabel||s.year+'년')+'</span>').join('');
- const fcNote=series.some(s=>s.isForecast||(s.tail&&s.tail.length))?' 점선·빈 점은 6개월 전망, 세로 막대는 80% 범위입니다.':'';
+ const fcNote=series.some(s=>s.isForecast||(s.tail&&s.tail.length))?' 점선·빈 점은 6개월 전망, 세로 막대는 80% 범위입니다. 과거 2년 흐름으로 계산한 참고치로 명절·수입·정책 변화는 반영되지 않습니다.':'';
  return '<div class="chart-surface"><div class="chart-heading"><strong>'+esc(label)+'</strong><span>'+esc(unit)+'</span></div>'+
  '<svg viewBox="0 0 360 201" role="img" aria-label="'+esc(label+' 연도별 월간 비교')+'">'+axis+monthLabels+lines+'</svg>'+
  '<div class="chart-legend">'+legend+'</div><p class="chart-note">점을 누르면 해당 월 수치가 아래에 표시됩니다. 미발표 월은 연결하지 않습니다.'+fcNote+'</p></div>';
@@ -408,7 +408,9 @@ function renderBeefQuality(){
   const name={age_months:'평균 도축개월령',marbling:'평균 근내지방도',area:'평균 등심단면적',fat:'평균 등지방두께',live:'평균 생체중',yield_index:'육량지수'}[k];
   const unit={age_months:'개월',marbling:'No.',area:'㎠',fat:'mm',live:'kg',yield_index:''}[k];
   const value=avg(k);
-  return '<div class="beef-extra-item"><span>'+name+'</span><strong>'+ (Number.isFinite(value)?fmt(value,cumulative?1:0):'—')+' '+unit+'</strong></div>';
+  // Official live weight can be unusual (2026-05 888kg, 2026-07 702kg, rechecked against the official table): flag, never alter.
+  const w=avg('weight'),odd=k==='live'&&!cumulative&&Number.isFinite(value)&&Number.isFinite(w)&&(w/value<.52||w/value>.60);
+  return '<div class="beef-extra-item"><span>'+name+'</span><strong>'+ (Number.isFinite(value)?fmt(value,cumulative?1:0):'—')+' '+unit+'</strong>'+(odd?'<small style="display:block;color:#a36a44;font-weight:600">공식값 · 도체율 '+fmt(w/value*100,1)+'%로 이례적</small>':'')+'</div>';
  }).join('');
  const tableRows=rows.slice().reverse().map(r=>'<tr><td>'+dateText(r.month)+'</td>'+
   '<td>'+(Number.isFinite(gradeRows.find(x=>x.month===r.month)?.grade1plus_rate)?fmt(gradeRows.find(x=>x.month===r.month).grade1plus_rate,1)+'%':'—')+'</td>'+

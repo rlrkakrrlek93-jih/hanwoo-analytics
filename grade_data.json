@@ -9,23 +9,28 @@
       "grades": {
         "1++": {
           "count": 27521,
-          "rate": 45.1
+          "rate": 45.1,
+          "rate_published": 45.1
         },
         "1+": {
           "count": 17883,
-          "rate": 29.3
+          "rate": 29.3,
+          "rate_published": 29.3
         },
         "1": {
           "count": 11752,
-          "rate": 19.3
+          "rate": 19.3,
+          "rate_published": 19.3
         },
         "2": {
           "count": 3473,
-          "rate": 5.7
+          "rate": 5.7,
+          "rate_published": 5.7
         },
         "3": {
           "count": 317,
-          "rate": 0.5
+          "rate": 0.5,
+          "rate_published": 0.5
         }
       },
       "count": 60962
@@ -36,23 +41,28 @@
       "grades": {
         "1++": {
           "count": 8055,
-          "rate": 16.7
+          "rate": 16.7,
+          "rate_published": 16.7
         },
         "1+": {
           "count": 10636,
-          "rate": 22.1
+          "rate": 22.1,
+          "rate_published": 22.1
         },
         "1": {
           "count": 13384,
-          "rate": 27.8
+          "rate": 27.8,
+          "rate_published": 27.8
         },
         "2": {
           "count": 11189,
-          "rate": 23.2
+          "rate": 23.2,
+          "rate_published": 23.2
         },
         "3": {
           "count": 4841,
-          "rate": 10.0
+          "rate": 10.0,
+          "rate_published": 10.0
         }
       },
       "count": 48186
@@ -63,23 +73,28 @@
       "grades": {
         "1++": {
           "count": 13452,
-          "rate": 44.5
+          "rate": 44.5,
+          "rate_published": 44.5
         },
         "1+": {
           "count": 8880,
-          "rate": 29.4
+          "rate": 29.4,
+          "rate_published": 29.4
         },
         "1": {
           "count": 5762,
-          "rate": 19.1
+          "rate": 19.1,
+          "rate_published": 19.1
         },
         "2": {
           "count": 1938,
-          "rate": 6.4
+          "rate": 6.4,
+          "rate_published": 6.4
         },
         "3": {
           "count": 198,
-          "rate": 0.7
+          "rate": 0.7,
+          "rate_published": 0.7
         }
       },
       "count": 30239
@@ -90,23 +105,28 @@
       "grades": {
         "1++": {
           "count": 4372,
-          "rate": 16.1
+          "rate": 16.1,
+          "rate_published": 16.1
         },
         "1+": {
           "count": 6096,
-          "rate": 22.5
+          "rate": 22.5,
+          "rate_published": 22.5
         },
         "1": {
           "count": 7814,
-          "rate": 28.8
+          "rate": 28.8,
+          "rate_published": 28.8
         },
         "2": {
           "count": 6263,
-          "rate": 23.1
+          "rate": 23.1,
+          "rate_published": 23.1
         },
         "3": {
           "count": 2513,
-          "rate": 9.3
+          "rate": 9.3,
+          "rate_published": 9.3
         }
       },
       "count": 27123
@@ -117,23 +137,28 @@
       "grades": {
         "1++": {
           "count": 15041,
-          "rate": 44.0
+          "rate": 44.0,
+          "rate_published": 44.0
         },
         "1+": {
           "count": 10054,
-          "rate": 29.4
+          "rate": 29.4,
+          "rate_published": 29.4
         },
         "1": {
           "count": 6708,
-          "rate": 19.6
+          "rate": 19.6,
+          "rate_published": 19.6
         },
         "2": {
           "count": 2097,
-          "rate": 6.1
+          "rate": 6.1,
+          "rate_published": 6.1
         },
         "3": {
           "count": 240,
-          "rate": 0.7
+          "rate": 0.7,
+          "rate_published": 0.7
         }
       },
       "count": 34159
@@ -144,23 +169,28 @@
       "grades": {
         "1++": {
           "count": 4925,
-          "rate": 15.8
+          "rate": 15.8,
+          "rate_published": 15.8
         },
         "1+": {
           "count": 6956,
-          "rate": 22.3
+          "rate": 22.3,
+          "rate_published": 22.3
         },
         "1": {
           "count": 8906,
-          "rate": 28.6
+          "rate": 28.6,
+          "rate_published": 28.6
         },
         "2": {
           "count": 7225,
-          "rate": 23.2
+          "rate": 23.2,
+          "rate_published": 23.2
         },
         "3": {
           "count": 3097,
-          "rate": 9.9
+          "rate": 9.9,
+          "rate_published": 9.9
         }
       },
       "count": 31190
@@ -171,23 +201,28 @@
       "grades": {
         "1++": {
           "count": 16655,
-          "rate": 44.1
+          "rate": 44.1,
+          "rate_published": 44.1
         },
         "1+": {
           "count": 10777,
-          "rate": 28.6
+          "rate": 28.6,
+          "rate_published": 28.6
         },
         "1": {
           "count": 7348,
-          "rate": 19.5
+          "rate": 19.5,
+          "rate_published": 19.5
         },
         "2": {
           "count": 2586,
-          "rate": 6.9
+          "rate": 6.9,
+          "rate_published": 6.9
         },
         "3": {
           "count": 322,
-          "rate": 0.9
+          "rate": 0.9,
+          "rate_published": 0.9
         }
       },
       "count": 37729
@@ -198,23 +233,28 @@
       "grades": {
         "1++": {
           "count": 5851,
-          "rate": 15.3
+          "rate": 15.3,
+          "rate_published": 15.3
         },
         "1+": {
           "count": 8261,
-          "rate": 21.6
+          "rate": 21.6,
+          "rate_published": 21.6
         },
         "1": {
           "count": 10647,
-          "rate": 27.8
+          "rate": 27.8,
+          "rate_published": 27.8
         },
         "2": {
           "count": 8997,
-          "rate": 23.5
+          "rate": 23.5,
+          "rate_published": 23.5
         },
         "3": {
           "count": 4380,
-          "rate": 11.5
+          "rate": 11.5,
+          "rate_published": 11.5
         }
       },
       "count": 38242
@@ -225,23 +265,28 @@
       "grades": {
         "1++": {
           "count": 13881,
-          "rate": 46.5
+          "rate": 46.5,
+          "rate_published": 46.5
         },
         "1+": {
           "count": 8339,
-          "rate": 27.9
+          "rate": 27.9,
+          "rate_published": 27.9
         },
         "1": {
           "count": 5584,
-          "rate": 18.7
+          "rate": 18.7,
+          "rate_published": 18.7
         },
         "2": {
           "count": 1811,
-          "rate": 6.1
+          "rate": 6.1,
+          "rate_published": 6.1
         },
         "3": {
           "count": 213,
-          "rate": 0.7
+          "rate": 0.7,
+          "rate_published": 0.7
         }
       },
       "count": 29853
@@ -252,23 +297,28 @@
       "grades": {
         "1++": {
           "count": 5586,
-          "rate": 17.3
+          "rate": 17.3,
+          "rate_published": 17.3
         },
         "1+": {
           "count": 7092,
-          "rate": 21.9
+          "rate": 21.9,
+          "rate_published": 21.9
         },
         "1": {
           "count": 9066,
-          "rate": 28.0
+          "rate": 28.0,
+          "rate_published": 28.0
         },
         "2": {
           "count": 7045,
-          "rate": 21.8
+          "rate": 21.8,
+          "rate_published": 21.8
         },
         "3": {
           "count": 3452,
-          "rate": 10.7
+          "rate": 10.7,
+          "rate_published": 10.7
         }
       },
       "count": 32337
@@ -279,23 +329,28 @@
       "grades": {
         "1++": {
           "count": 14736,
-          "rate": 47.0
+          "rate": 47.5,
+          "rate_published": 47.0
         },
         "1+": {
           "count": 8598,
-          "rate": 28.0
+          "rate": 27.7,
+          "rate_published": 28.0
         },
         "1": {
           "count": 5645,
-          "rate": 18.0
+          "rate": 18.2,
+          "rate_published": 18.0
         },
         "2": {
           "count": 1802,
-          "rate": 6.0
+          "rate": 5.8,
+          "rate_published": 6.0
         },
         "3": {
           "count": 230,
-          "rate": 1.0
+          "rate": 0.7,
+          "rate_published": 1.0
         }
       },
       "count": 31040
@@ -306,23 +361,28 @@
       "grades": {
         "1++": {
           "count": 5789,
-          "rate": 17.0
+          "rate": 16.6,
+          "rate_published": 17.0
         },
         "1+": {
           "count": 7704,
-          "rate": 22.0
+          "rate": 22.1,
+          "rate_published": 22.0
         },
         "1": {
           "count": 9753,
-          "rate": 28.0
+          "rate": 28.0,
+          "rate_published": 28.0
         },
         "2": {
           "count": 7823,
-          "rate": 22.0
+          "rate": 22.4,
+          "rate_published": 22.0
         },
         "3": {
           "count": 3712,
-          "rate": 11.0
+          "rate": 10.6,
+          "rate_published": 11.0
         }
       },
       "count": 34860
@@ -333,23 +393,28 @@
       "grades": {
         "1++": {
           "count": 15238,
-          "rate": 47.2
+          "rate": 47.2,
+          "rate_published": 47.2
         },
         "1+": {
           "count": 8947,
-          "rate": 27.7
+          "rate": 27.7,
+          "rate_published": 27.7
         },
         "1": {
           "count": 5874,
-          "rate": 18.2
+          "rate": 18.2,
+          "rate_published": 18.2
         },
         "2": {
           "count": 1886,
-          "rate": 5.8
+          "rate": 5.8,
+          "rate_published": 5.8
         },
         "3": {
           "count": 274,
-          "rate": 0.8
+          "rate": 0.8,
+          "rate_published": 0.8
         }
       },
       "count": 32255
@@ -360,23 +425,28 @@
       "grades": {
         "1++": {
           "count": 6209,
-          "rate": 17.1
+          "rate": 17.1,
+          "rate_published": 17.1
         },
         "1+": {
           "count": 7987,
-          "rate": 22.0
+          "rate": 22.0,
+          "rate_published": 22.0
         },
         "1": {
           "count": 10252,
-          "rate": 28.3
+          "rate": 28.3,
+          "rate_published": 28.3
         },
         "2": {
           "count": 7882,
-          "rate": 21.8
+          "rate": 21.8,
+          "rate_published": 21.8
         },
         "3": {
           "count": 3824,
-          "rate": 10.6
+          "rate": 10.6,
+          "rate_published": 10.6
         }
       },
       "count": 36229
@@ -387,23 +457,28 @@
       "grades": {
         "1++": {
           "count": 17625,
-          "rate": 46.9
+          "rate": 46.9,
+          "rate_published": 46.9
         },
         "1+": {
           "count": 10704,
-          "rate": 28.5
+          "rate": 28.5,
+          "rate_published": 28.5
         },
         "1": {
           "count": 6753,
-          "rate": 18.0
+          "rate": 18.0,
+          "rate_published": 18.0
         },
         "2": {
           "count": 2176,
-          "rate": 5.8
+          "rate": 5.8,
+          "rate_published": 5.8
         },
         "3": {
           "count": 295,
-          "rate": 0.8
+          "rate": 0.8,
+          "rate_published": 0.8
         }
       },
       "count": 37584
@@ -414,23 +489,28 @@
       "grades": {
         "1++": {
           "count": 6170,
-          "rate": 16.7
+          "rate": 16.7,
+          "rate_published": 16.7
         },
         "1+": {
           "count": 7959,
-          "rate": 21.5
+          "rate": 21.5,
+          "rate_published": 21.5
         },
         "1": {
           "count": 10433,
-          "rate": 28.2
+          "rate": 28.2,
+          "rate_published": 28.2
         },
         "2": {
           "count": 8279,
-          "rate": 22.4
+          "rate": 22.4,
+          "rate_published": 22.4
         },
         "3": {
           "count": 4073,
-          "rate": 11.0
+          "rate": 11.0,
+          "rate_published": 11.0
         }
       },
       "count": 37008
@@ -441,23 +521,28 @@
       "grades": {
         "1++": {
           "count": 24628,
-          "rate": 48.0
+          "rate": 48.0,
+          "rate_published": 48.0
         },
         "1+": {
           "count": 14406,
-          "rate": 28.1
+          "rate": 28.1,
+          "rate_published": 28.1
         },
         "1": {
           "count": 8961,
-          "rate": 17.5
+          "rate": 17.5,
+          "rate_published": 17.5
         },
         "2": {
           "count": 2959,
-          "rate": 5.8
+          "rate": 5.8,
+          "rate_published": 5.8
         },
         "3": {
           "count": 312,
-          "rate": 0.6
+          "rate": 0.6,
+          "rate_published": 0.6
         }
       },
       "count": 51288
@@ -468,23 +553,28 @@
       "grades": {
         "1++": {
           "count": 8522,
-          "rate": 18.2
+          "rate": 18.2,
+          "rate_published": 18.2
         },
         "1+": {
           "count": 10444,
-          "rate": 22.3
+          "rate": 22.3,
+          "rate_published": 22.3
         },
         "1": {
           "count": 13507,
-          "rate": 28.8
+          "rate": 28.8,
+          "rate_published": 28.8
         },
         "2": {
           "count": 9878,
-          "rate": 21.1
+          "rate": 21.1,
+          "rate_published": 21.1
         },
         "3": {
           "count": 4518,
-          "rate": 9.6
+          "rate": 9.6,
+          "rate_published": 9.6
         }
       },
       "count": 46921
@@ -495,23 +585,28 @@
       "grades": {
         "1++": {
           "count": 16604,
-          "rate": 48.3
+          "rate": 48.3,
+          "rate_published": 48.3
         },
         "1+": {
           "count": 9333,
-          "rate": 27.2
+          "rate": 27.2,
+          "rate_published": 27.2
         },
         "1": {
           "count": 6152,
-          "rate": 17.9
+          "rate": 17.9,
+          "rate_published": 17.9
         },
         "2": {
           "count": 1971,
-          "rate": 5.7
+          "rate": 5.7,
+          "rate_published": 5.7
         },
         "3": {
           "count": 268,
-          "rate": 0.8
+          "rate": 0.8,
+          "rate_published": 0.8
         }
       },
       "count": 34357
@@ -522,23 +617,28 @@
       "grades": {
         "1++": {
           "count": 5104,
-          "rate": 18.5
+          "rate": 18.5,
+          "rate_published": 18.5
         },
         "1+": {
           "count": 5989,
-          "rate": 21.7
+          "rate": 21.7,
+          "rate_published": 21.7
         },
         "1": {
           "count": 7659,
-          "rate": 27.7
+          "rate": 27.7,
+          "rate_published": 27.7
         },
         "2": {
           "count": 5969,
-          "rate": 21.6
+          "rate": 21.6,
+          "rate_published": 21.6
         },
         "3": {
           "count": 2849,
-          "rate": 10.3
+          "rate": 10.3,
+          "rate_published": 10.3
         }
       },
       "count": 27644
@@ -549,23 +649,28 @@
       "grades": {
         "1++": {
           "count": 15227,
-          "rate": 48.2
+          "rate": 48.2,
+          "rate_published": 48.2
         },
         "1+": {
           "count": 8562,
-          "rate": 27.1
+          "rate": 27.1,
+          "rate_published": 27.1
         },
         "1": {
           "count": 5587,
-          "rate": 17.7
+          "rate": 17.7,
+          "rate_published": 17.7
         },
         "2": {
           "count": 1950,
-          "rate": 6.2
+          "rate": 6.2,
+          "rate_published": 6.2
         },
         "3": {
           "count": 229,
-          "rate": 0.7
+          "rate": 0.7,
+          "rate_published": 0.7
         }
       },
       "count": 31577
@@ -576,23 +681,28 @@
       "grades": {
         "1++": {
           "count": 4645,
-          "rate": 17.3
+          "rate": 17.3,
+          "rate_published": 17.3
         },
         "1+": {
           "count": 5780,
-          "rate": 21.5
+          "rate": 21.5,
+          "rate_published": 21.5
         },
         "1": {
           "count": 7552,
-          "rate": 28.1
+          "rate": 28.1,
+          "rate_published": 28.1
         },
         "2": {
           "count": 5846,
-          "rate": 21.8
+          "rate": 21.8,
+          "rate_published": 21.8
         },
         "3": {
           "count": 2949,
-          "rate": 11.0
+          "rate": 11.0,
+          "rate_published": 11.0
         }
       },
       "count": 26845

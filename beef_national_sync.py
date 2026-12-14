@@ -223,7 +223,8 @@ def main():
  # but skip creating partial quality records for months not yet collected.
  for month,age in ages.items():
   if month in old:old[month]['age_months']=age
- payload={'source_table':'DT_323903_E1080008','definition':'전국 육우 거세우, 체중간격 전체, 등급판정 항목별 평균','records':[old[k] for k in sorted(old)]}
+ payload={'source_table':'DT_323903_E1080008','definition':'전국 육우 거세우, 체중간격 전체, 등급판정 항목별 평균',
+  'last_success_kst':datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).strftime('%Y-%m-%d %H:%M KST'),'records':[old[k] for k in sorted(old)]}
  fd,tmp=tempfile.mkstemp(dir=ROOT,prefix='.beef_national_',suffix='.json')
  try:
   with os.fdopen(fd,'w',encoding='utf8') as f:json.dump(payload,f,ensure_ascii=False,indent=2)

@@ -306,6 +306,7 @@ def main():
     if args.dry_run:return
     if added:
         atomic_json(DEST,{**previous,"records":records,
+          "krei_latest_report_url":max(reports,key=lambda r:r[0])[1],
           "coverage":f"{records[0]['month']} ~ {records[-1]['month']} (공식 확인된 월만)",
           "last_verified_kst":status["checked_at_kst"]})
     atomic_json(STATUS,status)

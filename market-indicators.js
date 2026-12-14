@@ -246,7 +246,7 @@ function draw(rows){
  const last=a.at(-1),yr=last.month.slice(0,4),mo=Number(last.month.slice(5));
  const note=mo<12?yr+'년은 '+mo+'월까지만 발표 · 나머지 월은 빈칸으로 표시':
    '2024년부터 월별 공식 통계를 같은 1~12월 기준으로 비교';
- const fcNote=selectedYears.has('forecast')&&forecastData?.targets?' · 점선은 6개월 전망(80% 범위), '+String(forecastData.generated_at_kst||'').slice(0,10)+' 계산':'';
+ const fcNote=selectedYears.has('forecast')&&forecastData?.targets?' · 점선은 6개월 전망(80% 범위, 과거 흐름 기반 참고치), '+String(forecastData.generated_at_kst||'').slice(0,10)+' 계산':'';
  svg.append(svgNode('text',{x:500,y:548,'text-anchor':'middle','font-size':12,fill:'#73869a'},note+fcNote));
  if(a.some(row=>Number.isFinite(row.inventory_head)&&reviewedInventory(row,a)===null)){
   svg.append(svgNode('text',{x:500,y:566,'text-anchor':'middle','font-size':10,fill:'#a16e53'},'급격한 단일월 사육두수는 원자료 대조 전까지 표시 제외 · 임의 보정 없음'));

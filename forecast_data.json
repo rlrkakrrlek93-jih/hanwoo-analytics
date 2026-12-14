@@ -1,5 +1,5 @@
 {
- "generated_at_kst": "2026-12-14 14:06 KST",
+ "generated_at_kst": "2026-12-14 14:58 KST",
  "horizon_months": 6,
  "method": "모형 평균(작년 같은 달×최근 추세 / 작년 월별 흐름 / 추세+계절 / 요인 회귀). 범위는 2025~2026년 과거 시점 모의예측 오차로 계산한 80% 구간.",
  "excluded_outliers": [
@@ -156,6 +156,9 @@
    ],
    "backtest_mape_pct": 3.7,
    "backtest_points": 105,
+   "backtest_mae": 798.0,
+   "backtest_rmse": 939.8,
+   "backtest_note": "같은 기간으로 방법을 고르고 오차를 계산해 실제 오차는 조금 더 클 수 있음 (자료 2024년~)",
    "backtest_by_model_mape_pct": {
     "naive_last": [
      5.9,
@@ -341,6 +344,9 @@
    ],
    "backtest_mape_pct": 4.4,
    "backtest_points": 105,
+   "backtest_mae": 205.1,
+   "backtest_rmse": 254.7,
+   "backtest_note": "같은 기간으로 방법을 고르고 오차를 계산해 실제 오차는 조금 더 클 수 있음 (자료 2024년~)",
    "backtest_by_model_mape_pct": {
     "naive_last": [
      6.9,
@@ -527,6 +533,9 @@
    ],
    "backtest_mape_pct": 3.5,
    "backtest_points": 51,
+   "backtest_mae": 126.6,
+   "backtest_rmse": 141.0,
+   "backtest_note": "같은 기간으로 방법을 고르고 오차를 계산해 실제 오차는 조금 더 클 수 있음 (자료 2024년~)",
    "backtest_by_model_mape_pct": {
     "naive_last": [
      6.9,
@@ -711,6 +720,9 @@
    ],
    "backtest_mape_pct": 7.0,
    "backtest_points": 51,
+   "backtest_mae": 4791.5,
+   "backtest_rmse": 5987.7,
+   "backtest_note": "같은 기간으로 방법을 고르고 오차를 계산해 실제 오차는 조금 더 클 수 있음 (자료 2024년~)",
    "backtest_by_model_mape_pct": {
     "naive_last": [
      25.5,
@@ -891,6 +903,9 @@
    ],
    "backtest_mape_pct": 0.5,
    "backtest_points": 87,
+   "backtest_mae": 16616.8,
+   "backtest_rmse": 19826.7,
+   "backtest_note": "같은 기간으로 방법을 고르고 오차를 계산해 실제 오차는 조금 더 클 수 있음 (자료 2024년~)",
    "backtest_by_model_mape_pct": {
     "naive_last": [
      1.8,
@@ -946,9 +961,9 @@
     {
      "month": "2027-02",
      "point": 49.5,
-     "low": 47.1,
+     "low": 47.0,
      "high": 51.9,
-     "yoy_pct": 11.2
+     "yoy_pct": 11.1
     },
     {
      "month": "2027-03",
@@ -967,8 +982,8 @@
     {
      "month": "2027-05",
      "point": 50.9,
-     "low": 47.7,
-     "high": 54.1,
+     "low": 47.6,
+     "high": 54.2,
      "yoy_pct": 9.5
     }
    ],
@@ -1047,7 +1062,7 @@
     },
     {
      "month": "2026-06",
-     "value": 47.0
+     "value": 47.5
     },
     {
      "month": "2026-07",
@@ -1072,36 +1087,39 @@
    ],
    "backtest_mape_pct": 3.3,
    "backtest_points": 105,
+   "backtest_mae": 1.48,
+   "backtest_rmse": 1.83,
+   "backtest_note": "같은 기간으로 방법을 고르고 오차를 계산해 실제 오차는 조금 더 클 수 있음 (자료 2024년~)",
    "backtest_by_model_mape_pct": {
     "naive_last": [
      3.6,
      105
     ],
     "seasonal_drift": [
-     3.5,
+     3.6,
      105
     ],
     "seasonal_level": [
-     4.1,
+     4.2,
      105
     ],
     "trend_season": [
-     4.8,
+     4.9,
      51
     ]
    },
    "model_weights": {
     "naive_last": 0.36,
     "seasonal_drift": 0.37,
-    "seasonal_level": 0.28
+    "seasonal_level": 0.27
    },
    "range_pct_by_horizon": {
-    "1": 3.9,
-    "2": 4.8,
+    "1": 4.0,
+    "2": 4.9,
     "3": 4.9,
-    "4": 5.5,
+    "4": 5.6,
     "5": 6.0,
-    "6": 6.3
+    "6": 6.4
    }
   },
   "weight_steer": {
@@ -1254,6 +1272,9 @@
    ],
    "backtest_mape_pct": 0.4,
    "backtest_points": 83,
+   "backtest_mae": 1.9,
+   "backtest_rmse": 2.3,
+   "backtest_note": "같은 기간으로 방법을 고르고 오차를 계산해 실제 오차는 조금 더 클 수 있음 (자료 2024년~)",
    "backtest_by_model_mape_pct": {
     "naive_last": [
      0.5,

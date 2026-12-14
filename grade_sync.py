@@ -62,6 +62,13 @@ def parse_grade_response(raw,min_month='2026-01'):
         # Some cattle may be out-of-grade, so grade counts can be less than total.
         if sum(v['count'] for v in data['grades'].values())>total:
             raise ValueError(f'{k}: 등급 두수 합계가 총 판정두수 초과')
+        # The official table sometimes shows a month's rates rounded to whole numbers
+        # (e.g. 2026-06: 1++ 47 while 14,736/31,040 = 47.5). Use the official head counts with
+        # the official definition (grade head / total graded head) so every month has the same
+        # precision; the published figure is kept as rate_published.
+        for info in data['grades'].values():
+            info['rate_published']=info['rate']
+            info['rate']=round(info['count']/total*100,1)
         valid.append(data)
     cover={}
     for r in valid:cover.setdefault(r['month'],set()).add(r['sex'])
