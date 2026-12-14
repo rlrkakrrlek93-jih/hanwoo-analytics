@@ -1,0 +1,1290 @@
+{
+ "generated_at_kst": "2026-12-14 13:59 KST",
+ "horizon_months": 6,
+ "method": "모형 평균(작년 같은 달×최근 추세 / 작년 월별 흐름 / 추세+계절 / 요인 회귀). 범위는 2025~2026년 과거 시점 모의예측 오차로 계산한 80% 구간.",
+ "excluded_outliers": [
+  "inventory 2025-10"
+ ],
+ "targets": {
+  "steer_price": {
+   "label": "한우 거세우 경락가격",
+   "unit": "원/kg",
+   "based_on": "거세우 판정두수(출하 물량) 증감과 작년 같은 달 가격 흐름",
+   "last_observed": "2026-11",
+   "last_value": 23941.0,
+   "forecast": [
+    {
+     "month": "2026-12",
+     "point": 24690,
+     "low": 23778,
+     "high": 25602,
+     "yoy_pct": 15.9
+    },
+    {
+     "month": "2027-01",
+     "point": 25458,
+     "low": 24240,
+     "high": 26675,
+     "yoy_pct": 15.9
+    },
+    {
+     "month": "2027-02",
+     "point": 25351,
+     "low": 24009,
+     "high": 26693,
+     "yoy_pct": 15.9
+    },
+    {
+     "month": "2027-03",
+     "point": 25004,
+     "low": 23486,
+     "high": 26522,
+     "yoy_pct": 15.9
+    },
+    {
+     "month": "2027-04",
+     "point": 24614,
+     "low": 23006,
+     "high": 26221,
+     "yoy_pct": 15.9
+    },
+    {
+     "month": "2027-05",
+     "point": 25335,
+     "low": 23561,
+     "high": 27108,
+     "yoy_pct": 15.9
+    }
+   ],
+   "history": [
+    {
+     "month": "2024-12",
+     "value": 18745.0
+    },
+    {
+     "month": "2025-01",
+     "value": 18536.0
+    },
+    {
+     "month": "2025-02",
+     "value": 18201.0
+    },
+    {
+     "month": "2025-03",
+     "value": 17876.0
+    },
+    {
+     "month": "2025-04",
+     "value": 18168.0
+    },
+    {
+     "month": "2025-05",
+     "value": 18145.0
+    },
+    {
+     "month": "2025-06",
+     "value": 18494.0
+    },
+    {
+     "month": "2025-07",
+     "value": 19348.0
+    },
+    {
+     "month": "2025-08",
+     "value": 20402.0
+    },
+    {
+     "month": "2025-09",
+     "value": 20947.0
+    },
+    {
+     "month": "2025-10",
+     "value": 21296.0
+    },
+    {
+     "month": "2025-11",
+     "value": 20834.0
+    },
+    {
+     "month": "2025-12",
+     "value": 21296.0
+    },
+    {
+     "month": "2026-01",
+     "value": 21958.0
+    },
+    {
+     "month": "2026-02",
+     "value": 21866.0
+    },
+    {
+     "month": "2026-03",
+     "value": 21567.0
+    },
+    {
+     "month": "2026-04",
+     "value": 21230.0
+    },
+    {
+     "month": "2026-05",
+     "value": 21852.0
+    },
+    {
+     "month": "2026-06",
+     "value": 22919.0
+    },
+    {
+     "month": "2026-07",
+     "value": 23487.0
+    },
+    {
+     "month": "2026-08",
+     "value": 24137.0
+    },
+    {
+     "month": "2026-09",
+     "value": 25375.0
+    },
+    {
+     "month": "2026-10",
+     "value": 24616.0
+    },
+    {
+     "month": "2026-11",
+     "value": 23941.0
+    }
+   ],
+   "backtest_mape_pct": 3.7,
+   "backtest_points": 105,
+   "backtest_by_model_mape_pct": {
+    "naive_last": [
+     5.9,
+     105
+    ],
+    "seasonal_drift": [
+     4.0,
+     105
+    ],
+    "seasonal_level": [
+     3.5,
+     105
+    ],
+    "trend_season": [
+     6.4,
+     51
+    ],
+    "driver:graded_steer@-0": [
+     6.1,
+     57
+    ]
+   },
+   "model_weights": {
+    "seasonal_drift": 0.45,
+    "seasonal_level": 0.55
+   },
+   "range_pct_by_horizon": {
+    "1": 3.7,
+    "2": 4.8,
+    "3": 5.3,
+    "4": 6.1,
+    "5": 6.5,
+    "6": 7.0
+   }
+  },
+  "calf_male": {
+   "label": "수송아지 가격 (6~7개월령)",
+   "unit": "천원/마리",
+   "based_on": "한 달 전 거세우 경락가격, 17개월 전 정액 판매량(송아지 공급)",
+   "last_observed": "2026-11",
+   "last_value": 5171.0,
+   "forecast": [
+    {
+     "month": "2026-12",
+     "point": 5255,
+     "low": 5042,
+     "high": 5468,
+     "yoy_pct": 16.1
+    },
+    {
+     "month": "2027-01",
+     "point": 5367,
+     "low": 5074,
+     "high": 5661,
+     "yoy_pct": 16.6
+    },
+    {
+     "month": "2027-02",
+     "point": 5450,
+     "low": 5085,
+     "high": 5815,
+     "yoy_pct": 15.8
+    },
+    {
+     "month": "2027-03",
+     "point": 5419,
+     "low": 4984,
+     "high": 5853,
+     "yoy_pct": 16.1
+    },
+    {
+     "month": "2027-04",
+     "point": 5469,
+     "low": 4988,
+     "high": 5950,
+     "yoy_pct": 16.0
+    },
+    {
+     "month": "2027-05",
+     "point": 5571,
+     "low": 5043,
+     "high": 6099,
+     "yoy_pct": 16.0
+    }
+   ],
+   "history": [
+    {
+     "month": "2024-12",
+     "value": 3638.0
+    },
+    {
+     "month": "2025-01",
+     "value": 3570.0
+    },
+    {
+     "month": "2025-02",
+     "value": 3608.0
+    },
+    {
+     "month": "2025-03",
+     "value": 3569.0
+    },
+    {
+     "month": "2025-04",
+     "value": 3668.0
+    },
+    {
+     "month": "2025-05",
+     "value": 3855.0
+    },
+    {
+     "month": "2025-06",
+     "value": 3979.0
+    },
+    {
+     "month": "2025-07",
+     "value": 4134.0
+    },
+    {
+     "month": "2025-08",
+     "value": 4319.0
+    },
+    {
+     "month": "2025-09",
+     "value": 4674.0
+    },
+    {
+     "month": "2025-10",
+     "value": 4495.0
+    },
+    {
+     "month": "2025-11",
+     "value": 4484.0
+    },
+    {
+     "month": "2025-12",
+     "value": 4528.0
+    },
+    {
+     "month": "2026-01",
+     "value": 4604.0
+    },
+    {
+     "month": "2026-02",
+     "value": 4706.0
+    },
+    {
+     "month": "2026-03",
+     "value": 4666.0
+    },
+    {
+     "month": "2026-04",
+     "value": 4714.0
+    },
+    {
+     "month": "2026-05",
+     "value": 4801.0
+    },
+    {
+     "month": "2026-06",
+     "value": 4963.0
+    },
+    {
+     "month": "2026-07",
+     "value": 5089.0
+    },
+    {
+     "month": "2026-08",
+     "value": 5155.0
+    },
+    {
+     "month": "2026-09",
+     "value": 5551.0
+    },
+    {
+     "month": "2026-10",
+     "value": 5508.0
+    },
+    {
+     "month": "2026-11",
+     "value": 5171.0
+    }
+   ],
+   "backtest_mape_pct": 4.4,
+   "backtest_points": 105,
+   "backtest_by_model_mape_pct": {
+    "naive_last": [
+     6.9,
+     105
+    ],
+    "seasonal_drift": [
+     5.8,
+     105
+    ],
+    "seasonal_level": [
+     4.9,
+     105
+    ],
+    "trend_season": [
+     5.2,
+     51
+    ],
+    "driver:steer_price@-1,semen@-17": [
+     3.9,
+     33
+    ]
+   },
+   "model_weights": {
+    "seasonal_drift": 0.28,
+    "seasonal_level": 0.38,
+    "trend_season": 0.34
+   },
+   "range_pct_by_horizon": {
+    "1": 4.0,
+    "2": 5.5,
+    "3": 6.7,
+    "4": 8.0,
+    "5": 8.8,
+    "6": 9.5
+   }
+  },
+  "calf_female": {
+   "label": "암송아지 가격 (6~7개월령)",
+   "unit": "천원/마리",
+   "based_on": "한 달 전 거세우 경락가격, 17개월 전 정액 판매량(송아지 공급)",
+   "last_observed": "2026-11",
+   "last_value": 3660.0,
+   "forecast": [
+    {
+     "month": "2026-12",
+     "point": 3940,
+     "low": 3751,
+     "high": 4129,
+     "yoy_pct": 12.0
+    },
+    {
+     "month": "2027-01",
+     "point": 4083,
+     "low": 3871,
+     "high": 4294,
+     "yoy_pct": 17.9
+    },
+    {
+     "month": "2027-02",
+     "point": 4128,
+     "low": 3914,
+     "high": 4341,
+     "yoy_pct": 15.6
+    },
+    {
+     "month": "2027-03",
+     "point": 4156,
+     "low": 3941,
+     "high": 4371,
+     "yoy_pct": 15.8
+    },
+    {
+     "month": "2027-04",
+     "point": 4081,
+     "low": 3869,
+     "high": 4292,
+     "yoy_pct": 16.4
+    },
+    {
+     "month": "2027-05",
+     "point": 4121,
+     "low": 3907,
+     "high": 4334,
+     "yoy_pct": 18.0
+    }
+   ],
+   "history": [
+    {
+     "month": "2024-12",
+     "value": 2438.0
+    },
+    {
+     "month": "2025-01",
+     "value": 2506.0
+    },
+    {
+     "month": "2025-02",
+     "value": 2577.0
+    },
+    {
+     "month": "2025-03",
+     "value": 2642.0
+    },
+    {
+     "month": "2025-04",
+     "value": 2611.0
+    },
+    {
+     "month": "2025-05",
+     "value": 2787.0
+    },
+    {
+     "month": "2025-06",
+     "value": 2851.0
+    },
+    {
+     "month": "2025-07",
+     "value": 2971.0
+    },
+    {
+     "month": "2025-08",
+     "value": 3086.0
+    },
+    {
+     "month": "2025-09",
+     "value": 3392.0
+    },
+    {
+     "month": "2025-10",
+     "value": 3257.0
+    },
+    {
+     "month": "2025-11",
+     "value": 3264.0
+    },
+    {
+     "month": "2025-12",
+     "value": 3518.0
+    },
+    {
+     "month": "2026-01",
+     "value": 3464.0
+    },
+    {
+     "month": "2026-02",
+     "value": 3571.0
+    },
+    {
+     "month": "2026-03",
+     "value": 3590.0
+    },
+    {
+     "month": "2026-04",
+     "value": 3506.0
+    },
+    {
+     "month": "2026-05",
+     "value": 3492.0
+    },
+    {
+     "month": "2026-06",
+     "value": 3625.0
+    },
+    {
+     "month": "2026-07",
+     "value": 3728.0
+    },
+    {
+     "month": "2026-08",
+     "value": 3737.0
+    },
+    {
+     "month": "2026-09",
+     "value": 3926.0
+    },
+    {
+     "month": "2026-10",
+     "value": 3960.0
+    },
+    {
+     "month": "2026-11",
+     "value": 3660.0
+    }
+   ],
+   "backtest_mape_pct": 3.5,
+   "backtest_points": 51,
+   "backtest_by_model_mape_pct": {
+    "naive_last": [
+     6.9,
+     105
+    ],
+    "seasonal_drift": [
+     8.1,
+     105
+    ],
+    "seasonal_level": [
+     7.1,
+     105
+    ],
+    "trend_season": [
+     3.5,
+     51
+    ],
+    "driver:steer_price@-1,semen@-17": [
+     10.4,
+     33
+    ]
+   },
+   "model_weights": {
+    "trend_season": 1.0
+   },
+   "range_pct_by_horizon": {
+    "1": 4.8,
+    "2": 5.2,
+    "3": 5.2,
+    "4": 5.2,
+    "5": 5.2,
+    "6": 5.2
+   }
+  },
+  "graded_total": {
+   "label": "한우 판정두수 (암·수·거세)",
+   "unit": "두",
+   "based_on": "작년 같은 달 출하 물량과 최근 감소 추세(명절 출하 시기 포함)",
+   "last_observed": "2026-11",
+   "last_value": 58506.0,
+   "forecast": [
+    {
+     "month": "2026-12",
+     "point": 81961,
+     "low": 73835,
+     "high": 90088,
+     "yoy_pct": -0.9
+    },
+    {
+     "month": "2027-01",
+     "point": 104759,
+     "low": 93906,
+     "high": 115613,
+     "yoy_pct": -4.2
+    },
+    {
+     "month": "2027-02",
+     "point": 50942,
+     "low": 45505,
+     "high": 56379,
+     "yoy_pct": -11.6
+    },
+    {
+     "month": "2027-03",
+     "point": 57710,
+     "low": 51032,
+     "high": 64388,
+     "yoy_pct": -12.3
+    },
+    {
+     "month": "2027-04",
+     "point": 70347,
+     "low": 61639,
+     "high": 79054,
+     "yoy_pct": -7.6
+    },
+    {
+     "month": "2027-05",
+     "point": 61878,
+     "low": 54219,
+     "high": 69537,
+     "yoy_pct": -0.7
+    }
+   ],
+   "history": [
+    {
+     "month": "2024-12",
+     "value": 94496.0
+    },
+    {
+     "month": "2025-01",
+     "value": 107795.0
+    },
+    {
+     "month": "2025-02",
+     "value": 62414.0
+    },
+    {
+     "month": "2025-03",
+     "value": 64794.0
+    },
+    {
+     "month": "2025-04",
+     "value": 84948.0
+    },
+    {
+     "month": "2025-05",
+     "value": 71208.0
+    },
+    {
+     "month": "2025-06",
+     "value": 66167.0
+    },
+    {
+     "month": "2025-07",
+     "value": 79148.0
+    },
+    {
+     "month": "2025-08",
+     "value": 76423.0
+    },
+    {
+     "month": "2025-09",
+     "value": 126433.0
+    },
+    {
+     "month": "2025-10",
+     "value": 59615.0
+    },
+    {
+     "month": "2025-11",
+     "value": 64592.0
+    },
+    {
+     "month": "2025-12",
+     "value": 82690.0
+    },
+    {
+     "month": "2026-01",
+     "value": 109384.0
+    },
+    {
+     "month": "2026-02",
+     "value": 57659.0
+    },
+    {
+     "month": "2026-03",
+     "value": 65767.0
+    },
+    {
+     "month": "2026-04",
+     "value": 76103.0
+    },
+    {
+     "month": "2026-05",
+     "value": 62333.0
+    },
+    {
+     "month": "2026-06",
+     "value": 66063.0
+    },
+    {
+     "month": "2026-07",
+     "value": 68636.0
+    },
+    {
+     "month": "2026-08",
+     "value": 74694.0
+    },
+    {
+     "month": "2026-09",
+     "value": 98600.0
+    },
+    {
+     "month": "2026-10",
+     "value": 62425.0
+    },
+    {
+     "month": "2026-11",
+     "value": 58506.0
+    }
+   ],
+   "backtest_mape_pct": 7.0,
+   "backtest_points": 51,
+   "backtest_by_model_mape_pct": {
+    "naive_last": [
+     25.5,
+     105
+    ],
+    "seasonal_drift": [
+     14.5,
+     105
+    ],
+    "seasonal_level": [
+     19.8,
+     105
+    ],
+    "trend_season": [
+     7.0,
+     51
+    ]
+   },
+   "model_weights": {
+    "trend_season": 1.0
+   },
+   "range_pct_by_horizon": {
+    "1": 9.9,
+    "2": 10.4,
+    "3": 10.7,
+    "4": 11.6,
+    "5": 12.4,
+    "6": 12.4
+   }
+  },
+  "inventory": {
+   "label": "한우 사육두수 (이력제)",
+   "unit": "두",
+   "based_on": "작년 같은 달 사육두수와 최근 증감 추세",
+   "last_observed": "2026-11",
+   "last_value": 3121039.0,
+   "forecast": [
+    {
+     "month": "2026-12",
+     "point": 3089259,
+     "low": 3069967,
+     "high": 3108551,
+     "yoy_pct": -2.4
+    },
+    {
+     "month": "2027-01",
+     "point": 3025805,
+     "low": 3006909,
+     "high": 3044700,
+     "yoy_pct": -2.4
+    },
+    {
+     "month": "2027-02",
+     "point": 3007625,
+     "low": 2984856,
+     "high": 3030394,
+     "yoy_pct": -2.4
+    },
+    {
+     "month": "2027-03",
+     "point": 3024424,
+     "low": 2999249,
+     "high": 3049599,
+     "yoy_pct": -2.4
+    },
+    {
+     "month": "2027-04",
+     "point": 3052546,
+     "low": 3024365,
+     "high": 3080727,
+     "yoy_pct": -2.4
+    },
+    {
+     "month": "2027-05",
+     "point": 3078527,
+     "low": 3045106,
+     "high": 3111948,
+     "yoy_pct": -2.4
+    }
+   ],
+   "history": [
+    {
+     "month": "2024-11",
+     "value": 3340089.0
+    },
+    {
+     "month": "2024-12",
+     "value": 3287549.0
+    },
+    {
+     "month": "2025-01",
+     "value": 3226066.0
+    },
+    {
+     "month": "2025-02",
+     "value": 3215159.0
+    },
+    {
+     "month": "2025-03",
+     "value": 3223681.0
+    },
+    {
+     "month": "2025-04",
+     "value": 3244811.0
+    },
+    {
+     "month": "2025-05",
+     "value": 3275915.0
+    },
+    {
+     "month": "2025-06",
+     "value": 3290334.0
+    },
+    {
+     "month": "2025-07",
+     "value": 3299372.0
+    },
+    {
+     "month": "2025-08",
+     "value": 3289061.0
+    },
+    {
+     "month": "2025-09",
+     "value": 3225052.0
+    },
+    {
+     "month": "2025-11",
+     "value": 3196726.0
+    },
+    {
+     "month": "2025-12",
+     "value": 3164892.0
+    },
+    {
+     "month": "2026-01",
+     "value": 3099884.0
+    },
+    {
+     "month": "2026-02",
+     "value": 3081259.0
+    },
+    {
+     "month": "2026-03",
+     "value": 3098470.0
+    },
+    {
+     "month": "2026-04",
+     "value": 3127280.0
+    },
+    {
+     "month": "2026-05",
+     "value": 3153897.0
+    },
+    {
+     "month": "2026-06",
+     "value": 3180686.0
+    },
+    {
+     "month": "2026-07",
+     "value": 3194025.0
+    },
+    {
+     "month": "2026-08",
+     "value": 3179579.0
+    },
+    {
+     "month": "2026-09",
+     "value": 3145736.0
+    },
+    {
+     "month": "2026-10",
+     "value": 3139307.0
+    },
+    {
+     "month": "2026-11",
+     "value": 3121039.0
+    }
+   ],
+   "backtest_mape_pct": 0.5,
+   "backtest_points": 87,
+   "backtest_by_model_mape_pct": {
+    "naive_last": [
+     1.8,
+     93
+    ],
+    "seasonal_drift": [
+     0.5,
+     87
+    ],
+    "seasonal_level": [
+     0.5,
+     86
+    ],
+    "trend_season": [
+     1.0,
+     45
+    ]
+   },
+   "model_weights": {
+    "seasonal_drift": 0.48,
+    "seasonal_level": 0.52
+   },
+   "range_pct_by_horizon": {
+    "1": 0.6,
+    "2": 0.6,
+    "3": 0.8,
+    "4": 0.8,
+    "5": 0.9,
+    "6": 1.1
+   }
+  },
+  "rate_1pp_steer": {
+   "label": "거세우 1++ 출현율",
+   "unit": "%",
+   "based_on": "2024년부터 이어진 상승 추세와 계절 패턴",
+   "last_observed": "2026-11",
+   "last_value": 48.2,
+   "forecast": [
+    {
+     "month": "2026-12",
+     "point": 48.3,
+     "low": 46.4,
+     "high": 50.2,
+     "yoy_pct": 12.6
+    },
+    {
+     "month": "2027-01",
+     "point": 49.9,
+     "low": 47.5,
+     "high": 52.3,
+     "yoy_pct": 10.6
+    },
+    {
+     "month": "2027-02",
+     "point": 49.5,
+     "low": 47.1,
+     "high": 51.9,
+     "yoy_pct": 11.2
+    },
+    {
+     "month": "2027-03",
+     "point": 49.1,
+     "low": 46.4,
+     "high": 51.8,
+     "yoy_pct": 11.6
+    },
+    {
+     "month": "2027-04",
+     "point": 49.2,
+     "low": 46.2,
+     "high": 52.1,
+     "yoy_pct": 11.5
+    },
+    {
+     "month": "2027-05",
+     "point": 50.9,
+     "low": 47.7,
+     "high": 54.1,
+     "yoy_pct": 9.5
+    }
+   ],
+   "history": [
+    {
+     "month": "2024-12",
+     "value": 40.9
+    },
+    {
+     "month": "2025-01",
+     "value": 39.2
+    },
+    {
+     "month": "2025-02",
+     "value": 40.8
+    },
+    {
+     "month": "2025-03",
+     "value": 39.8
+    },
+    {
+     "month": "2025-04",
+     "value": 40.4
+    },
+    {
+     "month": "2025-05",
+     "value": 40.3
+    },
+    {
+     "month": "2025-06",
+     "value": 41.1
+    },
+    {
+     "month": "2025-07",
+     "value": 42.9
+    },
+    {
+     "month": "2025-08",
+     "value": 41.6
+    },
+    {
+     "month": "2025-09",
+     "value": 42.3
+    },
+    {
+     "month": "2025-10",
+     "value": 44.0
+    },
+    {
+     "month": "2025-11",
+     "value": 42.5
+    },
+    {
+     "month": "2025-12",
+     "value": 42.9
+    },
+    {
+     "month": "2026-01",
+     "value": 45.1
+    },
+    {
+     "month": "2026-02",
+     "value": 44.5
+    },
+    {
+     "month": "2026-03",
+     "value": 44.0
+    },
+    {
+     "month": "2026-04",
+     "value": 44.1
+    },
+    {
+     "month": "2026-05",
+     "value": 46.5
+    },
+    {
+     "month": "2026-06",
+     "value": 47.0
+    },
+    {
+     "month": "2026-07",
+     "value": 47.2
+    },
+    {
+     "month": "2026-08",
+     "value": 46.9
+    },
+    {
+     "month": "2026-09",
+     "value": 48.0
+    },
+    {
+     "month": "2026-10",
+     "value": 48.3
+    },
+    {
+     "month": "2026-11",
+     "value": 48.2
+    }
+   ],
+   "backtest_mape_pct": 3.3,
+   "backtest_points": 105,
+   "backtest_by_model_mape_pct": {
+    "naive_last": [
+     3.6,
+     105
+    ],
+    "seasonal_drift": [
+     3.5,
+     105
+    ],
+    "seasonal_level": [
+     4.1,
+     105
+    ],
+    "trend_season": [
+     4.8,
+     51
+    ]
+   },
+   "model_weights": {
+    "naive_last": 0.36,
+    "seasonal_drift": 0.37,
+    "seasonal_level": 0.28
+   },
+   "range_pct_by_horizon": {
+    "1": 3.9,
+    "2": 4.8,
+    "3": 4.9,
+    "4": 5.5,
+    "5": 6.0,
+    "6": 6.3
+   }
+  },
+  "weight_steer": {
+   "label": "거세우 평균 도체중",
+   "unit": "kg",
+   "based_on": "2024년부터 이어진 증가 추세와 계절 패턴",
+   "last_observed": "2026-11",
+   "last_value": 488.0,
+   "forecast": [
+    {
+     "month": "2026-12",
+     "point": 489,
+     "low": 487,
+     "high": 492,
+     "yoy_pct": 1.5
+    },
+    {
+     "month": "2027-01",
+     "point": 494,
+     "low": 491,
+     "high": 496,
+     "yoy_pct": 1.2
+    },
+    {
+     "month": "2027-02",
+     "point": 492,
+     "low": 489,
+     "high": 495,
+     "yoy_pct": 1.3
+    },
+    {
+     "month": "2027-03",
+     "point": 492,
+     "low": 489,
+     "high": 496,
+     "yoy_pct": 1.3
+    },
+    {
+     "month": "2027-04",
+     "point": 493,
+     "low": 490,
+     "high": 497,
+     "yoy_pct": 1.2
+    },
+    {
+     "month": "2027-05",
+     "point": 493,
+     "low": 489,
+     "high": 497,
+     "yoy_pct": 1.2
+    }
+   ],
+   "history": [
+    {
+     "month": "2024-10",
+     "value": 467.0
+    },
+    {
+     "month": "2024-11",
+     "value": 469.0
+    },
+    {
+     "month": "2024-12",
+     "value": 473.0
+    },
+    {
+     "month": "2025-01",
+     "value": 476.0
+    },
+    {
+     "month": "2025-02",
+     "value": 475.0
+    },
+    {
+     "month": "2025-03",
+     "value": 475.0
+    },
+    {
+     "month": "2025-04",
+     "value": 480.0
+    },
+    {
+     "month": "2025-05",
+     "value": 479.0
+    },
+    {
+     "month": "2025-06",
+     "value": 478.0
+    },
+    {
+     "month": "2025-07",
+     "value": 478.0
+    },
+    {
+     "month": "2025-10",
+     "value": 478.0
+    },
+    {
+     "month": "2025-11",
+     "value": 480.0
+    },
+    {
+     "month": "2025-12",
+     "value": 482.0
+    },
+    {
+     "month": "2026-01",
+     "value": 488.0
+    },
+    {
+     "month": "2026-02",
+     "value": 486.0
+    },
+    {
+     "month": "2026-03",
+     "value": 486.0
+    },
+    {
+     "month": "2026-04",
+     "value": 487.0
+    },
+    {
+     "month": "2026-05",
+     "value": 487.0
+    },
+    {
+     "month": "2026-06",
+     "value": 487.0
+    },
+    {
+     "month": "2026-07",
+     "value": 484.0
+    },
+    {
+     "month": "2026-08",
+     "value": 485.0
+    },
+    {
+     "month": "2026-09",
+     "value": 486.0
+    },
+    {
+     "month": "2026-10",
+     "value": 486.0
+    },
+    {
+     "month": "2026-11",
+     "value": 488.0
+    }
+   ],
+   "backtest_mape_pct": 0.4,
+   "backtest_points": 83,
+   "backtest_by_model_mape_pct": {
+    "naive_last": [
+     0.5,
+     83
+    ],
+    "seasonal_drift": [
+     0.5,
+     62
+    ],
+    "seasonal_level": [
+     0.5,
+     67
+    ],
+    "trend_season": [
+     0.4,
+     39
+    ]
+   },
+   "model_weights": {
+    "naive_last": 0.29,
+    "seasonal_drift": 0.35,
+    "seasonal_level": 0.36
+   },
+   "range_pct_by_horizon": {
+    "1": 0.5,
+    "2": 0.5,
+    "3": 0.6,
+    "4": 0.7,
+    "5": 0.7,
+    "6": 0.7
+   }
+  }
+ }
+}
