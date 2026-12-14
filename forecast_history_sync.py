@@ -49,11 +49,13 @@ def main():
         browser = p.chromium.launch(headless=True, args=['--no-sandbox'])
         ctx = browser.new_context(locale='ko-KR', timezone_id='Asia/Seoul')
         try:
-            for table, parser, store in (('DT_323903_E1080008', parse_carcass, carcass),
-                                         ('DT_323903_E1050005', lambda r: grade_sync.parse_grade_response(r, min_month=None), grades)):
+            # The grade table misaligns columns when several months are requested together,
+            # so it is read one month at a time (verified against the site's 2026 values).
+            for table, parser, store, size in (('DT_323903_E1080008', parse_carcass, carcass, 3),
+                                               ('DT_323903_E1050005', lambda r: grade_sync.parse_grade_response(r, min_month=None), grades, 1)):
                 post, _ = capture(ctx, table)
-                for i in range(0, len(months), 3):
-                    batch = months[i:i + 3]
+                for i in range(0, len(months), size):
+                    batch = months[i:i + size]
                     for attempt in ([batch] + ([[mo] for mo in batch] if len(batch) > 1 else [])):
                         try:
                             rows = parser(query_months(ctx, table, post, attempt))
@@ -70,6 +72,9 @@ def main():
             if not c and not g: continue
             rec = {'month': mo, 'sex': sex}
             if c: rec.update(count=c['count'], weight=c['weight'], marbling=c['marbling'], price=c['price'])
+            if g and c and abs(g['count'] - c['count']) > max(200, c['count'] * .02):
+                errors.append(f'{mo} {sex}: grade total {g["count"]} vs carcass {c["count"]} mismatch; grade skipped')
+                g = None
             if g:
                 rec['graded_count'] = g['count']
                 rec['rate_1pp'] = g['grades']['1++']['rate']
