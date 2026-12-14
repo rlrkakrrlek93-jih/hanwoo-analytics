@@ -160,14 +160,15 @@ function lineChart(series,{label,unit,metric,monthKey}){
    const lastReal=s.values.filter(r=>Number.isFinite(r.value)).at(-1);
    let d=lastReal&&lastReal.month===s.tail[0].month-1?'M '+x(lastReal.month).toFixed(1)+' '+y(lastReal.value).toFixed(1):'';
    for(const f of s.tail)d+=(d?' L ':'M ')+x(f.month).toFixed(1)+' '+y(f.value).toFixed(1);
-   tail='<path d="'+d+'" fill="none" stroke="'+esc(s.color)+'" stroke-width="1.9" stroke-dasharray="4 3"/>'+s.tail.map(f=>'<circle cx="'+x(f.month).toFixed(1)+'" cy="'+y(f.value).toFixed(1)+'" r="3.1" fill="#fff" stroke="'+esc(s.color)+'" stroke-width="1.6"><title>'+esc(s.year+'년 '+f.month+'월 전망 '+fmt(f.value,1)+' '+unit+' (80% 범위 '+fmt(f.low,1)+'~'+fmt(f.high,1)+')')+'</title></circle>').join('');
+   tail='<path d="'+d+'" fill="none" stroke="'+esc(s.color)+'" stroke-width="1.9" stroke-dasharray="4 3"/>'+s.tail.map(f=>'<circle cx="'+x(f.month).toFixed(1)+'" cy="'+y(f.value).toFixed(1)+'" r="3.1" fill="#fff" stroke="'+esc(s.color)+'" stroke-width="1.6"><title>'+esc(s.year+'년 '+f.month+'월 전망 '+fmt(f.value,1)+' '+unit+' (참고 범위 '+fmt(f.low,1)+'~'+fmt(f.high,1)+')')+'</title></circle>').join('');
   }
   const dash=s.isForecast?' stroke-dasharray="4 3"':'';
   const fcDots=s.isForecast?dots.replace(/fill="[^"]*" stroke="#fff"/g,'fill="#fff" stroke="'+esc(s.color)+'"'):dots;
   return ranges+'<path data-chart-line="'+esc(metric)+(s.isForecast?'-forecast':'')+'" data-year="'+esc(s.year)+'" d="'+path.trim()+'" fill="none" stroke="'+esc(s.color)+'" stroke-width="1.9" stroke-opacity="0.68" stroke-linejoin="round" stroke-linecap="round"'+dash+'/>'+fcDots+tail;
  }).join('');
  const legend=series.map(s=>'<span><i style="background:'+(s.isForecast?'transparent;border:1.5px dashed '+s.color:s.color)+'"></i>'+esc(s.legendLabel||s.year+'년')+'</span>').join('');
- const fcNote=series.some(s=>s.isForecast||(s.tail&&s.tail.length))?' 점선·빈 점은 6개월 전망, 세로 막대는 80% 범위입니다. 과거 2년 흐름으로 계산한 참고치로 명절·수입·정책 변화는 반영되지 않습니다.':'';
+ const fcWarn=series.find(s=>s.fcWarn)?.fcWarn||'';
+ const fcNote=series.some(s=>s.isForecast||(s.tail&&s.tail.length))?' 점선·빈 점은 6개월 전망, 세로 막대는 과거 오차 기반 참고 범위입니다(실제값이 범위 안에 든다고 보장하지 않음). 과거 2년 흐름으로 계산한 참고치로 명절·수입·정책 변화는 반영되지 않습니다.'+(fcWarn?' '+fcWarn:''):'';
  return '<div class="chart-surface"><div class="chart-heading"><strong>'+esc(label)+'</strong><span>'+esc(unit)+'</span></div>'+
  '<svg viewBox="0 0 360 201" role="img" aria-label="'+esc(label+' 연도별 월간 비교')+'">'+axis+monthLabels+lines+'</svg>'+
  '<div class="chart-legend">'+legend+'</div><p class="chart-note">점을 누르면 해당 월 수치가 아래에 표시됩니다. 미발표 월은 연결하지 않습니다.'+fcNote+'</p></div>';
@@ -180,15 +181,16 @@ function pills(key,value){
 }
 function monthDetail(rows,month,label,unit){
  return '<div class="month-detail"><b>'+month+'월 · '+esc(label)+'</b><div class="detail-list">'+rows.map(r=>
- '<div class="detail-row"><span><i style="background:'+r.color+'"></i>'+esc(r.year)+'년'+(r.fc?' 전망':'')+'</span><strong>'+ (Number.isFinite(r.value)?fmt(r.value,r.decimal||0)+' '+esc(unit)+(r.fc&&Number.isFinite(r.low)?'<small style="display:block;font-weight:500;color:#7d8d82">80% 범위 '+fmt(r.low,r.decimal||0)+'~'+fmt(r.high,r.decimal||0)+'</small>':''):'자료 미확인')+'</strong></div>'
+ '<div class="detail-row"><span><i style="background:'+r.color+'"></i>'+esc(r.year)+'년'+(r.fc?' 전망':'')+'</span><strong>'+ (Number.isFinite(r.value)?fmt(r.value,r.decimal||0)+' '+esc(unit)+(r.fc&&Number.isFinite(r.low)?'<small style="display:block;font-weight:500;color:#7d8d82">참고 범위 '+fmt(r.low,r.decimal||0)+'~'+fmt(r.high,r.decimal||0)+'</small>':''):'자료 미확인')+'</strong></div>'
  ).join('')+'</div></div>';
 }
 function headerSmall(title,right=''){return '<div class="section-intro"><h2>'+esc(title)+'</h2><span class="meta-dot">'+esc(right)+'</span></div>'}
-// 6-month outlook (forecast_data.json): drawn dashed with 80% range bars, never mixed into observed values.
+// 6-month outlook (forecast_data.json): drawn dashed with reference-range bars (past-error based), never mixed into observed values.
 function marketForecast(){
  const t=state.data.forecast?.targets;if(!t)return [];
  const key=state.metric==='inventory'?'inventory':state.metric==='graded'?'graded_total':(state.sex==='steer'?'steer_price':null);
  const lastObserved=state.data.market?.records?.map(r=>r.month).sort().at(-1)||'';
+ marketForecast.warn=key&&t[key]&&t[key].beats_naive===false?"과거 검증에서 '지난달 값 그대로'보다 정확하지 않았던 항목이라 참고만 하세요.":'';
  return key&&t[key]?t[key].forecast.filter(f=>f.month>lastObserved).map(f=>({year:f.month.slice(0,4),month:Number(f.month.slice(5)),value:f.point,low:f.low,high:f.high})):[];
 }
 function marketSeries(){
@@ -201,7 +203,7 @@ function marketSeries(){
   }),tail:fc.filter(f=>f.year===year)
  }));
  const next=fc.filter(f=>!years.includes(f.year));
- if(next.length)series.push({year:next[0].year,color:yearColors[next[0].year]||'#8b5cf6',legendLabel:next[0].year.slice(2)+'년 전망',isForecast:true,
+ if(next.length)series.push({year:next[0].year,color:yearColors[next[0].year]||'#8b5cf6',legendLabel:next[0].year.slice(2)+'년 전망',isForecast:true,fcWarn:marketForecast.warn||'',
   values:Array.from({length:12},(_,i)=>{const f=next.find(x=>x.month===i+1);return f?{month:i+1,value:f.value,low:f.low,high:f.high}:{month:i+1,value:null}})});
  return series;
 }
@@ -450,6 +452,18 @@ function renderQuality(){
  const gradeCount=cumulative?summary?.gradeCounts?.['1++']:gr?.grades?.['1++']?.count;
  const gradeRate=cumulative?summary?.gradeRate('1++'):gr?.grades?.['1++']?.rate;
  const gradeNote=Number.isFinite(gradeCount)?periodLabel+' · '+fmt(gradeCount)+'두':periodLabel+' · 등급 자료 미확인';
+ // Official carcass-table head vs grade 1~3 sum (e.g. 2026-03 differs by 1 head between the two official tables).
+ const gradeDiffNote=()=>{const ms=cumulative?Array.from({length:Number(state.qualityMonth.slice(5))},(_,i)=>state.qualityMonth.slice(0,5)+String(i+1).padStart(2,'0')):[state.qualityMonth];
+  let qc=0,gs=0;for(const m of ms){const q=d.records.find(r=>r.month===m&&r.sex===state.qualitySex),gg=g?.records?.find(r=>r.month===m&&r.sex===state.qualitySex);if(!q||!gg)return '';qc+=q.count;gs+=gradeKeys.reduce((t,k)=>t+(gg.grades?.[k]?.count||0),0)}
+  return qc!==gs?'<p class="chart-note" style="margin-top:8px">※ 1~3등급 합계('+fmt(gs)+'두)와 품질 통계 판정두수('+fmt(qc)+'두)가 '+fmt(Math.abs(qc-gs))+'두 다릅니다. 두 공식표 간 차이로 원자료 그대로 둡니다.</p>':''};
+ // Cumulative slaughter age: same rule as PC — monthly official ages weighted by monthly graded head (estimate, not an official cumulative).
+ const ageCumCard=()=>{const yr=state.qualityMonth.slice(0,4),recs=(a?.records||[]).filter(r=>r.sex===state.qualitySex&&r.month.startsWith(yr)&&r.month<=state.qualityMonth&&Number.isFinite(r.age_months));
+  const end=recs.map(r=>r.month).sort().at(-1);if(!end)return card('◷','평균 도축개월령','—','개월','누적 산출 자료 없음');
+  const ms=Array.from({length:Number(end.slice(5))},(_,i)=>yr+'-'+String(i+1).padStart(2,'0'));
+  const rows=ms.map(m=>({age:recs.find(r=>r.month===m)?.age_months,n:d.records.find(r=>r.month===m&&r.sex===state.qualitySex)?.count}));
+  if(rows.some(r=>!Number.isFinite(r.age)||!(r.n>0)))return card('◷','평균 도축개월령','—','개월','월별 자료 누락 · 누적 산출 불가');
+  const v=rows.reduce((t,r)=>t+r.age*r.n,0)/rows.reduce((t,r)=>t+r.n,0);
+  return card('◷','평균 도축개월령',fmt(v,1),'개월',yr+'년 1~'+Number(end.slice(5))+'월 판정두수 가중 추정 · 공식 누적 아님'+(end<state.qualityMonth?' (미발표월 제외)':''));};
  let cards='<div class="loading-block">선택한 월·성별 자료가 없습니다.</div>';
  if(row||cumulative){
   const weight=cumulative?summary?.weight:row?.weight;
@@ -462,7 +476,7 @@ function renderQuality(){
     card('▣','평균 도체중',Number.isFinite(weight)?fmt(weight,cumulative?1:0):'—','kg',statNote)+
     card('₩','평균 경락단가',Number.isFinite(price)?fmt(price,cumulative?1:0):'—','원/kg',statNote,'price')+
     card('✦','1++ 출현율',Number.isFinite(gradeRate)?fmt(gradeRate,1):'—','%',gradeNote)+
-    fourth+'</div>';
+    fourth+(cumulative?ageCumCard():'')+'</div>';
  }
  const modeNote=cumulative?
   '<p class="quality-rollup-note">누적은 '+esc(periodLabel)+'을 기준으로 합니다. 판정두수는 월별 합계이며 도체중·경락단가는 월별 판정두수 가중 추정치입니다. 육질등급 출현율은 별도 공식 표의 등급별 두수로 계산합니다. 누락된 월이 있으면 누적값을 표시하지 않습니다.</p>':'';
@@ -474,7 +488,7 @@ function renderQuality(){
    const r=d.records.find(r=>r.month===key&&r.sex===state.qualitySex);
    return {month:mon,value:r?.[state.qualityMetric]??null};
  })}];
- // 6-month outlook for 거세우 (도체중 / 경락가격 / 1++): dashed tail for this year + next year's line, 80% range bars.
+ // 6-month outlook for 거세우 (도체중 / 경락가격 / 1++): dashed tail for this year + next year's line, reference-range bars.
  const qKey={weight:'weight_steer',price:'steer_price',grade1pp:'rate_1pp_steer'}[state.qualityMetric];
  const qT=state.qualitySex==='거세우'&&qKey?state.data.forecast?.targets?.[qKey]:null;
  const qLast=series[0].values.filter(v=>Number.isFinite(v.value)).at(-1);
@@ -483,7 +497,7 @@ function renderQuality(){
   const yr=state.qualityMonth.slice(0,4),fc=qT.forecast.filter(f=>f.month>latestMonth);
   series[0].tail=fc.filter(f=>f.month.startsWith(yr)).map(f=>({month:Number(f.month.slice(5)),value:f.point,low:f.low,high:f.high}));
   const next=fc.filter(f=>!f.month.startsWith(yr));
-  if(next.length)series.push({year:next[0].month.slice(0,4),legendLabel:next[0].month.slice(2,4)+'년 전망',color:'#8b5cf6',isForecast:true,
+  if(next.length)series.push({year:next[0].month.slice(0,4),legendLabel:next[0].month.slice(2,4)+'년 전망',color:'#8b5cf6',isForecast:true,fcWarn:qT.beats_naive===false?"과거 검증에서 '지난달 값 그대로'보다 정확하지 않았던 항목이라 참고만 하세요.":'',
    values:Array.from({length:12},(_,i)=>{const f=next.find(x=>Number(x.month.slice(5))===i+1);return f?{month:i+1,value:f.point,low:f.low,high:f.high}:{month:i+1,value:null}})});
  }
  const grades=gradeKeys.map((key,i)=>{
@@ -497,7 +511,7 @@ function renderQuality(){
  headerSmall('월별 성적 추이',state.qualitySex)+lineChart(series,{label,unit,metric:'quality',monthKey:Number(state.qualityMonth.slice(5))})+
  (cumulative?'<p class="quality-rollup-note quality-chart-notice">그래프는 월별 변화이고, 위의 요약 카드와 아래 육질등급 표는 누적 기준입니다.</p>':'')+
  headerSmall(cumulative?'육질등급 누적 출현율':'육질등급 출현율',periodLabel)+'<div class="paper-card"><div class="grade-list">'+grades+'</div></div>'+
- '<div class="paper-card" style="margin-top:12px"><strong style="font-size:12px">판정 통계 안내</strong><p class="chart-note">육질등급 출현율과 일반 품질 통계는 서로 다른 공식 표에서 수집되어 판정두수가 다를 수 있습니다. 공표 자료를 임의로 합치지 않습니다.</p></div>'+
+ gradeDiffNote()+'<div class="paper-card" style="margin-top:12px"><strong style="font-size:12px">판정 통계 안내</strong><p class="chart-note">육질등급 출현율과 일반 품질 통계는 서로 다른 공식 표에서 수집되어 판정두수가 다를 수 있습니다. 공표 자료를 임의로 합치지 않습니다.</p></div>'+
  sourceLine('축산물품질평가원 · 전국 품질 성적 통계',d.source);
 }
 

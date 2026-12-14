@@ -15,7 +15,8 @@ function valid(d){
  return items.sort((a,b)=>a.month.localeCompare(b.month));
 }
 function percent(a,b){return b?((a-b)/b*100):null;}
-// Optional 6-month outlook (forecast_data.json): dashed, hollow dots, 80% range bars; never mixed into the observed rows.
+// Optional 6-month outlook (forecast_data.json): dashed, hollow dots, reference-range bars; never mixed into the observed rows.
+function fcWarnFor(fc,sex){const t=fc?.targets?.[sex==='female'?'calf_female':'calf_male'];return t&&t.beats_naive===false?"과거 검증에서 '지난달 값 그대로'보다 정확하지 않았던 항목이라 참고만 하세요.":''}
 function forecastRows(fc,sex,rows){
  const t=fc?.targets?.[sex==='female'?'calf_female':'calf_male'];
  const last=rows.at(-1)?.month||'';
@@ -52,7 +53,7 @@ function render(data,sex='male',compact=false,fc=null){
   pts.forEach(f=>{d+=(d?' L':'M')+X(f.month).toFixed(1)+' '+Y(f.price).toFixed(1)});
   fcSvg+=pts.map(f=>'<path d="M'+X(f.month).toFixed(1)+' '+Y(f.low).toFixed(1)+'V'+Y(f.high).toFixed(1)+'" stroke="'+c+'" stroke-opacity=".4" stroke-width="9" stroke-linecap="round"/>').join('')+
    '<path d="'+d+'" stroke="'+c+'" stroke-width="3" stroke-dasharray="7 5" fill="none"/>'+
-   pts.map(f=>'<circle cx="'+X(f.month).toFixed(1)+'" cy="'+Y(f.price).toFixed(1)+'" r="5" stroke="'+c+'" stroke-width="2.3" stroke-dasharray="2.5 2" fill="#fff"><title>'+f.year+'년 '+f.month+'월 전망 '+KR(f.price/10)+'만원 (80% 범위 '+KR(f.low/10)+'~'+KR(f.high/10)+')</title></circle>').join('');
+   pts.map(f=>'<circle cx="'+X(f.month).toFixed(1)+'" cy="'+Y(f.price).toFixed(1)+'" r="5" stroke="'+c+'" stroke-width="2.3" stroke-dasharray="2.5 2" fill="#fff"><title>'+f.year+'년 '+f.month+'월 전망 '+KR(f.price/10)+'만원 (참고 범위 '+KR(f.low/10)+'~'+KR(f.high/10)+')</title></circle>').join('');
  }
  // Avoid overlapping value labels across years at the same month.
  // Resolve collisions vertically, while preserving line positions and original values.
@@ -75,7 +76,7 @@ function render(data,sex='male',compact=false,fc=null){
   });
  }
  const legend=series.map(s=>'<span class="calf-legend-year"><i style="background:'+COLORS[s.year]+'"></i>'+s.year+'년</span>').join('')+
-  (fcRows.length?'<span class="calf-legend-year is-forecast"><i style="background:transparent;border:2px dashed '+COLORS[2027]+'"></i>6개월 전망 (점선 · 막대 = 80% 범위 · 과거 흐름 기반 참고치)</span>':'');
+  (fcRows.length?'<span class="calf-legend-year is-forecast"><i style="background:transparent;border:2px dashed '+COLORS[2027]+'"></i>6개월 전망 (점선 · 막대 = 과거 오차 기반 참고 범위 · 보장 아님)'+(fcWarnFor(fc,sex)?' · '+fcWarnFor(fc,sex):'')+'</span>':'');
  const monthTable=Array.from({length:12},(_,i)=>{
   const month=i+1,td=YEARS.map(y=>{const row=rows.find(r=>r.month===y+'-'+String(month).padStart(2,'0'));return '<td class="'+(y===2026?'is-current':'')+'">'+(row?KR(row[key]/10):'—')+'</td>';}).join('');
   return '<tr><th>'+month+'월</th>'+td+'</tr>';

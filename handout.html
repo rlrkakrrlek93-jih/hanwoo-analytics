@@ -108,9 +108,9 @@ const kpi=rows.map(r=>{const v=r.get(r.m);return '<tr><td class="name">'+esc(r.n
 const T=fc?.targets||{};
 const FC=[['steer_price','거세우 경락가격','원/kg',1,0],['calf_male','수송아지','만원',10,1],['calf_female','암송아지','만원',10,1],['graded_total','판정두수','천 두',1000,1],['inventory','사육두수','만 두',10000,1],['rate_1pp_steer','거세우 1++ 출현율','%',1,1],['weight_steer','거세우 도체중','kg',1,0]].filter(([k])=>T[k]&&T[k].forecast?.length);
 const months=FC.length?T[FC[0][0]].forecast.map(f=>f.month):[];
-const fcTable=FC.length?'<table class="fc"><thead><tr><th>항목 <small>단위</small></th>'+months.map(m=>'<th>'+(m.endsWith('-01')||m===months[0]?m.slice(2,4)+'년 ':'')+Number(m.slice(5))+'월</th>').join('')+'<th>과거 검증<small>평균 오차</small></th></tr></thead><tbody>'+
+const fcTable=FC.length?'<table class="fc"><thead><tr><th>항목 <small>단위</small></th>'+months.map(m=>'<th>'+(m.endsWith('-01')||m===months[0]?m.slice(2,4)+'년 ':'')+Number(m.slice(5))+'월</th>').join('')+'<th>과거 검증<small>평균 오차 (지난달 값 그대로)</small></th></tr></thead><tbody>'+
  FC.map(([k,name,unit,div,d])=>{const t=T[k];const by=new Map(t.forecast.map(f=>[f.month,f]));
-  return '<tr><td class="name">'+esc(name)+'<small>'+esc(unit)+'</small></td>'+months.map(m=>{const f=by.get(m);return f?'<td><b>'+nf(f.point/div,d)+'</b><small>'+nf(f.low/div,d)+'~'+nf(f.high/div,d)+'</small></td>':'<td>—</td>'}).join('')+'<td>'+(t.backtest_mape_pct!=null?nf(t.backtest_mape_pct,1)+'%':'—')+'</td></tr>'}).join('')+
+  return '<tr><td class="name">'+esc(name)+(t.beats_naive===false?' ※':'')+'<small>'+esc(unit)+'</small></td>'+months.map(m=>{const f=by.get(m);return f?'<td><b>'+nf(f.point/div,d)+'</b><small>'+nf(f.low/div,d)+'~'+nf(f.high/div,d)+'</small></td>':'<td>—</td>'}).join('')+'<td>'+(t.backtest_mape_pct!=null?nf(t.backtest_mape_pct,1)+'%'+(t.naive_mape_pct!=null?'<small>('+nf(t.naive_mape_pct,1)+'%)</small>':''):'—')+'</td></tr>'}).join('')+
  '</tbody></table>':'<p class="notes">전망 자료가 아직 없습니다.</p>';
 
 // ---------- small charts: last 24 months observed + 6-month outlook ----------
@@ -151,7 +151,7 @@ if(sp&&gt){
  const jan=sp.forecast.find(f=>f.month.endsWith('-01'))||sp.forecast[0];
  const q=gt.forecast.filter(f=>/-0[1-3]$/.test(f.month)),qPrev=q.map(f=>M.get(shift(f.month,-12))?.graded_head).filter(Number.isFinite);
  const qChg=q.length===3&&qPrev.length===3?(q.reduce((a,f)=>a+f.point,0)/qPrev.reduce((a,b)=>a+b,0)-1)*100:null;
- lead='거세우 경락가격은 '+ym(jan.month)+' '+nf(jan.point)+'원/kg(80% 범위 '+nf(jan.low)+'~'+nf(jan.high)+'원) 전망이며, 작년 같은 달보다 '+(jan.yoy_pct>0?'+':'')+nf(jan.yoy_pct,1)+'%입니다.'+
+ lead='거세우 경락가격은 '+ym(jan.month)+' '+nf(jan.point)+'원/kg(참고 범위 '+nf(jan.low)+'~'+nf(jan.high)+'원) 전망이며, 작년 같은 달보다 '+(jan.yoy_pct>0?'+':'')+nf(jan.yoy_pct,1)+'%입니다.'+
   (qChg!=null?' 판정두수는 '+q[0].month.slice(0,4)+'년 1~3월 합계가 작년보다 '+(qChg>0?'+':'')+nf(qChg,1)+'%로 예상됩니다.':'');
 }
 const printed=new Date().toLocaleDateString('ko-KR',{year:'numeric',month:'long',day:'numeric'});
@@ -162,13 +162,13 @@ $('#root').innerHTML=
  '<div class="sheet">'+head('이번 달 지표와 6개월 전망')+
  (lead?'<p class="lead">'+esc(lead)+'</p>':'')+
  '<section><h2>이번 달 핵심 지표 <small>공식 발표값 · 가장 최근 월</small></h2><table><thead><tr><th>지표</th><th>기준월</th><th>최근 값</th><th>전월 대비</th><th>작년 같은 달 대비</th></tr></thead><tbody>'+kpi+'</tbody></table></section>'+
- '<section><h2>6개월 전망 <small>굵은 숫자 = 전망치, 아래 = 80% 범위'+(fc?.generated_at_kst?' · '+esc(fc.generated_at_kst.slice(0,10))+' 계산':'')+'</small></h2>'+fcTable+'</section>'+
+ '<section><h2>6개월 전망 <small>굵은 숫자 = 전망치, 아래 = 과거 오차 기반 참고 범위'+(fc?.generated_at_kst?' · '+esc(fc.generated_at_kst.slice(0,10))+' 계산':'')+'</small></h2>'+fcTable+'</section>'+
  foot(1)+'</div>'+
  '<div class="sheet">'+head('흐름 그래프')+
- '<div class="legend"><span><i></i>실적</span><span><i class="fc"></i>전망</span><span><i class="rg"></i>80% 범위</span></div>'+
+ '<div class="legend"><span><i></i>실적</span><span><i class="fc"></i>전망</span><span><i class="rg"></i>참고 범위</span></div>'+
  '<div class="charts">'+charts+'</div>'+
  '<section style="margin-top:5mm"><h2>읽는 법과 주의</h2><ul class="notes">'+
- '<li>전망은 2024년 이후 공식 자료로 계산했습니다. 같은 달 작년 값, 최근 추세, 계절 흐름을 섞었고, 2025~2026년에 미리 예측해 본 오차로 80% 범위(10번 중 8번 들어오는 폭)를 정했습니다.</li>'+
+ '<li>전망은 2024년 이후 공식 자료로 계산했습니다. 같은 달 작년 값, 최근 추세, 계절 흐름을 섞었고, 2025년 3월부터 매달 그때까지의 자료만으로 방법을 고르고 미리 예측해 본 오차(중첩 검증)로 참고 범위를 정했습니다. 실제값이 범위 안에 든다는 보장은 없습니다('+(()=>{const c=Object.values(T).map(t=>[t.label,t.range_coverage_pct]).filter(x=>x[1]!=null);if(!c.length)return '과거 포함률 자료 없음';const v=c.map(x=>x[1]),lo=c.reduce((a,b)=>b[1]<a[1]?b:a);return '과거 검증 포함률 '+Math.min(...v)+'~'+Math.max(...v)+'%, 가장 낮은 항목: '+esc(lo[0])+' '+lo[1]+'%'})()+'). ※ 표시 항목은 과거 검증에서 &lsquo;지난달 값 그대로&rsquo;보다 정확하지 않았습니다.</li>'+
  '<li>명절 날짜(설·추석), 수입 소고기, 사료값, 정책 변화는 직접 반영하지 않았습니다. 매월 16일 새 자료로 다시 계산합니다.</li>'+
  '<li>송아지 가격은 축산유통정보 다봄 조사가격의 월평균 재집계(아그로픽)라 공식 월평균과 조금 다를 수 있습니다.</li>'+
  '<li>사육두수 2025년 10월 공표값(288.9만 두)은 앞뒤 달과 차이가 커서 홈페이지와 같이 계산·비교에서 뺐습니다.</li>'+

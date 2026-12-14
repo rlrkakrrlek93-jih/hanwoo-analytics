@@ -2,8 +2,8 @@
 """Hanwoo 6-month outlook from the data shown on the site (plus official 2024~ quality history).
 
 Only official observed values are used as inputs. Every forecast is the average of a few
-simple, explainable models; each model and the average are back-tested on 2025~2026
-(as if forecasting blind at each past month) and the 80% range comes from those errors.
+simple, explainable models; the weights and the range are re-chosen at every past month using only data known then
+(nested back-test), and the reference range comes from those honest errors.
 Writes forecast_data.json. Nothing here changes the site's observed data files.
 """
 import json, math
@@ -192,27 +192,87 @@ def backtest(y, models, ctx, last, weights=None):
     return errs, {k: (float(np.mean(v)) * 100 if v else None, len(v)) for k, v in per_model.items()}
 
 
+MODEL_KO = {'naive_last': '지난달 값 유지', 'seasonal_drift': '작년 같은 달×최근 증감폭',
+            'seasonal_level': '현재 수준×작년 월별 흐름', 'trend_season': '추세+계절'}
+RANGE_LABEL = '과거 오차 기반 참고 범위'
+NAIVE_MARGIN = 0.95  # the model must be at least 5% better than "last month unchanged" to be called better
+
+
+def nested_backtest(y, models, ctx, last):
+    """Honest out-of-sample test: at every past origin t, choose the model weights AND the
+    range width using only what was known at t, then forecast 1..6 months ahead.
+    Nothing after t is used for selection, so the errors are not flattered by the selection."""
+    rows = []
+    for t in [m for m in sorted(y) if '2025-03' <= m < last]:
+        _, pm = backtest(y, models, ctx, t)
+        w = model_weights(pm)
+        past, _ = backtest(y, models, ctx, t, w)
+        sig = range_sigma(past)
+        for h in range(1, HORIZON + 1):
+            tm = shift(t, h)
+            if tm > last or tm not in y: continue
+            p = ensemble_point(y, t, h, ctx, models, weights=w)
+            if p is None: continue
+            a = y[tm]; s = sig.get(h)
+            rows.append({'t': t, 'h': h, 'pred': p, 'actual': a, 'naive': y.get(t),
+                         'inside': None if s is None else bool(p * (1 - Z80 * s) <= a <= p * (1 + Z80 * s))})
+    return rows
+
+
+def range_sigma(errs):
+    sig = {h: (float(np.sqrt(np.mean(np.square(errs[h])))) if len(errs.get(h, [])) >= 4 else None) for h in range(1, HORIZON + 1)}
+    for h in range(2, HORIZON + 1):  # uncertainty never shrinks with horizon
+        if sig[h - 1] is not None and (sig[h] is None or sig[h] < sig[h - 1]): sig[h] = sig[h - 1]
+    return sig
+
+
+def summarize(rows, digits):
+    def block(rs):
+        if not rs: return None
+        pe = np.array([r['pred'] / r['actual'] - 1 for r in rs]); ae = np.array([r['pred'] - r['actual'] for r in rs])
+        ne = np.array([r['naive'] / r['actual'] - 1 for r in rs if r['naive'] is not None])
+        ins = [r['inside'] for r in rs if r['inside'] is not None]
+        return {'n': len(rs), 'origins': len({r['t'] for r in rs}),
+                'mae': round(float(np.mean(np.abs(ae))), digits + 1), 'rmse': round(float(np.sqrt(np.mean(ae ** 2))), digits + 1),
+                'mape_pct': round(float(np.mean(np.abs(pe))) * 100, 2), 'bias_pct': round(float(np.mean(pe)) * 100, 2),
+                'naive_mape_pct': round(float(np.mean(np.abs(ne))) * 100, 2) if len(ne) else None,
+                'range_coverage_pct': round(float(np.mean(ins)) * 100, 0) if ins else None, 'range_checks': len(ins)}
+    return block(rows), {h: block([r for r in rows if r['h'] == h]) for h in range(1, HORIZON + 1)}
+
+
+def describe(weights, drivers_spec):
+    if not weights: return '단순 방법 평균'
+    parts = []
+    for k, w in sorted(weights.items(), key=lambda kv: -kv[1]):
+        if w <= 0: continue
+        name = MODEL_KO.get(k) or ('요인 회귀(' + k.split(':', 1)[1] + ')')
+        parts.append(f'{name} {round(w * 100)}%')
+    return ', '.join(parts)
+
+
 def main():
     S = load(); ctx = {'series': S}
     now = datetime.now(ZoneInfo('Asia/Seoul'))
     out = {'generated_at_kst': now.strftime('%Y-%m-%d %H:%M KST'), 'horizon_months': HORIZON,
-           'method': '모형 평균(작년 같은 달×최근 추세 / 작년 월별 흐름 / 추세+계절 / 요인 회귀). 범위는 2025~2026년 과거 시점 모의예측 오차로 계산한 80% 구간.',
+           'range_label': RANGE_LABEL,
+           'method': ('단순 방법 평균(작년 같은 달×최근 증감 / 작년 월별 흐름 / 추세+계절 / 지난달 값 유지, 요인 회귀는 후보). '
+                      '검증은 중첩 방식: 2025년 3월 이후 매달, 그때까지 자료만으로 방법을 고르고 범위를 정해 1~6개월 뒤를 맞혀 봄. '
+                      f'범위는 이 검증 오차로 만든 {RANGE_LABEL}이며 80% 포함을 보장하지 않음(실제 포함률을 함께 기록).'),
            'excluded_outliers': sorted(f'{a} {b}' for a, b in EXCLUDE), 'targets': {}}
     for key, spec in TARGETS.items():
         y = S.get(key, {})
         if len(y) < 24: continue
         last = max(y)
         models = BASE_MODELS + ([driver_model(key, spec['drivers'])] if spec['drivers'] else [])
+        # final forecast: weights chosen with all data up to the last month (allowed: no future is used)
         _, per_model = backtest(y, models, ctx, last)
         weights = model_weights(per_model)
-        errs, _ = backtest(y, models, ctx, last, weights)  # note: selection uses the same period (small-sample caveat)
-        sig = {}
-        for h in range(1, HORIZON + 1):
-            e = errs[h]
-            sig[h] = float(np.sqrt(np.mean(np.square(e)))) if len(e) >= 4 else None
-        for h in range(2, HORIZON + 1):  # uncertainty never shrinks with horizon
-            sig[h] = max(x for x in (sig[h], sig[h - 1]) if x is not None) if (sig[h] or sig[h - 1]) else None
-        mape_all = [abs(x) for h in errs for x in errs[h]]
+        # honest evaluation + range width from the nested (out-of-sample) errors
+        nrows = nested_backtest(y, models, ctx, last)
+        errs = {h: [r['pred'] / r['actual'] - 1 for r in nrows if r['h'] == h] for h in range(1, HORIZON + 1)}
+        sig = range_sigma(errs)
+        overall, by_h = summarize(nrows, spec['digits'])
+        beats = bool(overall and overall['naive_mape_pct'] and overall['mape_pct'] <= overall['naive_mape_pct'] * NAIVE_MARGIN)
         rows = []
         for h in range(1, HORIZON + 1):
             p = ensemble_point(y, last, h, ctx, models, weights=weights)
@@ -223,22 +283,36 @@ def main():
             rows.append({'month': shift(last, h), 'point': r(p), 'low': r(p * (1 - Z80 * s)), 'high': r(p * (1 + Z80 * s)),
                          'yoy_pct': round((p / prev - 1) * 100, 1) if prev else None})
         hist = [{'month': m, 'value': y[m]} for m in sorted(y)[-24:]]
+        used = {k: w / sum(weights.values()) for k, w in weights.items() if w > 0} if weights else None
+        dropped = [k for k in (weights or {}) if k.startswith('driver:') and weights[k] <= 0] + \
+                  [m.__name__ for m in models if m.__name__.startswith('driver:') and (not weights or m.__name__ not in weights)]
         out['targets'][key] = {
-            'label': spec['label'], 'unit': spec['unit'], 'based_on': spec['why'], 'last_observed': last,
-            'last_value': y[last], 'forecast': rows, 'history': hist,
-            'backtest_mape_pct': round(float(np.mean(mape_all)) * 100, 1) if mape_all else None,
-            'backtest_points': len(mape_all),
-            'backtest_mae': round(float(np.mean(np.abs(backtest.last_abs))), spec['digits'] + 1) if backtest.last_abs else None,
-            'backtest_rmse': round(float(np.sqrt(np.mean(np.square(backtest.last_abs)))), spec['digits'] + 1) if backtest.last_abs else None,
-            'backtest_note': '같은 기간으로 방법을 고르고 오차를 계산해 실제 오차는 조금 더 클 수 있음 (자료 2024년~)',
-            'backtest_by_model_mape_pct': {k: (round(v, 1) if v is not None else None, n) for k, (v, n) in per_model.items()},
-            'model_weights': {k: round(w / sum(weights.values()), 2) for k, w in weights.items() if w > 0} if weights else None,
+            'label': spec['label'], 'unit': spec['unit'],
+            'based_on': describe(used, spec['drivers']),
+            'candidate_drivers_not_used': sorted(set(dropped)) or None,
+            'last_observed': last, 'last_value': y[last], 'forecast': rows, 'history': hist,
+            'range_label': RANGE_LABEL,
+            # headline accuracy = nested (out-of-sample) errors pooled over 1..6 months
+            'backtest_mape_pct': round(overall['mape_pct'], 1) if overall else None,
+            'backtest_points': overall['n'] if overall else 0,
+            'backtest_mae': overall['mae'] if overall else None,
+            'backtest_rmse': overall['rmse'] if overall else None,
+            'naive_mape_pct': round(overall['naive_mape_pct'], 1) if overall and overall['naive_mape_pct'] is not None else None,
+            'beats_naive': beats,
+            'range_coverage_pct': overall['range_coverage_pct'] if overall else None,
+            'range_checks': overall['range_checks'] if overall else 0,
+            'backtest_by_horizon': by_h,
+            'backtest_note': ('중첩 검증(그때까지 자료만으로 방법 선택·범위 결정). 연속된 달의 예측은 오차가 서로 겹쳐 '
+                              f'실제 독립 표본은 {overall["origins"] if overall else 0}개 시점 수준으로 적음. 자료 2024년~.'),
+            'selection_mape_pct_by_model': {k: (round(v, 1) if v is not None else None, n) for k, (v, n) in per_model.items()},
+            'model_weights': {k: round(w, 2) for k, w in used.items()} if used else None,
             'range_pct_by_horizon': {h: round(Z80 * sig[h] * 100, 1) if sig[h] else None for h in sig}}
     (ROOT / 'forecast_data.json').write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding='utf-8')
     for k, v in out['targets'].items():
         f = v['forecast']
-        print(f"FORECAST {k:15s} last {v['last_observed']}={v['last_value']:.1f} | mape {v['backtest_mape_pct']}% n={v['backtest_points']} | "
-              + ' '.join(f"{r['month'][2:]}:{r['point']}" for r in f), '|', v['backtest_by_model_mape_pct'])
+        print(f"FORECAST {k:15s} last {v['last_observed']}={v['last_value']:.1f} | nested mape {v['backtest_mape_pct']}% "
+              f"(naive {v['naive_mape_pct']}%, beats={v['beats_naive']}) coverage {v['range_coverage_pct']}%/{v['range_checks']} | "
+              + ' '.join(f"{r['month'][2:]}:{r['point']}" for r in f), '|', v['based_on'])
 
 
 if __name__ == '__main__':

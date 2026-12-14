@@ -1,7 +1,8 @@
 {
- "generated_at_kst": "2026-12-14 15:15 KST",
+ "generated_at_kst": "2026-12-14 16:01 KST",
  "horizon_months": 6,
- "method": "모형 평균(작년 같은 달×최근 추세 / 작년 월별 흐름 / 추세+계절 / 요인 회귀). 범위는 2025~2026년 과거 시점 모의예측 오차로 계산한 80% 구간.",
+ "range_label": "과거 오차 기반 참고 범위",
+ "method": "단순 방법 평균(작년 같은 달×최근 증감 / 작년 월별 흐름 / 추세+계절 / 지난달 값 유지, 요인 회귀는 후보). 검증은 중첩 방식: 2025년 3월 이후 매달, 그때까지 자료만으로 방법을 고르고 범위를 정해 1~6개월 뒤를 맞혀 봄. 범위는 이 검증 오차로 만든 과거 오차 기반 참고 범위이며 80% 포함을 보장하지 않음(실제 포함률을 함께 기록).",
  "excluded_outliers": [
   "inventory 2025-10"
  ],
@@ -9,50 +10,53 @@
   "steer_price": {
    "label": "한우 거세우 경락가격",
    "unit": "원/kg",
-   "based_on": "거세우 판정두수(출하 물량) 증감과 작년 같은 달 가격 흐름",
+   "based_on": "현재 수준×작년 월별 흐름 55%, 작년 같은 달×최근 증감폭 45%",
+   "candidate_drivers_not_used": [
+    "driver:graded_steer@-0"
+   ],
    "last_observed": "2026-11",
    "last_value": 23941.0,
    "forecast": [
     {
      "month": "2026-12",
      "point": 24690,
-     "low": 23778,
-     "high": 25602,
+     "low": 23809,
+     "high": 25571,
      "yoy_pct": 15.9
     },
     {
      "month": "2027-01",
      "point": 25458,
-     "low": 24240,
-     "high": 26675,
+     "low": 24244,
+     "high": 26671,
      "yoy_pct": 15.9
     },
     {
      "month": "2027-02",
      "point": 25351,
-     "low": 24009,
-     "high": 26693,
+     "low": 23945,
+     "high": 26757,
      "yoy_pct": 15.9
     },
     {
      "month": "2027-03",
      "point": 25004,
-     "low": 23486,
-     "high": 26522,
+     "low": 23329,
+     "high": 26680,
      "yoy_pct": 15.9
     },
     {
      "month": "2027-04",
      "point": 24614,
-     "low": 23006,
-     "high": 26221,
+     "low": 22726,
+     "high": 26501,
      "yoy_pct": 15.9
     },
     {
      "month": "2027-05",
      "point": 25335,
-     "low": 23561,
-     "high": 27108,
+     "low": 23193,
+     "high": 27476,
      "yoy_pct": 15.9
     }
    ],
@@ -154,12 +158,85 @@
      "value": 23941.0
     }
    ],
-   "backtest_mape_pct": 3.7,
+   "range_label": "과거 오차 기반 참고 범위",
+   "backtest_mape_pct": 4.1,
    "backtest_points": 105,
-   "backtest_mae": 798.0,
-   "backtest_rmse": 939.8,
-   "backtest_note": "같은 기간으로 방법을 고르고 오차를 계산해 실제 오차는 조금 더 클 수 있음 (자료 2024년~)",
-   "backtest_by_model_mape_pct": {
+   "backtest_mae": 891.9,
+   "backtest_rmse": 1045.1,
+   "naive_mape_pct": 5.9,
+   "beats_naive": true,
+   "range_coverage_pct": 85.0,
+   "range_checks": 81,
+   "backtest_by_horizon": {
+    "1": {
+     "n": 20,
+     "origins": 20,
+     "mae": 547.3,
+     "rmse": 606.1,
+     "mape_pct": 2.53,
+     "bias_pct": -0.96,
+     "naive_mape_pct": 2.58,
+     "range_coverage_pct": 75.0,
+     "range_checks": 16
+    },
+    "2": {
+     "n": 19,
+     "origins": 19,
+     "mae": 678.5,
+     "rmse": 799.8,
+     "mape_pct": 3.15,
+     "bias_pct": -1.63,
+     "naive_mape_pct": 4.2,
+     "range_coverage_pct": 73.0,
+     "range_checks": 15
+    },
+    "3": {
+     "n": 18,
+     "origins": 18,
+     "mae": 812.8,
+     "rmse": 920.8,
+     "mape_pct": 3.77,
+     "bias_pct": -2.47,
+     "naive_mape_pct": 5.42,
+     "range_coverage_pct": 93.0,
+     "range_checks": 14
+    },
+    "4": {
+     "n": 17,
+     "origins": 17,
+     "mae": 992.1,
+     "rmse": 1125.3,
+     "mape_pct": 4.57,
+     "bias_pct": -3.19,
+     "naive_mape_pct": 6.78,
+     "range_coverage_pct": 100.0,
+     "range_checks": 13
+    },
+    "5": {
+     "n": 16,
+     "origins": 16,
+     "mae": 1201.8,
+     "rmse": 1303.6,
+     "mape_pct": 5.47,
+     "bias_pct": -3.97,
+     "naive_mape_pct": 8.21,
+     "range_coverage_pct": 92.0,
+     "range_checks": 12
+    },
+    "6": {
+     "n": 15,
+     "origins": 15,
+     "mae": 1272.1,
+     "rmse": 1442.5,
+     "mape_pct": 5.78,
+     "bias_pct": -4.86,
+     "naive_mape_pct": 9.49,
+     "range_coverage_pct": 82.0,
+     "range_checks": 11
+    }
+   },
+   "backtest_note": "중첩 검증(그때까지 자료만으로 방법 선택·범위 결정). 연속된 달의 예측은 오차가 서로 겹쳐 실제 독립 표본은 20개 시점 수준으로 적음. 자료 2024년~.",
+   "selection_mape_pct_by_model": {
     "naive_last": [
      5.9,
      105
@@ -186,61 +263,64 @@
     "seasonal_level": 0.55
    },
    "range_pct_by_horizon": {
-    "1": 3.7,
+    "1": 3.6,
     "2": 4.8,
-    "3": 5.3,
-    "4": 6.1,
-    "5": 6.5,
-    "6": 7.0
+    "3": 5.5,
+    "4": 6.7,
+    "5": 7.7,
+    "6": 8.5
    }
   },
   "calf_male": {
    "label": "수송아지 가격 (6~7개월령)",
    "unit": "천원/마리",
-   "based_on": "한 달 전 거세우 경락가격, 17개월 전 정액 판매량(송아지 공급)",
+   "based_on": "현재 수준×작년 월별 흐름 38%, 추세+계절 34%, 작년 같은 달×최근 증감폭 28%",
+   "candidate_drivers_not_used": [
+    "driver:steer_price@-1,semen@-17"
+   ],
    "last_observed": "2026-11",
    "last_value": 5171.0,
    "forecast": [
     {
      "month": "2026-12",
      "point": 5255,
-     "low": 5042,
-     "high": 5468,
+     "low": 5028,
+     "high": 5483,
      "yoy_pct": 16.1
     },
     {
      "month": "2027-01",
      "point": 5367,
-     "low": 5074,
-     "high": 5661,
+     "low": 5038,
+     "high": 5696,
      "yoy_pct": 16.6
     },
     {
      "month": "2027-02",
      "point": 5450,
-     "low": 5085,
-     "high": 5815,
+     "low": 5025,
+     "high": 5875,
      "yoy_pct": 15.8
     },
     {
      "month": "2027-03",
      "point": 5419,
-     "low": 4984,
-     "high": 5853,
+     "low": 4906,
+     "high": 5931,
      "yoy_pct": 16.1
     },
     {
      "month": "2027-04",
      "point": 5469,
-     "low": 4988,
-     "high": 5950,
+     "low": 4881,
+     "high": 6057,
      "yoy_pct": 16.0
     },
     {
      "month": "2027-05",
      "point": 5571,
-     "low": 5043,
-     "high": 6099,
+     "low": 4916,
+     "high": 6226,
      "yoy_pct": 16.0
     }
    ],
@@ -342,12 +422,85 @@
      "value": 5171.0
     }
    ],
-   "backtest_mape_pct": 4.4,
+   "range_label": "과거 오차 기반 참고 범위",
+   "backtest_mape_pct": 5.6,
    "backtest_points": 105,
-   "backtest_mae": 205.1,
-   "backtest_rmse": 254.7,
-   "backtest_note": "같은 기간으로 방법을 고르고 오차를 계산해 실제 오차는 조금 더 클 수 있음 (자료 2024년~)",
-   "backtest_by_model_mape_pct": {
+   "backtest_mae": 265.5,
+   "backtest_rmse": 311.3,
+   "naive_mape_pct": 6.9,
+   "beats_naive": true,
+   "range_coverage_pct": 93.0,
+   "range_checks": 81,
+   "backtest_by_horizon": {
+    "1": {
+     "n": 20,
+     "origins": 20,
+     "mae": 137.4,
+     "rmse": 155.1,
+     "mape_pct": 2.99,
+     "bias_pct": -0.81,
+     "naive_mape_pct": 3.02,
+     "range_coverage_pct": 88.0,
+     "range_checks": 16
+    },
+    "2": {
+     "n": 19,
+     "origins": 19,
+     "mae": 196.2,
+     "rmse": 216.7,
+     "mape_pct": 4.26,
+     "bias_pct": -1.49,
+     "naive_mape_pct": 5.13,
+     "range_coverage_pct": 93.0,
+     "range_checks": 15
+    },
+    "3": {
+     "n": 18,
+     "origins": 18,
+     "mae": 247.1,
+     "rmse": 279.3,
+     "mape_pct": 5.3,
+     "bias_pct": -1.95,
+     "naive_mape_pct": 6.4,
+     "range_coverage_pct": 100.0,
+     "range_checks": 14
+    },
+    "4": {
+     "n": 17,
+     "origins": 17,
+     "mae": 307.3,
+     "rmse": 342.4,
+     "mape_pct": 6.52,
+     "bias_pct": -2.61,
+     "naive_mape_pct": 7.95,
+     "range_coverage_pct": 100.0,
+     "range_checks": 13
+    },
+    "5": {
+     "n": 16,
+     "origins": 16,
+     "mae": 358.3,
+     "rmse": 396.7,
+     "mape_pct": 7.5,
+     "bias_pct": -3.19,
+     "naive_mape_pct": 9.4,
+     "range_coverage_pct": 92.0,
+     "range_checks": 12
+    },
+    "6": {
+     "n": 15,
+     "origins": 15,
+     "mae": 399.7,
+     "rmse": 438.9,
+     "mape_pct": 8.28,
+     "bias_pct": -3.91,
+     "naive_mape_pct": 10.84,
+     "range_coverage_pct": 82.0,
+     "range_checks": 11
+    }
+   },
+   "backtest_note": "중첩 검증(그때까지 자료만으로 방법 선택·범위 결정). 연속된 달의 예측은 오차가 서로 겹쳐 실제 독립 표본은 20개 시점 수준으로 적음. 자료 2024년~.",
+   "selection_mape_pct_by_model": {
     "naive_last": [
      6.9,
      105
@@ -375,61 +528,64 @@
     "trend_season": 0.34
    },
    "range_pct_by_horizon": {
-    "1": 4.0,
-    "2": 5.5,
-    "3": 6.7,
-    "4": 8.0,
-    "5": 8.8,
-    "6": 9.5
+    "1": 4.3,
+    "2": 6.1,
+    "3": 7.8,
+    "4": 9.5,
+    "5": 10.7,
+    "6": 11.8
    }
   },
   "calf_female": {
    "label": "암송아지 가격 (6~7개월령)",
    "unit": "천원/마리",
-   "based_on": "한 달 전 거세우 경락가격, 17개월 전 정액 판매량(송아지 공급)",
+   "based_on": "추세+계절 100%",
+   "candidate_drivers_not_used": [
+    "driver:steer_price@-1,semen@-17"
+   ],
    "last_observed": "2026-11",
    "last_value": 3660.0,
    "forecast": [
     {
      "month": "2026-12",
      "point": 3940,
-     "low": 3751,
-     "high": 4129,
+     "low": 3704,
+     "high": 4176,
      "yoy_pct": 12.0
     },
     {
      "month": "2027-01",
      "point": 4083,
-     "low": 3871,
-     "high": 4294,
+     "low": 3763,
+     "high": 4402,
      "yoy_pct": 17.9
     },
     {
      "month": "2027-02",
      "point": 4128,
-     "low": 3914,
-     "high": 4341,
+     "low": 3754,
+     "high": 4502,
      "yoy_pct": 15.6
     },
     {
      "month": "2027-03",
      "point": 4156,
-     "low": 3941,
-     "high": 4371,
+     "low": 3696,
+     "high": 4616,
      "yoy_pct": 15.8
     },
     {
      "month": "2027-04",
      "point": 4081,
-     "low": 3869,
-     "high": 4292,
+     "low": 3519,
+     "high": 4642,
      "yoy_pct": 16.4
     },
     {
      "month": "2027-05",
      "point": 4121,
-     "low": 3907,
-     "high": 4334,
+     "low": 3500,
+     "high": 4741,
      "yoy_pct": 18.0
     }
    ],
@@ -531,12 +687,85 @@
      "value": 3660.0
     }
    ],
-   "backtest_mape_pct": 3.5,
-   "backtest_points": 51,
-   "backtest_mae": 126.6,
-   "backtest_rmse": 141.0,
-   "backtest_note": "같은 기간으로 방법을 고르고 오차를 계산해 실제 오차는 조금 더 클 수 있음 (자료 2024년~)",
-   "backtest_by_model_mape_pct": {
+   "range_label": "과거 오차 기반 참고 범위",
+   "backtest_mape_pct": 6.7,
+   "backtest_points": 105,
+   "backtest_mae": 232.3,
+   "backtest_rmse": 288.3,
+   "naive_mape_pct": 6.9,
+   "beats_naive": false,
+   "range_coverage_pct": 83.0,
+   "range_checks": 81,
+   "backtest_by_horizon": {
+    "1": {
+     "n": 20,
+     "origins": 20,
+     "mae": 123.3,
+     "rmse": 156.7,
+     "mape_pct": 3.68,
+     "bias_pct": -0.62,
+     "naive_mape_pct": 3.33,
+     "range_coverage_pct": 69.0,
+     "range_checks": 16
+    },
+    "2": {
+     "n": 19,
+     "origins": 19,
+     "mae": 173.6,
+     "rmse": 202.5,
+     "mape_pct": 5.18,
+     "bias_pct": -1.35,
+     "naive_mape_pct": 5.39,
+     "range_coverage_pct": 93.0,
+     "range_checks": 15
+    },
+    "3": {
+     "n": 18,
+     "origins": 18,
+     "mae": 206.0,
+     "rmse": 238.6,
+     "mape_pct": 6.06,
+     "bias_pct": -1.56,
+     "naive_mape_pct": 6.22,
+     "range_coverage_pct": 86.0,
+     "range_checks": 14
+    },
+    "4": {
+     "n": 17,
+     "origins": 17,
+     "mae": 261.1,
+     "rmse": 296.0,
+     "mape_pct": 7.56,
+     "bias_pct": -1.9,
+     "naive_mape_pct": 7.76,
+     "range_coverage_pct": 85.0,
+     "range_checks": 13
+    },
+    "5": {
+     "n": 16,
+     "origins": 16,
+     "mae": 323.3,
+     "rmse": 378.3,
+     "mape_pct": 9.2,
+     "bias_pct": -2.1,
+     "naive_mape_pct": 9.31,
+     "range_coverage_pct": 83.0,
+     "range_checks": 12
+    },
+    "6": {
+     "n": 15,
+     "origins": 15,
+     "mae": 353.9,
+     "rmse": 420.5,
+     "mape_pct": 9.9,
+     "bias_pct": -2.18,
+     "naive_mape_pct": 10.77,
+     "range_coverage_pct": 82.0,
+     "range_checks": 11
+    }
+   },
+   "backtest_note": "중첩 검증(그때까지 자료만으로 방법 선택·범위 결정). 연속된 달의 예측은 오차가 서로 겹쳐 실제 독립 표본은 20개 시점 수준으로 적음. 자료 2024년~.",
+   "selection_mape_pct_by_model": {
     "naive_last": [
      6.9,
      105
@@ -562,61 +791,62 @@
     "trend_season": 1.0
    },
    "range_pct_by_horizon": {
-    "1": 4.8,
-    "2": 5.2,
-    "3": 5.2,
-    "4": 5.2,
-    "5": 5.2,
-    "6": 5.2
+    "1": 6.0,
+    "2": 7.8,
+    "3": 9.1,
+    "4": 11.1,
+    "5": 13.8,
+    "6": 15.1
    }
   },
   "graded_total": {
    "label": "한우 판정두수 (암·수·거세)",
    "unit": "두",
-   "based_on": "작년 같은 달 출하 물량과 최근 감소 추세(명절 출하 시기 포함)",
+   "based_on": "추세+계절 100%",
+   "candidate_drivers_not_used": null,
    "last_observed": "2026-11",
    "last_value": 58506.0,
    "forecast": [
     {
      "month": "2026-12",
      "point": 81961,
-     "low": 73835,
-     "high": 90088,
+     "low": 52570,
+     "high": 111352,
      "yoy_pct": -0.9
     },
     {
      "month": "2027-01",
      "point": 104759,
-     "low": 93906,
-     "high": 115613,
+     "low": 67193,
+     "high": 142326,
      "yoy_pct": -4.2
     },
     {
      "month": "2027-02",
      "point": 50942,
-     "low": 45505,
-     "high": 56379,
+     "low": 32674,
+     "high": 69210,
      "yoy_pct": -11.6
     },
     {
      "month": "2027-03",
      "point": 57710,
-     "low": 51032,
-     "high": 64388,
+     "low": 37015,
+     "high": 78405,
      "yoy_pct": -12.3
     },
     {
      "month": "2027-04",
      "point": 70347,
-     "low": 61639,
-     "high": 79054,
+     "low": 45121,
+     "high": 95573,
      "yoy_pct": -7.6
     },
     {
      "month": "2027-05",
      "point": 61878,
-     "low": 54219,
-     "high": 69537,
+     "low": 39689,
+     "high": 84067,
      "yoy_pct": -0.7
     }
    ],
@@ -718,12 +948,85 @@
      "value": 58506.0
     }
    ],
-   "backtest_mape_pct": 7.0,
-   "backtest_points": 51,
-   "backtest_mae": 4791.5,
-   "backtest_rmse": 5987.7,
-   "backtest_note": "같은 기간으로 방법을 고르고 오차를 계산해 실제 오차는 조금 더 클 수 있음 (자료 2024년~)",
-   "backtest_by_model_mape_pct": {
+   "range_label": "과거 오차 기반 참고 범위",
+   "backtest_mape_pct": 16.2,
+   "backtest_points": 105,
+   "backtest_mae": 13094.0,
+   "backtest_rmse": 19701.2,
+   "naive_mape_pct": 25.6,
+   "beats_naive": true,
+   "range_coverage_pct": 88.0,
+   "range_checks": 81,
+   "backtest_by_horizon": {
+    "1": {
+     "n": 20,
+     "origins": 20,
+     "mae": 13835.9,
+     "rmse": 21544.9,
+     "mape_pct": 17.72,
+     "bias_pct": 4.69,
+     "naive_mape_pct": 26.02,
+     "range_coverage_pct": 81.0,
+     "range_checks": 16
+    },
+    "2": {
+     "n": 19,
+     "origins": 19,
+     "mae": 11647.8,
+     "rmse": 17373.0,
+     "mape_pct": 14.6,
+     "bias_pct": 4.63,
+     "naive_mape_pct": 30.79,
+     "range_coverage_pct": 87.0,
+     "range_checks": 15
+    },
+    "3": {
+     "n": 18,
+     "origins": 18,
+     "mae": 13195.8,
+     "rmse": 20149.9,
+     "mape_pct": 15.5,
+     "bias_pct": 5.0,
+     "naive_mape_pct": 22.27,
+     "range_coverage_pct": 86.0,
+     "range_checks": 14
+    },
+    "4": {
+     "n": 17,
+     "origins": 17,
+     "mae": 12904.4,
+     "rmse": 19143.2,
+     "mape_pct": 15.16,
+     "bias_pct": 4.88,
+     "naive_mape_pct": 17.51,
+     "range_coverage_pct": 100.0,
+     "range_checks": 13
+    },
+    "5": {
+     "n": 16,
+     "origins": 16,
+     "mae": 13357.3,
+     "rmse": 18783.7,
+     "mape_pct": 17.09,
+     "bias_pct": 6.72,
+     "naive_mape_pct": 25.63,
+     "range_coverage_pct": 83.0,
+     "range_checks": 12
+    },
+    "6": {
+     "n": 15,
+     "origins": 15,
+     "mae": 13748.8,
+     "rmse": 20901.1,
+     "mape_pct": 16.96,
+     "bias_pct": 6.12,
+     "naive_mape_pct": 31.22,
+     "range_coverage_pct": 91.0,
+     "range_checks": 11
+    }
+   },
+   "backtest_note": "중첩 검증(그때까지 자료만으로 방법 선택·범위 결정). 연속된 달의 예측은 오차가 서로 겹쳐 실제 독립 표본은 20개 시점 수준으로 적음. 자료 2024년~.",
+   "selection_mape_pct_by_model": {
     "naive_last": [
      25.5,
      105
@@ -745,61 +1048,62 @@
     "trend_season": 1.0
    },
    "range_pct_by_horizon": {
-    "1": 9.9,
-    "2": 10.4,
-    "3": 10.7,
-    "4": 11.6,
-    "5": 12.4,
-    "6": 12.4
+    "1": 35.9,
+    "2": 35.9,
+    "3": 35.9,
+    "4": 35.9,
+    "5": 35.9,
+    "6": 35.9
    }
   },
   "inventory": {
    "label": "한우 사육두수 (이력제)",
    "unit": "두",
-   "based_on": "작년 같은 달 사육두수와 최근 증감 추세",
+   "based_on": "현재 수준×작년 월별 흐름 52%, 작년 같은 달×최근 증감폭 48%",
+   "candidate_drivers_not_used": null,
    "last_observed": "2026-11",
    "last_value": 3121039.0,
    "forecast": [
     {
      "month": "2026-12",
      "point": 3089259,
-     "low": 3069967,
-     "high": 3108551,
+     "low": 3069434,
+     "high": 3109084,
      "yoy_pct": -2.4
     },
     {
      "month": "2027-01",
      "point": 3025805,
-     "low": 3006909,
-     "high": 3044700,
+     "low": 3002945,
+     "high": 3048664,
      "yoy_pct": -2.4
     },
     {
      "month": "2027-02",
      "point": 3007625,
-     "low": 2984856,
-     "high": 3030394,
+     "low": 2977208,
+     "high": 3038041,
      "yoy_pct": -2.4
     },
     {
      "month": "2027-03",
      "point": 3024424,
-     "low": 2999249,
-     "high": 3049599,
+     "low": 2988634,
+     "high": 3060215,
      "yoy_pct": -2.4
     },
     {
      "month": "2027-04",
      "point": 3052546,
-     "low": 3024365,
-     "high": 3080727,
+     "low": 3008396,
+     "high": 3096696,
      "yoy_pct": -2.4
     },
     {
      "month": "2027-05",
      "point": 3078527,
-     "low": 3045106,
-     "high": 3111948,
+     "low": 3028604,
+     "high": 3128450,
      "yoy_pct": -2.4
     }
    ],
@@ -901,12 +1205,85 @@
      "value": 3121039.0
     }
    ],
-   "backtest_mape_pct": 0.5,
+   "range_label": "과거 오차 기반 참고 범위",
+   "backtest_mape_pct": 0.7,
    "backtest_points": 87,
-   "backtest_mae": 16616.8,
-   "backtest_rmse": 19826.7,
-   "backtest_note": "같은 기간으로 방법을 고르고 오차를 계산해 실제 오차는 조금 더 클 수 있음 (자료 2024년~)",
-   "backtest_by_model_mape_pct": {
+   "backtest_mae": 23077.5,
+   "backtest_rmse": 27647.7,
+   "naive_mape_pct": 1.9,
+   "beats_naive": true,
+   "range_coverage_pct": 56.0,
+   "range_checks": 66,
+   "backtest_by_horizon": {
+    "1": {
+     "n": 17,
+     "origins": 17,
+     "mae": 11741.7,
+     "rmse": 15926.2,
+     "mape_pct": 0.37,
+     "bias_pct": -0.1,
+     "naive_mape_pct": 0.82,
+     "range_coverage_pct": 69.0,
+     "range_checks": 13
+    },
+    "2": {
+     "n": 16,
+     "origins": 16,
+     "mae": 15960.1,
+     "rmse": 18621.9,
+     "mape_pct": 0.5,
+     "bias_pct": -0.15,
+     "naive_mape_pct": 1.33,
+     "range_coverage_pct": 75.0,
+     "range_checks": 12
+    },
+    "3": {
+     "n": 15,
+     "origins": 15,
+     "mae": 22915.1,
+     "rmse": 24992.9,
+     "mape_pct": 0.72,
+     "bias_pct": -0.2,
+     "naive_mape_pct": 1.9,
+     "range_coverage_pct": 55.0,
+     "range_checks": 11
+    },
+    "4": {
+     "n": 14,
+     "origins": 14,
+     "mae": 27367.0,
+     "rmse": 29324.0,
+     "mape_pct": 0.86,
+     "bias_pct": -0.2,
+     "naive_mape_pct": 2.35,
+     "range_coverage_pct": 36.0,
+     "range_checks": 11
+    },
+    "5": {
+     "n": 13,
+     "origins": 13,
+     "mae": 31647.9,
+     "rmse": 35573.4,
+     "mape_pct": 1.0,
+     "bias_pct": -0.13,
+     "naive_mape_pct": 2.63,
+     "range_coverage_pct": 40.0,
+     "range_checks": 10
+    },
+    "6": {
+     "n": 12,
+     "origins": 12,
+     "mae": 34540.4,
+     "rmse": 39562.8,
+     "mape_pct": 1.1,
+     "bias_pct": 0.06,
+     "naive_mape_pct": 2.85,
+     "range_coverage_pct": 56.0,
+     "range_checks": 9
+    }
+   },
+   "backtest_note": "중첩 검증(그때까지 자료만으로 방법 선택·범위 결정). 연속된 달의 예측은 오차가 서로 겹쳐 실제 독립 표본은 19개 시점 수준으로 적음. 자료 2024년~.",
+   "selection_mape_pct_by_model": {
     "naive_last": [
      1.8,
      93
@@ -930,17 +1307,18 @@
    },
    "range_pct_by_horizon": {
     "1": 0.6,
-    "2": 0.6,
-    "3": 0.8,
-    "4": 0.8,
-    "5": 0.9,
-    "6": 1.1
+    "2": 0.8,
+    "3": 1.0,
+    "4": 1.2,
+    "5": 1.4,
+    "6": 1.6
    }
   },
   "rate_1pp_steer": {
    "label": "거세우 1++ 출현율",
    "unit": "%",
-   "based_on": "2024년부터 이어진 상승 추세와 계절 패턴",
+   "based_on": "작년 같은 달×최근 증감폭 37%, 지난달 값 유지 36%, 현재 수준×작년 월별 흐름 27%",
+   "candidate_drivers_not_used": null,
    "last_observed": "2026-11",
    "last_value": 48.2,
    "forecast": [
@@ -954,36 +1332,36 @@
     {
      "month": "2027-01",
      "point": 49.9,
-     "low": 47.5,
-     "high": 52.3,
+     "low": 47.3,
+     "high": 52.5,
      "yoy_pct": 10.6
     },
     {
      "month": "2027-02",
      "point": 49.5,
-     "low": 47.0,
-     "high": 51.9,
+     "low": 46.7,
+     "high": 52.2,
      "yoy_pct": 11.1
     },
     {
      "month": "2027-03",
      "point": 49.1,
-     "low": 46.4,
-     "high": 51.8,
+     "low": 46.0,
+     "high": 52.1,
      "yoy_pct": 11.6
     },
     {
      "month": "2027-04",
      "point": 49.2,
-     "low": 46.2,
-     "high": 52.1,
+     "low": 45.8,
+     "high": 52.6,
      "yoy_pct": 11.5
     },
     {
      "month": "2027-05",
      "point": 50.9,
-     "low": 47.6,
-     "high": 54.2,
+     "low": 47.0,
+     "high": 54.8,
      "yoy_pct": 9.5
     }
    ],
@@ -1085,12 +1463,85 @@
      "value": 48.2
     }
    ],
-   "backtest_mape_pct": 3.3,
+   "range_label": "과거 오차 기반 참고 범위",
+   "backtest_mape_pct": 3.7,
    "backtest_points": 105,
-   "backtest_mae": 1.48,
-   "backtest_rmse": 1.83,
-   "backtest_note": "같은 기간으로 방법을 고르고 오차를 계산해 실제 오차는 조금 더 클 수 있음 (자료 2024년~)",
-   "backtest_by_model_mape_pct": {
+   "backtest_mae": 1.66,
+   "backtest_rmse": 2.06,
+   "naive_mape_pct": 3.6,
+   "beats_naive": false,
+   "range_coverage_pct": 79.0,
+   "range_checks": 81,
+   "backtest_by_horizon": {
+    "1": {
+     "n": 20,
+     "origins": 20,
+     "mae": 1.06,
+     "rmse": 1.32,
+     "mape_pct": 2.42,
+     "bias_pct": -0.9,
+     "naive_mape_pct": 2.01,
+     "range_coverage_pct": 81.0,
+     "range_checks": 16
+    },
+    "2": {
+     "n": 19,
+     "origins": 19,
+     "mae": 1.39,
+     "rmse": 1.77,
+     "mape_pct": 3.16,
+     "bias_pct": -1.7,
+     "naive_mape_pct": 2.8,
+     "range_coverage_pct": 80.0,
+     "range_checks": 15
+    },
+    "3": {
+     "n": 18,
+     "origins": 18,
+     "mae": 1.57,
+     "rmse": 1.89,
+     "mape_pct": 3.54,
+     "bias_pct": -2.54,
+     "naive_mape_pct": 3.21,
+     "range_coverage_pct": 86.0,
+     "range_checks": 14
+    },
+    "4": {
+     "n": 17,
+     "origins": 17,
+     "mae": 1.89,
+     "rmse": 2.16,
+     "mape_pct": 4.22,
+     "bias_pct": -3.21,
+     "naive_mape_pct": 3.99,
+     "range_coverage_pct": 77.0,
+     "range_checks": 13
+    },
+    "5": {
+     "n": 16,
+     "origins": 16,
+     "mae": 2.07,
+     "rmse": 2.44,
+     "mape_pct": 4.59,
+     "bias_pct": -3.75,
+     "naive_mape_pct": 4.68,
+     "range_coverage_pct": 75.0,
+     "range_checks": 12
+    },
+    "6": {
+     "n": 15,
+     "origins": 15,
+     "mae": 2.23,
+     "rmse": 2.72,
+     "mape_pct": 4.87,
+     "bias_pct": -4.5,
+     "naive_mape_pct": 5.82,
+     "range_coverage_pct": 73.0,
+     "range_checks": 11
+    }
+   },
+   "backtest_note": "중첩 검증(그때까지 자료만으로 방법 선택·범위 결정). 연속된 달의 예측은 오차가 서로 겹쳐 실제 독립 표본은 20개 시점 수준으로 적음. 자료 2024년~.",
+   "selection_mape_pct_by_model": {
     "naive_last": [
      3.6,
      105
@@ -1114,18 +1565,19 @@
     "seasonal_level": 0.27
    },
    "range_pct_by_horizon": {
-    "1": 4.0,
-    "2": 4.9,
-    "3": 4.9,
-    "4": 5.6,
-    "5": 6.0,
-    "6": 6.4
+    "1": 3.9,
+    "2": 5.2,
+    "3": 5.5,
+    "4": 6.2,
+    "5": 6.9,
+    "6": 7.6
    }
   },
   "weight_steer": {
    "label": "거세우 평균 도체중",
    "unit": "kg",
-   "based_on": "2024년부터 이어진 증가 추세와 계절 패턴",
+   "based_on": "현재 수준×작년 월별 흐름 36%, 작년 같은 달×최근 증감폭 35%, 지난달 값 유지 29%",
+   "candidate_drivers_not_used": null,
    "last_observed": "2026-11",
    "last_value": 488.0,
    "forecast": [
@@ -1161,7 +1613,7 @@
      "month": "2027-04",
      "point": 493,
      "low": 490,
-     "high": 497,
+     "high": 496,
      "yoy_pct": 1.2
     },
     {
@@ -1270,12 +1722,85 @@
      "value": 488.0
     }
    ],
+   "range_label": "과거 오차 기반 참고 범위",
    "backtest_mape_pct": 0.4,
-   "backtest_points": 83,
-   "backtest_mae": 1.9,
+   "backtest_points": 81,
+   "backtest_mae": 1.8,
    "backtest_rmse": 2.3,
-   "backtest_note": "같은 기간으로 방법을 고르고 오차를 계산해 실제 오차는 조금 더 클 수 있음 (자료 2024년~)",
-   "backtest_by_model_mape_pct": {
+   "naive_mape_pct": 0.6,
+   "beats_naive": true,
+   "range_coverage_pct": 92.0,
+   "range_checks": 65,
+   "backtest_by_horizon": {
+    "1": {
+     "n": 17,
+     "origins": 17,
+     "mae": 1.4,
+     "rmse": 1.9,
+     "mape_pct": 0.29,
+     "bias_pct": -0.08,
+     "naive_mape_pct": 0.33,
+     "range_coverage_pct": 92.0,
+     "range_checks": 13
+    },
+    "2": {
+     "n": 14,
+     "origins": 14,
+     "mae": 1.7,
+     "rmse": 2.0,
+     "mape_pct": 0.35,
+     "bias_pct": -0.1,
+     "naive_mape_pct": 0.52,
+     "range_coverage_pct": 100.0,
+     "range_checks": 11
+    },
+    "3": {
+     "n": 13,
+     "origins": 13,
+     "mae": 1.9,
+     "rmse": 2.3,
+     "mape_pct": 0.4,
+     "bias_pct": -0.15,
+     "naive_mape_pct": 0.6,
+     "range_coverage_pct": 91.0,
+     "range_checks": 11
+    },
+    "4": {
+     "n": 13,
+     "origins": 13,
+     "mae": 2.1,
+     "rmse": 2.5,
+     "mape_pct": 0.44,
+     "bias_pct": -0.19,
+     "naive_mape_pct": 0.57,
+     "range_coverage_pct": 91.0,
+     "range_checks": 11
+    },
+    "5": {
+     "n": 12,
+     "origins": 12,
+     "mae": 1.9,
+     "rmse": 2.3,
+     "mape_pct": 0.38,
+     "bias_pct": -0.15,
+     "naive_mape_pct": 0.58,
+     "range_coverage_pct": 90.0,
+     "range_checks": 10
+    },
+    "6": {
+     "n": 12,
+     "origins": 12,
+     "mae": 2.2,
+     "rmse": 2.9,
+     "mape_pct": 0.46,
+     "bias_pct": -0.29,
+     "naive_mape_pct": 0.77,
+     "range_coverage_pct": 89.0,
+     "range_checks": 9
+    }
+   },
+   "backtest_note": "중첩 검증(그때까지 자료만으로 방법 선택·범위 결정). 연속된 달의 예측은 오차가 서로 겹쳐 실제 독립 표본은 18개 시점 수준으로 적음. 자료 2024년~.",
+   "selection_mape_pct_by_model": {
     "naive_last": [
      0.5,
      83
@@ -1304,7 +1829,7 @@
     "3": 0.6,
     "4": 0.7,
     "5": 0.7,
-    "6": 0.7
+    "6": 0.8
    }
   }
  }

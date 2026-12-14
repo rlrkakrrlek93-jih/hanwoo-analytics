@@ -43,9 +43,11 @@ class TestHistoricalPrice(unittest.TestCase):
         data=json.loads(Path(__file__).with_name('market_supply_data.json').read_text(encoding='utf-8'))
         rows=data['records']
         self.assertEqual(rows[0]['month'],'2024-01')
-        self.assertEqual(rows[-1]['month'],'2026-10')
-        self.assertEqual(len(rows),34)
-        self.assertEqual(len(set(r['month'] for r in rows)),34)
+        # gap-free from 2024-01 through the latest published month (grows every month)
+        last=rows[-1]['month'];span=(int(last[:4])-2024)*12+int(last[5:])
+        self.assertGreaterEqual(last,'2026-10')
+        self.assertEqual(len(rows),span)
+        self.assertEqual(len(set(r['month'] for r in rows)),span)
         for r in rows:
             self.assertEqual(sum(r['graded_by_sex'].values()),r['graded_head'])
             self.assertEqual(sum(r['inventory_by_farm'].values()),r['inventory_head'])
