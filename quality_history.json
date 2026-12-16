@@ -2,7 +2,7 @@
  "purpose": "예측용 과거 자료 (홈페이지 표시 데이터와 별도)",
  "source_carcass": "mtrace DT_323903_E1080008",
  "source_grade": "https://mtrace.go.kr/statHtml/statHtml.do?orgId=323&tblId=DT_323903_E1050005&conn_path=I3",
- "checked_at_kst": "2026-12-14 15:10 KST",
+ "checked_at_kst": "2026-12-16 21:55 KST",
  "errors": [
   "DT_323903_E1080008 ['202507', '202508', '202509']: 202509 암 전국 항목 숫자 형식 오류: ['58729', '-', '375', '13', '88', '61', '5', '18005']"
  ],
