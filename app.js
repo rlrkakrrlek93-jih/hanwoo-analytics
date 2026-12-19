@@ -44,7 +44,7 @@ async function loadAll(){
  if(loading)return;loading=true;
  const refresh=$('#refreshBtn');refresh.disabled=true;
  refresh.style.opacity='.5';
- const files={market:'market_supply_data.json',semen:'semen_sales_data.json',quality:'data.json',grades:'grade_data.json',ages:'age_data.json',beef:'beef_national_data.json',beefGrades:'beef_grade_data.json',calf:'calf_price_data.json',forecast:'forecast_data.json'};
+ const files={market:'market_supply_data.json',semen:'semen_sales_data.json',quality:'data.json',grades:'grade_data.json',ages:'age_data.json',beef:'beef_national_data.json',beefGrades:'beef_grade_data.json',calf:'calf_price_data.json',forecast:'forecast_data.json',calfBirth:'calf_birth_data.json'};
  const results=await Promise.allSettled(Object.entries(files).map(async([k,path])=>[k,await loadJSON(path)]));
  for(let i=0;i<results.length;i++){
   const result=results[i];
@@ -307,7 +307,12 @@ function renderSemen(){
  pills('semen',state.semenMonth)+monthDetail(selected,state.semenMonth,'정액 판매량','천 str')+
  '<div class="paper-card" style="margin:18px 0 5px;background:#fffbf6"><strong style="display:block;font-size:12px;margin-bottom:7px">자료 해석 안내</strong><span style="display:block;color:#89958b;font-size:11px;line-height:1.8">정액 판매량과 실제 인공수정 사용량은 다릅니다. 2022~2025년 5월은 전국한우협회, 이후는 KREI 공표값이므로 제공기관 및 숫자 정밀도가 다릅니다.</span></div>'+
  headerSmall('전체 월별 숫자표','출처 링크 포함')+table+
- sourceLine('전국한우협회·KREI 공식자료',last.source_url);
+ sourceLine('전국한우협회·KREI 공식자료',last.source_url)+
+ headerSmall('한우 송아지 출생두수','2024년~ · 월별')+'<div id="calfBirthMobile" class="paper-card"></div>';
+ const cbHost=$('#calfBirthMobile');
+ if(cbHost)cbHost.removeAttribute('data-calf-birth-bound');
+ if(cbHost&&window.HanwooCalfBirthChart&&state.data.calfBirth)window.HanwooCalfBirthChart.mount(cbHost,state.data.calfBirth,true);
+ else if(cbHost)cbHost.innerHTML='<div class="loading-block">송아지 출생두수 공식 자료를 불러오지 못했습니다.</div>';
  scrollToLatest($('#semenContent'));
 }
 // PC and mobile share the same count-weighted approximation rule for averages.

@@ -7,6 +7,7 @@ on:
       - 'semen_krei_sync.py'
       - 'hanwoo_update_health.py'
       - 'market_supply_sync.py'
+      - 'calf_birth_sync.py'
       - 'beef_grade_sync.py'
       - '.github/workflows/update.yml'
   workflow_dispatch:
@@ -94,6 +95,18 @@ jobs:
           git add market_supply_data.json market_supply_status.json
           if ! git diff --cached --quiet; then
             git commit -m "Update monthly Hanwoo inventory and all-sex grading"
+            git push
+          fi
+
+      - name: Refresh monthly Hanwoo calf births (safe)
+        id: calf_birth
+        continue-on-error: true
+        run: python calf_birth_sync.py
+      - name: Commit verified calf birth data
+        run: |
+          git add calf_birth_data.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update monthly Hanwoo calf births"
             git push
           fi
 
