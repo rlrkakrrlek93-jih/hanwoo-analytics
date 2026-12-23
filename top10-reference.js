@@ -25,7 +25,7 @@
  function note(data){
   const r=latest(data);if(!r?.top10)return '';
   const url=/^https:\/\/www\.ekape\.or\.kr\//.test(r.source_url||'')?r.source_url:'',src='통계연보'+(r.page?' '+Number(r.page)+'쪽':'');
-  return '<span class="top10-note">상위 10% = '+Number(r.year)+'년 연간 평균 · 경락가격 기준 · '+(url?'<a href="'+url+'" target="_blank" rel="noopener">'+src+'</a>':src)+'</span>';
+  return '<span class="top10-note">상위 10% = '+Number(r.year)+'년 경락가격 상위 10%에 든 소들의 평균 성적 (항목별 상위 10%가 아님) · '+(url?'<a href="'+url+'" target="_blank" rel="noopener">'+src+'</a>':src)+'</span>';
  }
  window.hanwooTop10={chip,note};
  const cards={weight:'quickWeight',price:'quickPrice',marbling:'quickMarbling',rea:'quickArea',fat:'quickFat'};
