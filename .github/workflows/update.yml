@@ -9,6 +9,7 @@ on:
       - 'market_supply_sync.py'
       - 'calf_birth_sync.py'
       - 'beef_grade_sync.py'
+      - 'yearbook_top10_sync.py'
       - '.github/workflows/update.yml'
   workflow_dispatch:
   schedule:
@@ -163,6 +164,18 @@ jobs:
             git push
           fi
 
+      - name: Check for a new grading yearbook (steer top 10%)
+        id: yearbook
+        continue-on-error: true
+        run: python yearbook_top10_sync.py
+      - name: Commit verified yearbook top 10% figures
+        run: |
+          git add yearbook_top10_data.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update steer top 10% from new grading yearbook"
+            git push
+          fi
+
       - name: Save collector health and latest published months
         if: always()
         id: health
@@ -199,10 +212,11 @@ jobs:
           COLLECT_SEMEN_KREI: ${{ steps.semen_krei.outcome }}
           COLLECT_BEEF: ${{ steps.beef.outcome }}
           COLLECT_BEEF_GRADES: ${{ steps.beef_grades.outcome }}
+          COLLECT_YEARBOOK: ${{ steps.yearbook.outcome }}
           COLLECT_HEALTH: ${{ steps.health.outcome }}
         run: |
           FAILED=0
-          for NAME in QUALITY GRADES AGES MARKET SEMEN_ASSOCIATION SEMEN_KREI BEEF BEEF_GRADES HEALTH; do
+          for NAME in QUALITY GRADES AGES MARKET SEMEN_ASSOCIATION SEMEN_KREI BEEF BEEF_GRADES YEARBOOK HEALTH; do
             VAR="COLLECT_$NAME"
             RESULT="${!VAR}"
             if [ "$RESULT" != "success" ]; then

@@ -44,7 +44,7 @@ async function loadAll(){
  if(loading)return;loading=true;
  const refresh=$('#refreshBtn');refresh.disabled=true;
  refresh.style.opacity='.5';
- const files={market:'market_supply_data.json',semen:'semen_sales_data.json',quality:'data.json',grades:'grade_data.json',ages:'age_data.json',beef:'beef_national_data.json',beefGrades:'beef_grade_data.json',calf:'calf_price_data.json',forecast:'forecast_data.json',calfBirth:'calf_birth_data.json'};
+ const files={market:'market_supply_data.json',semen:'semen_sales_data.json',quality:'data.json',grades:'grade_data.json',ages:'age_data.json',beef:'beef_national_data.json',beefGrades:'beef_grade_data.json',calf:'calf_price_data.json',forecast:'forecast_data.json',calfBirth:'calf_birth_data.json',top10:'yearbook_top10_data.json'};
  const results=await Promise.allSettled(Object.entries(files).map(async([k,path])=>[k,await loadJSON(path)]));
  for(let i=0;i<results.length;i++){
   const result=results[i];
@@ -512,7 +512,8 @@ function renderQuality(){
   const col=['#b45f4d','#d39763','#dfa970','#8bae98','#8caaa0'][i];
   return '<div class="grade-item"><span>'+key+'</span><div class="grade-bar"><i style="width:'+Math.min(100,Math.max(0,percent??0))+'%;background:'+col+'"></i></div><div class="grade-number">'+(Number.isFinite(percent)?fmt(percent,1)+'%':'—')+'<small>'+(Number.isFinite(count)?fmt(count)+'두':'자료 미확인')+'</small></div></div>';
  }).join('');
- $('#qualityContent').innerHTML=ss+sel+modePicker+cards+modeNote+
+ const top10=state.qualitySex==='거세우'?window.hanwooTop10Html?.(state.data.top10)||'':'';
+ $('#qualityContent').innerHTML=ss+sel+modePicker+cards+top10+modeNote+
  headerSmall('월별 성적 추이',state.qualitySex)+lineChart(series,{label,unit,metric:'quality',monthKey:Number(state.qualityMonth.slice(5))})+
  (cumulative?'<p class="quality-rollup-note quality-chart-notice">그래프는 월별 변화이고, 위의 요약 카드와 아래 육질등급 표는 누적 기준입니다.</p>':'')+
  headerSmall(cumulative?'육질등급 누적 출현율':'육질등급 출현율',periodLabel)+'<div class="paper-card"><div class="grade-list">'+grades+'</div></div>'+
