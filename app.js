@@ -63,8 +63,8 @@ $('#refreshBtn').addEventListener('click',loadAll);
 
 function latestRow(dataset){return dataset?.records?.at(-1)}
 function deltaPct(latest,prev){if(!Number.isFinite(latest)||!Number.isFinite(prev)||prev===0)return '비교 자료 없음';const v=(latest-prev)/prev*100;return '전월 대비 '+(v>0?'+':'')+fmt(v,1)+'%'}
-function card(icon,name,val,unit,note,type=''){
- return '<article class="stat-card '+type+'"><div class="stat-icon">'+icon+'</div><div class="stat-name">'+esc(name)+'</div><div class="stat-val">'+esc(val)+' <small>'+esc(unit)+'</small></div><div class="stat-note">'+esc(note)+'</div></article>';
+function card(icon,name,val,unit,note,type='',extra=''){
+ return '<article class="stat-card '+type+(extra?' has-top10':'')+'">'+extra+'<div class="stat-icon">'+icon+'</div><div class="stat-name">'+esc(name)+'</div><div class="stat-val">'+esc(val)+' <small>'+esc(unit)+'</small></div><div class="stat-note">'+esc(note)+'</div></article>';
 }
 function homeInsights(m,s){
  const inventory=m?.records||[],latest=inventory.at(-1),prev=inventory.at(-2);
@@ -333,7 +333,7 @@ function aggregateQualityPeriod(quality,grade,sex,through){
  const gradeCounts=gradesComplete?Object.fromEntries(gradeKeys.map(key=>[key,gRows.reduce((sum,r)=>sum+r.grades[key].count,0)])):null;
  return {
   period:year+'년 1~'+throughMonth+'월',complete,count,
-  weight:avg('weight'),price:avg('price'),
+  weight:avg('weight'),price:avg('price'),marbling:avg('marbling'),rea:avg('rea'),fat:filtered.every(r=>Number.isFinite(r?.fat))?avg('fat'):null,
   gradesComplete:gradesComplete&&gradeCount>0,gradeCount,gradeCounts,
   gradeRate:key=>gradesComplete&&gradeCount>0?gradeCounts[key]/gradeCount*100:null
  };
@@ -469,6 +469,8 @@ function renderQuality(){
   if(rows.some(r=>!Number.isFinite(r.age)||!(r.n>0)))return card('◷','평균 도축개월령','—','개월','월별 자료 누락 · 누적 산출 불가');
   const v=rows.reduce((t,r)=>t+r.age*r.n,0)/rows.reduce((t,r)=>t+r.n,0);
   return card('◷','평균 도축개월령',fmt(v,1),'개월',yr+'년 1~'+Number(end.slice(5))+'월 판정두수 가중 추정 · 공식 누적 아님'+(end<state.qualityMonth?' (미발표월 제외)':''));};
+ // Official yearbook top 10% exists for steers here; shown inside the matching card.
+ const top10=key=>state.qualitySex==='거세우'?window.hanwooTop10?.chip(state.data.top10,key)||'':'';
  let cards='<div class="loading-block">선택한 월·성별 자료가 없습니다.</div>';
  if(row||cumulative){
   const weight=cumulative?summary?.weight:row?.weight;
@@ -478,10 +480,14 @@ function renderQuality(){
    card('∑','누적 판정두수',summary?.count==null?'—':fmt(summary.count),'두',summary?.complete?periodLabel+' · 월별 판정두수 합산':'월별 자료 누락 · 누적 계산 불가'):
    card('◷','평균 도축개월령',age?fmt(age.age_months,1):'—','개월',age?'선택 월 공식 발표':(a?.records?.some(r=>r.sex===state.qualitySex&&r.month<state.qualityMonth)?'선택 월 미발표 · 이전 월 자료 있음':'해당 월 미발표'));
   cards='<div class="stat-grid">'+
-    card('▣','평균 도체중',Number.isFinite(weight)?fmt(weight,cumulative?1:0):'—','kg',statNote)+
-    card('₩','평균 경락단가',Number.isFinite(price)?fmt(price,cumulative?1:0):'—','원/kg',statNote,'price')+
+    card('▣','평균 도체중',Number.isFinite(weight)?fmt(weight,cumulative?1:0):'—','kg',statNote,'',top10('weight'))+
+    card('₩','평균 경락단가',Number.isFinite(price)?fmt(price,cumulative?1:0):'—','원/kg',statNote,'price',top10('price'))+
     card('✦','1++ 출현율',Number.isFinite(gradeRate)?fmt(gradeRate,1):'—','%',gradeNote)+
-    fourth+(cumulative?ageCumCard():'')+'</div>';
+    fourth+(cumulative?ageCumCard():'')+'</div>'+
+    '<div class="quality-mini">'+[['marbling','근내지방도','No.'],['rea','등심단면적','㎠'],['fat','등지방두께','mm']].map(([k,name,unit])=>{
+     const v=cumulative?summary?.[k]:row?.[k];
+     return '<div class="beef-extra-item"><span>'+name+'</span><strong>'+(Number.isFinite(v)?fmt(v,1)+' '+unit:'—')+'</strong>'+top10(k)+'</div>'}).join('')+'</div>'+
+    (state.qualitySex==='거세우'?window.hanwooTop10?.note(state.data.top10)||'':'');
  }
  const modeNote=cumulative?
   '<p class="quality-rollup-note">누적은 '+esc(periodLabel)+'을 기준으로 합니다. 판정두수는 월별 합계이며 도체중·경락단가는 월별 판정두수 가중 추정치입니다. 육질등급 출현율은 별도 공식 표의 등급별 두수로 계산합니다. 누락된 월이 있으면 누적값을 표시하지 않습니다.</p>':'';
@@ -512,8 +518,7 @@ function renderQuality(){
   const col=['#b45f4d','#d39763','#dfa970','#8bae98','#8caaa0'][i];
   return '<div class="grade-item"><span>'+key+'</span><div class="grade-bar"><i style="width:'+Math.min(100,Math.max(0,percent??0))+'%;background:'+col+'"></i></div><div class="grade-number">'+(Number.isFinite(percent)?fmt(percent,1)+'%':'—')+'<small>'+(Number.isFinite(count)?fmt(count)+'두':'자료 미확인')+'</small></div></div>';
  }).join('');
- const top10=state.qualitySex==='거세우'?window.hanwooTop10Html?.(state.data.top10)||'':'';
- $('#qualityContent').innerHTML=ss+sel+modePicker+cards+top10+modeNote+
+  $('#qualityContent').innerHTML=ss+sel+modePicker+cards+modeNote+
  headerSmall('월별 성적 추이',state.qualitySex)+lineChart(series,{label,unit,metric:'quality',monthKey:Number(state.qualityMonth.slice(5))})+
  (cumulative?'<p class="quality-rollup-note quality-chart-notice">그래프는 월별 변화이고, 위의 요약 카드와 아래 육질등급 표는 누적 기준입니다.</p>':'')+
  headerSmall(cumulative?'육질등급 누적 출현율':'육질등급 출현율',periodLabel)+'<div class="paper-card"><div class="grade-list">'+grades+'</div></div>'+

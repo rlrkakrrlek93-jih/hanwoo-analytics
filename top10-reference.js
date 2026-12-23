@@ -1,24 +1,40 @@
-/* Shared by PC and mobile: one quiet line under the steer averages showing the official yearbook top 10%.
+/* Shared by PC and mobile: official yearbook top 10% (steers) shown inside the matching average cards.
    Year and figures always come from the newest record in yearbook_top10_data.json. */
 (function(){
  const f=(v,d)=>Number(v).toLocaleString('ko-KR',{minimumFractionDigits:d,maximumFractionDigits:d});
- const css='.top10-ref{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:0;padding:9px 14px;border:1px dashed #d9ddd3;border-radius:12px;font-size:12px;line-height:1.55;color:#76847a}'+
- '.top10-ref b{color:#4d6156;font-weight:750}.top10-ref span{white-space:nowrap}.top10-ref strong{color:#3b5145;font-weight:750;font-variant-numeric:tabular-nums}'+
- '.top10-ref small{flex-basis:100%;font-size:10.5px;color:#8b968e}.top10-ref a{color:inherit}'+
- 'body[data-sex="female"] .farmer-overview .top10-ref{display:none}'+
- '.app-main .top10-ref{margin:10px 0 14px;font-size:11.5px;gap:3px 11px;padding:10px 12px}';
+ const FMT={weight:v=>f(v,1)+' kg',price:v=>f(v,0)+' 원',marbling:v=>'No. '+f(v,1),rea:v=>f(v,1)+' ㎠',fat:v=>f(v,1)+' mm'};
+ const css='.has-top10{position:relative}'+
+ '.top10-in{position:absolute;right:16px;top:50%;transform:translateY(-50%);text-align:right;line-height:1.4;padding-left:12px;border-left:1px solid #e3e7df;white-space:nowrap}'+
+ '.top10-in small,.farmer-mini .top10-in small{display:block;font-size:10.5px;font-weight:600;color:#8b968e;letter-spacing:0}'+
+ '.top10-in b{display:block;margin-top:3px;font-size:15px;font-weight:750;color:#5d7266;letter-spacing:-.2px;font-variant-numeric:tabular-nums}'+
+ '.farmer-mini .top10-in b{font-size:14px;margin-top:2px}'+
+ 'body[data-sex="female"] .farmer-overview .top10-in,body[data-sex="female"] .top10-note{display:none}'+
+ '.top10-note{font-size:11px;color:#8b968e}.top10-note a{color:inherit}'+
+ '@media(max-width:1100px) and (min-width:851px){.farmer-overview .top10-in{position:static;transform:none;text-align:left;border-left:0;padding:0;margin-top:6px}.farmer-overview .top10-in small,.farmer-overview .top10-in b{display:inline;margin:0 5px 0 0;font-size:11px}}'+
+ '.app-main .stat-card .top10-in{top:18px;right:14px;transform:none;border-left:0;padding-left:0}.app-main .stat-card .top10-in b{font-size:13px;margin-top:1px}'+
+ '.app-main .top10-in small{font-size:10px}.app-main .top10-note{display:block;margin:9px 3px 2px;font-size:10.5px;line-height:1.5}'+
+ '.app-main .quality-mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}'+
+ '.app-main .quality-mini .top10-in{position:static;transform:none;text-align:left;border-left:0;border-top:1px solid #e3e7df;padding:6px 0 0}.app-main .quality-mini .top10-in small{color:#8b968e}.app-main .quality-mini .top10-in b{font-size:12.5px;margin-top:1px}';
  const style=document.createElement('style');style.textContent=css;document.head.appendChild(style);
- function html(data){
-  const r=(data?.records||[]).slice().sort((a,b)=>a.year-b.year).at(-1),t=r?.top10;
-  if(!t||!['weight','rea','marbling','fat','price'].every(k=>Number.isFinite(t[k])))return '';
-  const url=/^https:\/\/www\.ekape\.or\.kr\//.test(r.source_url||'')?r.source_url:'';
-  const src=Number(r.year)+' 등급판정 통계연보'+(r.page?' '+Number(r.page)+'쪽':'');
-  return '<div class="top10-ref" role="note"><b>참고 · '+Number(r.year)+'년 거세우 상위 10%</b>'+
-   [['도체중',f(t.weight,1)+'kg'],['등심단면적',f(t.rea,1)+'㎠'],['근내지방도',f(t.marbling,1)],['등지방두께',f(t.fat,1)+'mm'],['경락단가',f(t.price,0)+'원/kg']]
-    .map(([n,v])=>'<span>'+n+' <strong>'+v+'</strong></span>').join('')+
-   '<small>경락가격 상위 10%의 연간 평균 · '+(url?'<a href="'+url+'" target="_blank" rel="noopener">'+src+'</a>':src)+'</small></div>';
+ const latest=data=>(data?.records||[]).slice().sort((a,b)=>a.year-b.year).at(-1);
+ function chip(data,key){
+  const r=latest(data),v=r?.top10?.[key];
+  if(!Number.isFinite(v))return '';
+  return '<div class="top10-in"><small>'+String(Number(r.year)).slice(2)+'년 상위 10%</small><b>'+FMT[key](v)+'</b></div>';
  }
- window.hanwooTop10Html=html;
- const slot=document.getElementById('top10Ref');
- if(slot)fetch('yearbook_top10_data.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{const h=html(d);if(h){slot.innerHTML=h;slot.hidden=false}}).catch(()=>{});
+ function note(data){
+  const r=latest(data);if(!r?.top10)return '';
+  const url=/^https:\/\/www\.ekape\.or\.kr\//.test(r.source_url||'')?r.source_url:'',src='통계연보'+(r.page?' '+Number(r.page)+'쪽':'');
+  return '<span class="top10-note">상위 10% = '+Number(r.year)+'년 연간 평균 · 경락가격 기준 · '+(url?'<a href="'+url+'" target="_blank" rel="noopener">'+src+'</a>':src)+'</span>';
+ }
+ window.hanwooTop10={chip,note};
+ const cards={weight:'quickWeight',price:'quickPrice',marbling:'quickMarbling',rea:'quickArea',fat:'quickFat'};
+ if(document.getElementById('quickWeight'))fetch('yearbook_top10_data.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{
+  if(!latest(d))return;
+  for(const [key,id] of Object.entries(cards)){
+   const box=document.getElementById(id)?.closest('.farmer-tile,.farmer-mini'),h=chip(d,key);
+   if(box&&h){box.classList.add('has-top10');box.insertAdjacentHTML('beforeend',h)}
+  }
+  document.getElementById('farmerSubtitle')?.insertAdjacentHTML('afterend',note(d));
+ }).catch(()=>{});
 })();
